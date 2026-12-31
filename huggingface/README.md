@@ -49,7 +49,7 @@ llama-server -hf noosforge/Qwen3.5-2B-Noospress-GGUF --hf-file Qwen3.5-2B-Noospr
 
 - At each size, our files are closer to the original than the file of the same size in [unsloth/Qwen3.5-2B-GGUF](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF) (of 2 March 2026), in both languages.
 - Our goal was to lose at most 1 point against the usual 4-bit at 20% less size. No file reached it. 1024 MB: Vietnamese +0.15 points, English −1.18. 1024 MB Fast: −1.84 and −2.04. All with an uncertainty of about 2 to 3 points.
-- On a CPU the files without "Fast" write 21 to 46% slower than the usual 4-bit. The fast ones write at least as fast as it, and are 4 to 16% further from the original than the other file of the same size.
+- On a CPU the files without "Fast" write 21 to 46% slower than the usual 4-bit. The fast ones write at least as fast as it, and are 4 to 16% further from the original than the other file of the same size. Speed was measured on one type of server CPU, with a short check on one laptop (Core i5-10210U: 12.8 against 7.9 tokens/s at 860 MB, fast against the other file).
 - Vietnamese reading falls from 71.7 (usual 4-bit) to 69.2 at 1024 MB and 46.6 at 768 MB, where guessing gives 25.
 - Only English and Vietnamese were measured. Other languages of the model may have lost more.
 - It is a model with 2 billion parameters: it states wrong facts with confidence.

@@ -73,6 +73,8 @@ What we found, good and bad:
 
 Mean of 4 rounds in one session. The 768 MB file was timed in an earlier session: 945 MB of memory and 6.6 tokens per second, where the usual 4-bit reached 12.4.
 
+A short check on one laptop (Core i5-10210U, other programs running) shows the same direction: 12.2 against 9.9 tokens per second at 1024 MB, fast against first file, and 12.8 against 7.9 at 860 MB. The usual 4-bit was not timed there.
+
 Each task and all intervals: [the first 22 files](results/REPORT.md) and [the fast files](results/fast/REPORT.md). Every single answer: `results/raw/`.
 
 ## Usage
@@ -124,7 +126,7 @@ That command makes the first files; add `--recipe step2 --builds s1024-fast,s932
 - The test sets for function calling (70 questions in each language) and long documents (40) are small, so their scores are uncertain.
 - The long documents come from Wikipedia, like our calibration text, though not from the same articles.
 - 45 of the 105 function-calling questions in each language were written by an AI. No calibration text was, as far as we know.
-- Speed was measured on one type of server CPU, not on an old laptop or a phone.
+- Speed was measured on one type of server CPU, with only a short check on one laptop. Processors of another kind, such as those in phones, may favour other types.
 
 ## Documentation
 

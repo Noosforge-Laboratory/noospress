@@ -69,6 +69,8 @@ Những gì chúng tôi thấy, cả tốt lẫn xấu:
 
 Trung bình 4 vòng đo trong cùng một phiên. File 768 MB đo ở phiên trước đó: 945 MB RAM và 6,6 token mỗi giây, khi bản 4-bit thông dụng đạt 12,4.
 
+Thử nhanh trên một laptop (Core i5-10210U, đang mở nhiều chương trình khác) cũng cho kết quả cùng chiều: ở 1024 MB, file nhanh đạt 12,2 còn file đầu đạt 9,9 token mỗi giây; ở 860 MB là 12,8 và 7,9. Chưa đo bản 4-bit thông dụng trên máy này.
+
 Từng bài và mọi khoảng tin cậy: [22 file đầu](results/REPORT.md) và [các file nhanh](results/fast/REPORT.md). Từng câu trả lời một: `results/raw/`.
 
 <a id="cach-dung"></a>
@@ -124,7 +126,7 @@ Lệnh trên tạo các file đầu; thêm `--recipe step2 --builds s1024-fast,s
 - Bộ kiểm tra gọi công cụ (70 câu mỗi ngôn ngữ) và tài liệu dài (40 câu) còn nhỏ, nên điểm chưa chắc chắn.
 - Tài liệu dài lấy từ Wikipedia, cùng nguồn với dữ liệu hiệu chỉnh, dù không trùng bài.
 - 45 trong 105 câu gọi công cụ ở mỗi ngôn ngữ do AI viết. Dữ liệu hiệu chỉnh thì không, theo những gì chúng tôi biết.
-- Tốc độ đo trên một loại CPU máy chủ, chưa đo trên laptop cũ hay điện thoại.
+- Tốc độ đo trên một loại CPU máy chủ, và chỉ thử nhanh trên một laptop. CPU loại khác, như trên điện thoại, có thể hợp với những kiểu nén khác.
 
 ## Tài liệu
 

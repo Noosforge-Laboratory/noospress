@@ -1,0 +1,33 @@
+{
+ "build": "s860-vi",
+ "status": "complete",
+ "settings": {
+  "protocol": 1,
+  "model_sha256": "7f558501ccfcfe67d11f803b3612a3106faf624bbaab92c586c5a1fb96b1b400",
+  "slot_ctx": 8192,
+  "parallel": 4,
+  "kld_blocks": {
+   "dev": 40,
+   "test": 80
+  },
+  "data": {
+   "kld/en.dev.txt": "9ed0da88da4f56599075ac45df33a4599598f0d887cf413be3ef15631db68c60",
+   "kld/en.test.txt": "093e2429d04bc4a482695c2e3714197acf4c6c79831d77346e99f6369421d3e0",
+   "kld/vi.dev.txt": "61271c228ab509c44674c4a42d28302757d2c0a5f7c57c63318b9f8ecf946f76",
+   "kld/vi.test.txt": "544f93a4edfe49bbd5b7dde93285f792474e6ee8d27e448be1843b62c93a7f88",
+   "reading.jsonl": "4cc63bd706bfae8d5cf04435bf6eb808a02eeed3661dc0bebe1c328b202399b6",
+   "translation.jsonl": "64edcdd891bc6d4ae0aae593143bae8a2bd5e7ac07b8fd7bb2c3c5ce6d50748d",
+   "tools.jsonl": "7889d63a663f5ca1b735c255d5eefb504b8c6db6dcf2954baa2c583235f4b571",
+   "longdoc.jsonl": "63fa79e6e0598d6285554470c74c048d10b8dcdf1cc7058368efe2cb5ae1bb46"
+  }
+ },
+ "model_bytes": 859933792,
+ "failed": [],
+ "seconds": {
+  "reading": 116.0,
+  "translation": 486.1,
+  "tools": 125.2,
+  "longdoc": 175.0,
+  "kld": 176.0
+ }
+}

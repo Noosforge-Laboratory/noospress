@@ -1,0 +1,11 @@
+{
+ "build": "unsloth-UD-IQ3_XXS",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 48.96,
+ "prompt_tps_sd": 0.31,
+ "gen_tps": 6.73,
+ "gen_tps_sd": 0.04,
+ "peak_rss_mb": 1107.0,
+ "file_mb": 931.824
+}

@@ -1,0 +1,11 @@
+{
+ "build": "s860-unsloth",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 46.93,
+ "prompt_tps_sd": 0.47,
+ "gen_tps": 7.17,
+ "gen_tps_sd": 0.04,
+ "peak_rss_mb": 1038.8,
+ "file_mb": 859.935
+}

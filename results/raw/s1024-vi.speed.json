@@ -1,0 +1,11 @@
+{
+ "build": "s1024-vi",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 44.49,
+ "prompt_tps_sd": 0.26,
+ "gen_tps": 9.85,
+ "gen_tps_sd": 0.1,
+ "peak_rss_mb": 1501.0,
+ "file_mb": 1023.934
+}

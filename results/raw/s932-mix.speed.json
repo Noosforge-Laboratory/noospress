@@ -1,0 +1,11 @@
+{
+ "build": "s932-mix",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 48.46,
+ "prompt_tps_sd": 0.27,
+ "gen_tps": 7.47,
+ "gen_tps_sd": 0.04,
+ "peak_rss_mb": 1399.6,
+ "file_mb": 931.934
+}

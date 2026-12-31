@@ -1,0 +1,11 @@
+{
+ "build": "s860-vi",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 46.34,
+ "prompt_tps_sd": 0.46,
+ "gen_tps": 7.14,
+ "gen_tps_sd": 0.06,
+ "peak_rss_mb": 1048.5,
+ "file_mb": 859.934
+}

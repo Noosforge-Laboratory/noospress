@@ -1,0 +1,6 @@
+.work/
+.venv/
+__pycache__/
+*.gguf
+*.dat
+.heavy.lock

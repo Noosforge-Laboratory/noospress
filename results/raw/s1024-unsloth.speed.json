@@ -1,0 +1,11 @@
+{
+ "build": "s1024-unsloth",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 44.9,
+ "prompt_tps_sd": 0.19,
+ "gen_tps": 9.52,
+ "gen_tps_sd": 0.1,
+ "peak_rss_mb": 1488.3,
+ "file_mb": 1023.934
+}

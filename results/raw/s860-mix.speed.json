@@ -1,0 +1,11 @@
+{
+ "build": "s860-mix",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 47.83,
+ "prompt_tps_sd": 0.22,
+ "gen_tps": 7.21,
+ "gen_tps_sd": 0.06,
+ "peak_rss_mb": 1039.7,
+ "file_mb": 859.935
+}

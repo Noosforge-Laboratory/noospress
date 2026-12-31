@@ -1,0 +1,18 @@
+{
+ "name": "step1",
+ "about": "One recipe for all four matrices. The matrix is the only thing that differs between builds of a point.",
+ "imatrix": {"ctx": 512, "strip_to": ["in_sum2", "counts"]},
+ "probe": {"chunks": 8, "text": "interleaved en and vi paragraphs from data/calib, the same text for every matrix"},
+ "quantize": {"scoring": "measured", "margin_bytes": 65536, "extra_args": []},
+ "matrices": ["en", "vi", "mix", "unsloth"],
+ "points": {
+  "s768": {"target_mb": 768, "reference": "unsloth-UD-IQ2_XXS"},
+  "s860": {"target_mb": 860, "reference": "unsloth-UD-IQ2_M"},
+  "s932": {"target_mb": 932, "reference": "unsloth-UD-IQ3_XXS"},
+  "s1024": {"target_mb": 1024, "reference": "unsloth-Q3_K_S"}
+ },
+ "baseline": "unsloth-Q4_K_M",
+ "speed": {"threads": 4, "prompt": 512, "gen": 64, "repetitions": 5},
+ "evaluate": ["-m", "noospress.evaluate", "--build", "{build}", "--model", "{model}", "--reference", "{bf16}",
+              "--data", "{data}", "--bin", "{bin}", "--work", "{work}", "--out", "{out}"]
+}

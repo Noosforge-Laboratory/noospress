@@ -1,0 +1,78 @@
+{
+ "build": "s1024-unsloth",
+ "host": {
+  "gpu": [
+   "Tesla T4, 15360 MiB, 580.178.04",
+   "Tesla T4, 15360 MiB, 580.178.04"
+  ],
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "cpus": 4,
+  "python": "3.13.16",
+  "disk_free_gb": 2683.8,
+  "ram_gb": 33.7
+ },
+ "quantize": {
+  "code": 0,
+  "seconds": 112.1,
+  "cpu_seconds": 426.9,
+  "peak_rss_mb": 3596.1,
+  "peak_anon_mb": 2509.7,
+  "target_bytes": 1024000000,
+  "limit_bytes": 1023934464,
+  "bytes": 1023933824
+ },
+ "matrix_sha256": "fd9bc742ac68f710b72b9267feb70a4e58f0790e8d647472844f076ed9636f6e",
+ "bytes": 1023933824,
+ "sha256": "31c2e25cc141ed17c625120793c56734356fb74468f66fa59ce23894bfd44c69",
+ "types": {
+  "F32": {
+   "count": 133,
+   "mb": 2.195
+  },
+  "IQ3_S": {
+   "count": 29,
+   "mb": 126.171
+  },
+  "IQ4_XS": {
+   "count": 99,
+   "mb": 497.016
+  },
+  "Q4_K": {
+   "count": 3,
+   "mb": 289.014
+  },
+  "Q5_K": {
+   "count": 48,
+   "mb": 76.978
+  },
+  "Q6_K": {
+   "count": 7,
+   "mb": 21.558
+  },
+  "Q8_0": {
+   "count": 1,
+   "mb": 0.035
+  }
+ },
+ "speed": {
+  "build": "s1024-unsloth",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "threads": 4,
+  "prompt_tps": 44.9,
+  "prompt_tps_sd": 0.19,
+  "gen_tps": 9.52,
+  "gen_tps_sd": 0.1,
+  "peak_rss_mb": 1488.3,
+  "file_mb": 1023.934,
+  "peak_anon_mb": 461.6,
+  "load_before": 4.29,
+  "seconds": 103.3
+ },
+ "evaluate": {
+  "code": 0,
+  "seconds": 951.7,
+  "cpu_seconds": 1099.8,
+  "peak_rss_mb": 1410.4,
+  "peak_anon_mb": 50.9
+ }
+}

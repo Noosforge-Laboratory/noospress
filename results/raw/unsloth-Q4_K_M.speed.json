@@ -1,0 +1,11 @@
+{
+ "build": "unsloth-Q4_K_M",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 57.61,
+ "prompt_tps_sd": 0.49,
+ "gen_tps": 12.37,
+ "gen_tps_sd": 0.16,
+ "peak_rss_mb": 1970.6,
+ "file_mb": 1280.836
+}

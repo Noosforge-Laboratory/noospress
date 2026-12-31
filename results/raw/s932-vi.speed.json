@@ -1,0 +1,11 @@
+{
+ "build": "s932-vi",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 48.46,
+ "prompt_tps_sd": 0.56,
+ "gen_tps": 7.42,
+ "gen_tps_sd": 0.07,
+ "peak_rss_mb": 1406.5,
+ "file_mb": 931.934
+}

@@ -1,0 +1,13 @@
+[project]
+name = "noospress"
+version = "0.1.0"
+description = "Lighter local models, measured in your language"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = ["numpy", "pyarrow", "tokenizers>=1.0", "gguf==0.19.0"]
+[dependency-groups]
+dev = ["pytest", "sacrebleu==2.6.0", "kaggle==2.2.6"]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

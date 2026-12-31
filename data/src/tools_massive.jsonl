@@ -1,0 +1,60 @@
+{"m":"6017","tool":"get_current_time","en":["Chicago time",{"place":"Chicago"}],"vi":["Giờ Hà Nội",{"place":"Hà Nội"}]}
+{"m":"4454","tool":"get_current_time","en":["What is the current time in Delhi?",{"place":"Delhi"}],"vi":["Giờ hiện tại ở Hà Nội là mấy giờ?",{"place":"Hà Nội"}]}
+{"m":"4349","tool":"get_current_time","en":["Tell me the time in Tokyo.",{"place":"Tokyo"}],"vi":["Cho tôi biết thời gian ở Tokyo.",{"place":"Tokyo"}]}
+{"m":"3648","tool":"get_weather","en":["What's the weather like in Toronto?",{"place":"Toronto"}],"vi":["Thời tiết hiện tại ở Thủ Dầu Một thế nào?",{"place":"Thủ Dầu Một"}]}
+{"m":"3309","tool":"get_weather","en":["What is the weather in Los Angeles?",{"place":"Los Angeles"}],"vi":["Thời tiết ở Vũng Tàu thế nào?",{"place":"Vũng Tàu"}]}
+{"m":"4864","tool":"get_weather","en":["Tell me the weather in Utah.",{"place":"Utah"}],"vi":["Cho tôi biết thời tiết ở Đà Lạt thế nào.",{"place":"Đà Lạt"}]}
+{"m":"2962","tool":"play_artist","en":["Please play a song by Bruno Mars.",{"artist":"Bruno Mars"}],"vi":["Làm ơn phát một bài hát của Sơn Tùng.",{"artist":"Sơn Tùng"}]}
+{"m":"642","tool":"play_artist","en":["Play me a song of Adele.",{"artist":"Adele"}],"vi":["Phát cho tôi một bài hát của Anh Khoa.",{"artist":"Anh Khoa"}]}
+{"m":"1397","tool":"play_artist","en":["Play Taylor Swift.",{"artist":"Taylor Swift"}],"vi":["Phát Mỹ Tâm.",{"artist":"Mỹ Tâm"}]}
+{"m":"5117","tool":"play_song","en":["Nobody Knows by Pink",{"title":"Nobody Knows","artist":"Pink"}],"vi":["Nobody Knows của Pink",{"title":"Nobody Knows","artist":"Pink"}]}
+{"m":"1123","tool":"play_song","en":["Next play Justin Bieber's Sorry.",{"title":"Sorry","artist":"Justin Bieber"}],"vi":["Tiếp theo phát bài Sorry của Justin Bieber.",{"title":"Sorry","artist":"Justin Bieber"}]}
+{"m":"3541","tool":"play_song","en":["I would like to hear Heathens by Twenty One Pilots.",{"title":"Heathens","artist":"Twenty One Pilots"}],"vi":["Tôi muốn nghe Tiếng Gọi bởi Bức Tường.",{"title":"Tiếng Gọi","artist":"Bức Tường"}]}
+{"m":"1110","tool":"play_song","en":["Play Madonna's Like a Virgin.",{"title":"Like a Virgin","artist":"Madonna"}],"vi":["Phát bài Hoang Mang Hồ Quỳnh Hương.",{"title":"Hoang Mang","artist":"Hồ Quỳnh Hương"}]}
+{"m":"3727","tool":"play_song","en":["Play Best Friends by Yelawolf.",{"title":"Best Friends","artist":"Yelawolf"}],"vi":["Mở Người Hãy Quên Em Đi của Mỹ Tâm.",{"title":"Người Hãy Quên Em Đi","artist":"Mỹ Tâm"}]}
+{"m":"14692","tool":"get_stock_price","en":["Current stock price Intel",{"company":"Intel"}],"vi":["Giá cổ phiếu hiện tại của Vingroup",{"company":"Vingroup"}]}
+{"m":"13674","tool":"get_stock_price","en":["Show me the stock price for Google.",{"company":"Google"}],"vi":["Cho tôi xem giá cổ phiếu cho Google.",{"company":"Google"}]}
+{"m":"14677","tool":"get_stock_price","en":["Give me the opening stock price of Apple.",{"company":"Apple"}],"vi":["Cho tôi giá cổ phiếu mở cửa của Hòa Phát.",{"company":"Hòa Phát"}]}
+{"m":"2661","tool":"turn_off_lights","en":["Turn off the kitchen lights.",{"room":"kitchen"}],"vi":["Tắt các đèn nhà bếp.",{"room":"kitchen"}]}
+{"m":"5592","tool":"turn_off_lights","en":["Turn off lights in bathroom.",{"room":"bathroom"}],"vi":["Tắt các đèn trong phòng tắm.",{"room":"bathroom"}]}
+{"m":"2442","tool":"turn_off_lights","en":["Turn off the living room light.",{"room":"living_room"}],"vi":["Tắt đèn phòng khách.",{"room":"living_room"}]}
+{"m":"5738","tool":"set_light_color","en":["Please change lights color to red.",{"color":"red"}],"vi":["Làm ơn thay đổi màu các đèn thành màu đỏ.",{"color":"red"}]}
+{"m":"1426","tool":"set_light_color","en":["Change the lights to blue.",{"color":"blue"}],"vi":["Đổi ánh sáng thành màu xanh dương.",{"color":"blue"}]}
+{"m":"16732","tool":"search_email","en":["Olly, do I have any new email from Ryan?",{"sender":"Ryan"}],"vi":["Olly, Oanh có gửi cho tôi email mới nào không?",{"sender":"Oanh"}]}
+{"m":"16075","tool":"search_email","en":["Display recent email from John.",{"sender":"John"}],"vi":["Hiển thị email gần đây của Huy.",{"sender":"Huy"}]}
+{"m":"16663","tool":"search_email","en":["Did Dan send me any emails?",{"sender":"Dan"}],"vi":["Liên có gửi bất kỳ thư điện tử nào cho tôi không?",{"sender":"Liên"}]}
+{"m":"16982","tool":"get_contact_field","en":["What is the home phone number of Mark?",{"name":"Mark","field":"home_phone"}],"vi":["Số điện thoại nhà của Tiến là gì?",{"name":"Tiến","field":"home_phone"}]}
+{"m":"16684","tool":"get_contact_field","en":["Tell me Joe Joe's home address.",{"name":"Joe Joe","field":"home_address"}],"vi":["Nói cho tôi địa chỉ nhà của Linh.",{"name":"Linh","field":"home_address"}]}
+{"m":"16976","tool":"get_contact_field","en":["Please find a mail address of Manoj and tell me.",{"name":"Manoj","field":"email"}],"vi":["Vui lòng tìm địa chỉ email của Nam và cho tôi biết.",{"name":"Nam","field":"email"}]}
+{"m":"16983","tool":"get_contact_field","en":["Do we have Morgan's office's number?",{"name":"Morgan","field":"office_phone"}],"vi":["Chúng ta có số điện thoại văn phòng của Lan không?",{"name":"Lan","field":"office_phone"}]}
+{"m":"10052","tool":"find_recipe","en":["Find me a recipe for carrot soup.",{"dish":"carrot soup"}],"vi":["Tìm cho tôi công thức nấu cháo cá.",{"dish":"cháo cá"}]}
+{"m":"10129","tool":"find_recipe","en":["Find me a recipe for chicken noodle soup.",{"dish":"chicken noodle soup"}],"vi":["Tìm công thức nấu món phở gà.",{"dish":"phở gà"}]}
+{"m":"10121","tool":"find_recipe","en":["How to make fried rice?",{"dish":"fried rice"}],"vi":["Cách làm cơm chiên?",{"dish":"cơm chiên"}]}
+{"m":"10102","tool":"find_recipe","en":["Show me how to cook lasagna.",{"dish":"lasagna"}],"vi":["Chỉ tôi cách làm bánh cuốn.",{"dish":"bánh cuốn"}]}
+{"m":"10797","tool":"add_to_list","en":["Please add milk to the grocery list.",{"list":"grocery","item":"milk"}],"vi":["Vui lòng thêm sữa vào danh sách tạp hóa.",{"list":"grocery","item":"sữa"}]}
+{"m":"11152","tool":"add_to_list","en":["Add oil change to my to do list.",{"list":"todo","item":"oil change"}],"vi":["Thêm thay dầu vào danh sách việc cần làm.",{"list":"todo","item":"thay dầu"}]}
+{"m":"10645","tool":"add_to_list","en":["Add red wine to my shopping list.",{"list":"shopping","item":"red wine"}],"vi":["Thêm rượu vang đỏ vào danh sách mua sắm của tôi.",{"list":"shopping","item":"rượu vang đỏ"}]}
+{"m":"11036","tool":"remove_from_list","en":["Remove bananas from my shopping list.",{"list":"shopping","item":"bananas"}],"vi":["Xóa chuối khỏi danh sách mua sắm của tôi.",{"list":"shopping","item":"chuối"}]}
+{"m":"10454","tool":"remove_from_list","en":["Delete bread from shopping list.",{"list":"shopping","item":"bread"}],"vi":["Xóa bánh mì ra khỏi danh sách mua sắm.",{"list":"shopping","item":"bánh mì"}]}
+{"m":"11223","tool":"delete_list","en":["Please delete the shopping list.",{"list":"shopping"}],"vi":["Vui lòng xóa danh sách mua sắm.",{"list":"shopping"}]}
+{"m":"11024","tool":"delete_list","en":["Delete to do list.",{"list":"todo"}],"vi":["Xóa danh sách việc cần làm.",{"list":"todo"}]}
+{"m":"3976","tool":"set_alarm","en":["Set my alarm for eight AM.",{"time":"08:00"}],"vi":["Đặt báo thức lúc tám giờ sáng.",{"time":"08:00"}]}
+{"m":"3599","tool":"set_alarm","en":["Set up an alarm clock at one P.M.",{"time":"13:00"}],"vi":["Đặt báo thức lúc một giờ chiều.",{"time":"13:00"}]}
+{"m":"1133","tool":"set_alarm","en":["Set alarm at five thirty AM.",{"time":"05:30"}],"vi":["Đặt báo thức lúc năm giờ rưỡi sáng.",{"time":"05:30"}]}
+{"m":"3399","tool":"set_alarm","en":["I need an alarm for nine P.M.",{"time":"21:00"}],"vi":["Tôi cần một báo thức lúc chín giờ tối.",{"time":"21:00"}]}
+{"m":"12199","tool":"book_train_ticket","en":["Search for a train ticket to Newcastle.",{"destination":"Newcastle"}],"vi":["Tìm vé tàu hỏa tới Hà Nội.",{"destination":"Hà Nội"}]}
+{"m":"12801","tool":"book_train_ticket","en":["Book train ticket to New York.",{"destination":"New York"}],"vi":["Đặt một vé tàu hỏa đi Hà Nội.",{"destination":"Hà Nội"}]}
+{"m":"12654","tool":"book_train_ticket","en":["Please order one train ticket to Los Angeles.",{"destination":"Los Angeles"}],"vi":["Vui lòng đặt cho tôi một vé tàu tới Sài Gòn.",{"destination":"Sài Gòn"}]}
+{"m":"12691","tool":"get_traffic","en":["How heavy is traffic now in Denver?",{"place":"Denver"}],"vi":["Giao thông hiện tại ở Nha Trang có đông đúc không?",{"place":"Nha Trang"}]}
+{"m":"10283","tool":"play_game","en":["Start the League of Legends game.",{"game":"League of Legends"}],"vi":["Bắt đầu game Liên Minh Huyền Thoại.",{"game":"Liên Minh Huyền Thoại"}]}
+{"m":"14135","tool":"define_word","en":["What is an organism?",{"word":"organism"}],"vi":["Sinh vật là gì?",{"word":"sinh vật"}]}
+{"m":"13917","tool":"define_word","en":["What's a wicker chair?",{"word":"wicker chair"}],"vi":["Ghế mây là gì?",{"word":"ghế mây"}]}
+{"m":"13361","tool":"define_word","en":["What is the definition of timeliness?",{"word":"timeliness"}],"vi":["Định nghĩa của hợp thời là gì?",{"word":"hợp thời"}]}
+{"m":"7537","tool":"create_meeting","en":["Please set up a meeting with Becky at three P.M. on Tuesday.",{"person":"Becky","weekday":"tuesday","time":"15:00"}],"vi":["Đặt một cuộc hẹn với Thư lúc ba giờ chiều thứ ba.",{"person":"Thư","weekday":"tuesday","time":"15:00"}]}
+{"m":"7055","tool":"create_meeting","en":["Schedule a meeting with Matt at eleven AM on Thursday.",{"person":"Matt","weekday":"thursday","time":"11:00"}],"vi":["Lên lịch một cuộc họp với Mai vào lúc mười một giờ sáng thứ năm.",{"person":"Mai","weekday":"thursday","time":"11:00"}]}
+{"m":"8389","tool":"create_meeting","en":["Remind me on Monday at two P.M. to have a meeting with Andrew.",{"person":"Andrew","weekday":"monday","time":"14:00"}],"vi":["Nhắc tôi vào thứ hai lúc hai giờ chiều có một cuộc họp với Tấn.",{"person":"Tấn","weekday":"monday","time":"14:00"}]}
+{"m":"5066","tool":"set_volume","en":["Change the volume level to nineteen please.",{"level":19}],"vi":["Vui lòng chỉnh mức âm lượng đến mười chín.",{"level":19}]}
+{"m":"2635","tool":"set_volume","en":["Raise the volume to fifty.",{"level":50}],"vi":["Tăng âm lượng tới năm mươi.",{"level":50}]}
+{"m":"13848","tool":"get_exchange_rate","en":["Tell me the exchange rate for the yen.",{"currency":"JPY"}],"vi":["Cho tôi biết tỷ giá hối đoái của đồng yên.",{"currency":"JPY"}]}
+{"m":"9717","tool":"play_audiobook","en":["Play Animal Farm.",{"title":"Animal Farm"}],"vi":["Phát Trại Súc Vật.",{"title":"Trại Súc Vật"}]}
+{"m":"670","tool":"order_food","en":["Place order of one pizza.",{"dish":"pizza","quantity":1}],"vi":["Đặt một cái pizza.",{"dish":"pizza","quantity":1}]}

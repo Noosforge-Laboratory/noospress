@@ -1,0 +1,11 @@
+{
+ "build": "s768-en",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 47.58,
+ "prompt_tps_sd": 0.32,
+ "gen_tps": 6.43,
+ "gen_tps_sd": 0.04,
+ "peak_rss_mb": 945.0,
+ "file_mb": 767.934
+}

@@ -1,0 +1,11 @@
+{
+ "build": "s768-unsloth",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 47.05,
+ "prompt_tps_sd": 0.79,
+ "gen_tps": 6.46,
+ "gen_tps_sd": 0.03,
+ "peak_rss_mb": 944.7,
+ "file_mb": 767.934
+}

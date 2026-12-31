@@ -1,0 +1,11 @@
+{
+ "build": "s1024-mix",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 44.25,
+ "prompt_tps_sd": 0.24,
+ "gen_tps": 9.74,
+ "gen_tps_sd": 0.05,
+ "peak_rss_mb": 1490.8,
+ "file_mb": 1023.934
+}

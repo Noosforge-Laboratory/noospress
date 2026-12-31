@@ -146,7 +146,7 @@ def push_types(a) -> None:
     slug = "noospress-types"
     folder = stage(slug, False)
     shutil.copytree(WORK / "noospress-step1" / "output" / "out" / "imatrix", folder / "prior" / "imatrix", dirs_exist_ok=True)
-    send(slug, folder, "type_speed.py", {"recipe": a.recipe, "gguf": GGUF, "types": a.builds.split(",") if a.builds else TYPES}, gpu=False)
+    send(slug, folder, "type_speed.py", {"recipe": a.recipe, "gguf": GGUF, "types": a.builds.split(",") if a.builds else TYPES, "rounds": a.rounds}, gpu=False)
 
 
 def pull(slug: str, smoke: bool) -> None:
@@ -167,6 +167,7 @@ def main() -> None:
     ap.add_argument("--release", default="", help="build these finished ones again and keep the files, in out/models")
     ap.add_argument("--hours", type=float, default=9.0, help="start no new build after this time (Kaggle stops at 12)")
     ap.add_argument("--recipe", default="step1")
+    ap.add_argument("--rounds", type=int, default=2, help="for --types: how often each file is timed")
     ap.add_argument("--types", action="store_true", help="the CPU speed job: each type, or the items of --builds")
     a = ap.parse_args()
     slug = "noospress-types" if a.types else "noospress-smoke" if a.smoke else "noospress-step1"

@@ -1,0 +1,431 @@
+{
+ "rows": [
+  {
+   "build": "Q4_K_S",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 36.86,
+   "prompt_tps_sd": 0.14,
+   "gen_tps": 13.73,
+   "gen_tps_sd": 0.12,
+   "peak_rss_mb": 2304.1,
+   "file_mb": 1071.381,
+   "peak_anon_mb": 1229.1,
+   "load_before": 3.56,
+   "seconds": 109.8,
+   "order": 0,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q4_K": {
+     "count": 187,
+     "mb": 1058.218
+    }
+   }
+  },
+  {
+   "build": "Q4_0",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 36.19,
+   "prompt_tps_sd": 0.06,
+   "gen_tps": 13.76,
+   "gen_tps_sd": 0.22,
+   "peak_rss_mb": 2303.7,
+   "file_mb": 1071.381,
+   "peak_anon_mb": 1228.8,
+   "load_before": 4.36,
+   "seconds": 112.6,
+   "order": 1,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q4_0": {
+     "count": 187,
+     "mb": 1058.218
+    }
+   }
+  },
+  {
+   "build": "Q4_1",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 14.49,
+   "prompt_tps_sd": 0.03,
+   "gen_tps": 9.32,
+   "gen_tps_sd": 0.04,
+   "peak_rss_mb": 1363.2,
+   "file_mb": 1188.96,
+   "peak_anon_mb": 170.8,
+   "load_before": 4.91,
+   "seconds": 247.5,
+   "order": 2,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q4_1": {
+     "count": 187,
+     "mb": 1175.798
+    }
+   }
+  },
+  {
+   "build": "IQ4_XS",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 39.05,
+   "prompt_tps_sd": 4.45,
+   "gen_tps": 10.57,
+   "gen_tps_sd": 0.1,
+   "peak_rss_mb": 1188.6,
+   "file_mb": 1012.591,
+   "peak_anon_mb": 172.5,
+   "load_before": 4.39,
+   "seconds": 115.7,
+   "order": 3,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 187,
+     "mb": 999.428
+    }
+   }
+  },
+  {
+   "build": "IQ4_NL",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 36.22,
+   "prompt_tps_sd": 0.08,
+   "gen_tps": 13.77,
+   "gen_tps_sd": 0.23,
+   "peak_rss_mb": 2303.5,
+   "file_mb": 1071.381,
+   "peak_anon_mb": 1228.8,
+   "load_before": 3.82,
+   "seconds": 110.3,
+   "order": 4,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_NL": {
+     "count": 187,
+     "mb": 1058.218
+    }
+   }
+  },
+  {
+   "build": "Q3_K_S",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 44.13,
+   "prompt_tps_sd": 0.11,
+   "gen_tps": 11.72,
+   "gen_tps_sd": 0.13,
+   "peak_rss_mb": 997.9,
+   "file_mb": 821.524,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.46,
+   "seconds": 97.9,
+   "order": 5,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q3_K": {
+     "count": 187,
+     "mb": 808.361
+    }
+   }
+  },
+  {
+   "build": "IQ3_S",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 44.1,
+   "prompt_tps_sd": 0.08,
+   "gen_tps": 3.81,
+   "gen_tps_sd": 0.01,
+   "peak_rss_mb": 997.5,
+   "file_mb": 821.524,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.38,
+   "seconds": 154.9,
+   "order": 6,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ3_S": {
+     "count": 187,
+     "mb": 808.361
+    }
+   }
+  },
+  {
+   "build": "IQ3_XXS",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 44.56,
+   "prompt_tps_sd": 0.14,
+   "gen_tps": 5.16,
+   "gen_tps_sd": 0.02,
+   "peak_rss_mb": 909.3,
+   "file_mb": 733.339,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.8,
+   "seconds": 132.1,
+   "order": 7,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ3_XXS": {
+     "count": 187,
+     "mb": 720.176
+    }
+   }
+  },
+  {
+   "build": "Q2_K",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 39.12,
+   "prompt_tps_sd": 0.12,
+   "gen_tps": 17.42,
+   "gen_tps_sd": 0.34,
+   "peak_rss_mb": 806.6,
+   "file_mb": 630.456,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.74,
+   "seconds": 97.8,
+   "order": 8,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q2_K": {
+     "count": 187,
+     "mb": 617.294
+    }
+   }
+  },
+  {
+   "build": "Q5_K_S",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 40.14,
+   "prompt_tps_sd": 0.35,
+   "gen_tps": 10.18,
+   "gen_tps_sd": 0.13,
+   "peak_rss_mb": 1482.6,
+   "file_mb": 1306.54,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.72,
+   "seconds": 109.0,
+   "order": 10,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q5_K": {
+     "count": 187,
+     "mb": 1293.378
+    }
+   }
+  },
+  {
+   "build": "Q5_0",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 21.34,
+   "prompt_tps_sd": 0.02,
+   "gen_tps": 8.37,
+   "gen_tps_sd": 0.08,
+   "peak_rss_mb": 1480.6,
+   "file_mb": 1306.54,
+   "peak_anon_mb": 170.6,
+   "load_before": 3.45,
+   "seconds": 183.3,
+   "order": 11,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q5_0": {
+     "count": 187,
+     "mb": 1293.378
+    }
+   }
+  },
+  {
+   "build": "Q6_K",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 43.89,
+   "prompt_tps_sd": 0.09,
+   "gen_tps": 11.2,
+   "gen_tps_sd": 0.12,
+   "peak_rss_mb": 1732.6,
+   "file_mb": 1556.397,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.39,
+   "seconds": 99.6,
+   "order": 12,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q6_K": {
+     "count": 187,
+     "mb": 1543.235
+    }
+   }
+  },
+  {
+   "build": "Q8_0",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 29.56,
+   "prompt_tps_sd": 0.09,
+   "gen_tps": 9.45,
+   "gen_tps_sd": 0.09,
+   "peak_rss_mb": 2186.2,
+   "file_mb": 2012.019,
+   "peak_anon_mb": 170.6,
+   "load_before": 3.0,
+   "seconds": 138.9,
+   "order": 13,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q8_0": {
+     "count": 187,
+     "mb": 1998.856
+    }
+   }
+  },
+  {
+   "build": "unsloth-Q4_K_M",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 38.59,
+   "prompt_tps_sd": 0.07,
+   "gen_tps": 9.64,
+   "gen_tps_sd": 0.36,
+   "peak_rss_mb": 1971.3,
+   "file_mb": 1280.836,
+   "peak_anon_mb": 686.9,
+   "load_before": 2.47,
+   "seconds": 114.9,
+   "order": 14,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q4_K": {
+     "count": 98,
+     "mb": 514.327
+    },
+    "Q5_K": {
+     "count": 36,
+     "mb": 207.618
+    },
+    "Q6_K": {
+     "count": 17,
+     "mb": 544.481
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   }
+  },
+  {
+   "build": "unsloth-Q3_K_S",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 39.12,
+   "prompt_tps_sd": 2.07,
+   "gen_tps": 9.72,
+   "gen_tps_sd": 0.14,
+   "peak_rss_mb": 1249.9,
+   "file_mb": 1030.947,
+   "peak_anon_mb": 215.1,
+   "load_before": 2.31,
+   "seconds": 112.5,
+   "order": 15,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q3_K": {
+     "count": 132,
+     "mb": 556.892
+    },
+    "Q4_K": {
+     "count": 18,
+     "mb": 42.467
+    },
+    "Q6_K": {
+     "count": 1,
+     "mb": 417.178
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   }
+  },
+  {
+   "build": "Q4_K_S",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 36.12,
+   "prompt_tps_sd": 0.12,
+   "gen_tps": 10.95,
+   "gen_tps_sd": 0.14,
+   "peak_rss_mb": 2304.1,
+   "file_mb": 1071.381,
+   "peak_anon_mb": 1229.1,
+   "load_before": 3.66,
+   "seconds": 117.4,
+   "order": 16,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q4_K": {
+     "count": 187,
+     "mb": 1058.218
+    }
+   }
+  }
+ ],
+ "failed": {
+  "09-IQ2_S": "/lib/x86_64-linux-gnu/libstdc++.so.6(+0xecdb4)[0x7d01b1f12db4]\n/lib/x86_64-linux-gnu/libc.so.6(+0x9cb84)[0x7d01b1c81b84]\n/lib/x86_64-linux-gnu/libc.so.6(__clone+0x44)[0x7d01b1d0ecc4]\n/tmp/np/bin/cpu/llama-b13846/libggml-base.so.1(+0x1847b)[0x7d01b0fe847b]\n/tmp/np/bin/cpu/llama-b13846/libggml-base.so.1(+0x188ff)[0x7d01b0fe88ff]\n/tmp/np/bin/cpu/llama-b13846/libggml-base.so.1(ggml_abort+0x152)[0x7d01b0fe8ad2]\n/tmp/np/bin/cpu/llama-b13846/libggml-base.so.1(ggml_quantize_chunk+0x69d)[0x7d01b0ffef0d]\n"
+ }
+}

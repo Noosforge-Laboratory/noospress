@@ -119,7 +119,7 @@ def main():
             m = matrix(name)
             path = BIG / "models" / f"{build}.gguf"
             info["quantize"] = E.quantize(rec, point, cuda, bf16, m, path, OUT / "imatrix" / f"{name}.state",
-                                          logs / f"quantize-{build}.log")
+                                          logs / f"quantize-{build}.log", exclude=R.exclude(rec, build))
             info["matrix_sha256"] = E.sha256(m)
         else:
             path = E.fetch(build, BIG / "models")
@@ -170,7 +170,8 @@ def main():
         point, name = R.split_id(rec, build)
         path = OUT / "models" / f"{build}.gguf"
         path.parent.mkdir(parents=True, exist_ok=True)
-        E.quantize(rec, point, cuda, bf16, matrix(name), path, OUT / "imatrix" / f"{name}.state", logs / f"release-{build}.log")
+        E.quantize(rec, point, cuda, bf16, matrix(name), path, OUT / "imatrix" / f"{name}.state", logs / f"release-{build}.log",
+                   exclude=R.exclude(rec, build))
         measured = json.loads((res / "builds" / f"{build}.json").read_text())
         if E.sha256(path) != measured["sha256"]:
             path.unlink()

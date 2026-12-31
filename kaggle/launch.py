@@ -100,13 +100,13 @@ def stage(slug: str, smoke: bool) -> Path:
 
 
 def push(a, slug: str) -> None:
-    rec = R.load()
+    rec = R.load(a.recipe)
     keep = a.release.split(",") if a.release else []
     todo = a.builds.split(",") if a.builds else [] if keep else ["s860-mix"] if a.smoke else R.plan(rec)
-    unknown = [b for b in todo if b not in R.plan(rec)] + [b for b in keep if not R.split_id(rec, b)]
+    unknown = [b for b in todo if b not in R.plan(rec) and not R.split_id(rec, b)] + [b for b in keep if not R.split_id(rec, b)]
     if unknown:
         raise SystemExit(f"unknown builds: {unknown}")
-    job = {"recipe": "step1", "data": "data", "gguf": GGUF, "builds": todo, "hours": a.hours, "speed": True,
+    job = {"recipe": a.recipe, "data": "data", "gguf": GGUF, "builds": todo, "hours": a.hours, "speed": True,
            "evaluate": not a.smoke, "prompt": SMOKE_PROMPT if a.smoke or keep else "", "release": keep,
            "matrices": ["unsloth"] if a.smoke else [], "memory": "mix"}
     send(slug, stage(slug, a.smoke), "runner.py", job, gpu=True)
@@ -141,12 +141,12 @@ def send(slug: str, folder: Path, script: str, job: dict, gpu: bool) -> None:
     print(kaggle("kernels", "push", "-p", str(kernel)))
 
 
-def push_types() -> None:
+def push_types(a) -> None:
     """The speed of each type on a CPU. Needs no GPU, so it costs no GPU quota."""
     slug = "noospress-types"
     folder = stage(slug, False)
     shutil.copytree(WORK / "noospress-step1" / "output" / "out" / "imatrix", folder / "prior" / "imatrix", dirs_exist_ok=True)
-    send(slug, folder, "type_speed.py", {"gguf": GGUF, "types": TYPES}, gpu=False)
+    send(slug, folder, "type_speed.py", {"recipe": a.recipe, "gguf": GGUF, "types": a.builds.split(",") if a.builds else TYPES}, gpu=False)
 
 
 def pull(slug: str, smoke: bool) -> None:
@@ -166,11 +166,12 @@ def main() -> None:
     ap.add_argument("--builds", default="")
     ap.add_argument("--release", default="", help="build these finished ones again and keep the files, in out/models")
     ap.add_argument("--hours", type=float, default=9.0, help="start no new build after this time (Kaggle stops at 12)")
-    ap.add_argument("--types", action="store_true", help="the job that measures the speed of each type on a CPU")
+    ap.add_argument("--recipe", default="step1")
+    ap.add_argument("--types", action="store_true", help="the CPU speed job: each type, or the items of --builds")
     a = ap.parse_args()
     slug = "noospress-types" if a.types else "noospress-smoke" if a.smoke else "noospress-step1"
     if a.do == "push" and a.types:
-        push_types()
+        push_types(a)
     elif a.do == "push":
         push(a, slug)
     elif a.do == "status":

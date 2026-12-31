@@ -255,3 +255,12 @@ def test_relabel_keeps_everything_else(tmp_path):
     f = gguf.GGUFReader(str(dst)).fields
     assert f["general.quantized_by"].contents() == "Noospress (Noosforge)" and f["general.tags"].contents() == label.TAGS
     assert f["tokenizer.ggml.tokens"].contents() == ["a", "ệ"]
+
+
+def test_variant_leaves_types_out():
+    rec = {**REC, "variants": {"fast": {"matrix": "mix", "exclude": ["IQ3_S", "IQ2_S"]}}}
+    assert R.split_id(rec, "s860-fast") == ("s860", "mix") and R.split_id(REC, "s860-fast") is None
+    assert R.exclude(rec, "s860-fast") == ["IQ3_S", "IQ2_S"] and R.exclude(rec, "s860-mix") == R.exclude(REC, "s860-mix") == []
+    cmd = R.quantize_cmd(rec, "b", "m", "i", "o", "s", 5, exclude=R.exclude(rec, "s860-fast"))
+    assert cmd[cmd.index("--target-exclude") + 1] == "IQ3_S,IQ2_S" and cmd[-4:-1] == ["m", "o", "F16"]
+    assert "--target-exclude" not in R.quantize_cmd(REC, "b", "m", "i", "o", "s", 5)

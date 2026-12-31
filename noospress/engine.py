@@ -313,12 +313,12 @@ def make_matrix(rec, name: str, bins, cpu_bin, model, data, raw_unsloth, out: Pa
 
 # ---------- quantize ----------
 
-def quantize(rec, point: str, bins, model, matrix, out, state, log, *, max_buffer_mib=None) -> dict:
+def quantize(rec, point: str, bins, model, matrix, out, state, log, *, max_buffer_mib=None, exclude=()) -> dict:
     """Build at or below the target. The tool's own estimate leaves out the metadata it adds, hence the margin."""
     target = R.target_bytes(rec, point)
     limit = target - rec["quantize"]["margin_bytes"]
     for _ in range(3):
-        res = run(R.quantize_cmd(rec, bins, model, matrix, out, state, limit, max_buffer_mib=max_buffer_mib),
+        res = run(R.quantize_cmd(rec, bins, model, matrix, out, state, limit, max_buffer_mib=max_buffer_mib, exclude=exclude),
                   log, env=bin_env(bins))
         size = Path(out).stat().st_size
         if size <= target:

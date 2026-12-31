@@ -37,7 +37,7 @@ def point_of(build: str) -> str | None:
 class Results:
     """Everything that was measured, and a list of what is missing or does not fit together."""
 
-    def __init__(self, results, data):
+    def __init__(self, results, data, builds=BUILDS):
         self.dir, self.scores, self.groups = Path(results), {}, {}
         self.missing, self.broken, self.failed = [], [], []
         self.expected = {("kld", x, s): E.kld_ids(s) for x in E.LANGS for s in E.SPLITS}
@@ -61,9 +61,9 @@ class Results:
         for (x, s), seen in bases.items():
             if len(seen) > 1:
                 self.broken.append(f"the {s} KLD in {LANG[x]} was measured against different reference files")
-        self.meta = {b: self._json(self.dir / "raw" / f"{b}.meta.json") or {} for b in BUILDS}
-        self.speed = {b: self._speed(b) for b in BUILDS}
-        for b in BUILDS:
+        self.meta = {b: self._json(self.dir / "raw" / f"{b}.meta.json") or {} for b in builds}
+        self.speed = {b: self._speed(b) for b in builds}
+        for b in builds:
             self.failed += [{"build": b, **f} for f in self.meta[b].get("failed", [])]
             if d := self._json(self.dir / "failed" / f"{b}.json"):
                 self.failed.append({"build": b, "error": str(d.get("error", "")).strip().rpartition("\n")[2]})
@@ -177,11 +177,11 @@ def compare(res: Results, ours, theirs, task, lang) -> dict | None:
 
 def judge_point(res: Results, point: str) -> dict:
     """Pick the matrix on dev, then test the pick against Unsloth's file on test."""
-    target, unsloth = POINTS[point]
+    unsloth = POINTS[point][1]
     dev = {m: res.mean(f"{point}-{m}", "kld", "vi", "dev") for m in MATRICES}
     dev_en = {m: res.mean(f"{point}-{m}", "kld", "en", "dev") for m in MATRICES}
     dev_en["unsloth"] = res.mean(unsloth, "kld", "en", "dev")
-    out = {"unsloth": unsloth, "target_mb": target, "dev_kld_vi": dev, "dev_kld_en": dev_en, "pick": None,
+    out = {"unsloth": unsloth, "target_mb": POINTS[point][0], "dev_kld_vi": dev, "dev_kld_en": dev_en, "pick": None,
            "state": "undecided", "why": []}
     if None in dev.values() or None in dev_en.values():
         out["why"] = [f"the dev KLD of {point}-{m} is missing" for m in MATRICES if dev[m] is None or dev_en[m] is None]
@@ -190,7 +190,14 @@ def judge_point(res: Results, point: str) -> dict:
         return out
     # Lowest Vietnamese KLD among the matrices that keep English on dev; if none does, the lowest Vietnamese KLD.
     keeps = [m for m in MATRICES if dev_en[m] <= GUARD_KLD * dev_en["unsloth"]]
-    pick = out["pick"] = f"{point}-{min(keeps or MATRICES, key=dev.get)}"
+    out["pick"] = f"{point}-{min(keeps or MATRICES, key=dev.get)}"
+    return {**out, **judge_build(res, point, out["pick"])}
+
+
+def judge_build(res: Results, point: str, pick: str) -> dict:
+    """The test of rules 2 and 3 for one build against Unsloth's file at the point."""
+    target, unsloth = POINTS[point]
+    out = {}
     out["kld"] = {x: compare(res, pick, unsloth, "kld", x) for x in ("vi", "en")}
     out["tasks"] = {t: {x: compare(res, pick, unsloth, t, x) for x in ("vi", "en")} for t in E.TASKS}
     size = res.bytes(pick)

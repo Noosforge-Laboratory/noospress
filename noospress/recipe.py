@@ -36,9 +36,16 @@ def plan(rec: dict) -> list[str]:
 
 
 def split_id(rec: dict, build: str) -> tuple[str, str] | None:
-    """('s860', 'vi') for one of our builds, None for a downloaded file."""
+    """('s860', 'vi') for one of our builds, None for a downloaded file. A variant like `fast` gives the matrix it uses."""
     point, _, matrix = build.partition("-")
+    if point in rec["points"] and matrix in rec.get("variants", {}):
+        return point, rec["variants"][matrix]["matrix"]
     return (point, matrix) if point in rec["points"] and matrix in rec["matrices"] else None
+
+
+def exclude(rec: dict, build: str) -> list[str]:
+    """Types that must not be in this build."""
+    return rec.get("variants", {}).get(build.partition("-")[2], {}).get("exclude", [])
 
 
 def target_bytes(rec: dict, point: str) -> int:
@@ -62,12 +69,15 @@ def probe_cmd(rec, bin_dir, model, text, matrix, out, *, gpu=True) -> list[str]:
             "--probe-chunks", str(rec["probe"]["chunks"]), "-ngl", "99" if gpu else "0"]
 
 
-def quantize_cmd(rec, bin_dir, model, matrix, out, state, limit: int, *, threads=None, max_buffer_mib=None) -> list[str]:
+def quantize_cmd(rec, bin_dir, model, matrix, out, state, limit: int, *, threads=None, max_buffer_mib=None,
+                 exclude=()) -> list[str]:
     """`limit` is in bytes. The type is a placeholder: llama-quantize ignores it with --target-size,
     but it must be there, otherwise the thread count is taken for the type."""
     q = rec["quantize"]
     cmd = [_exe(bin_dir, "llama-quantize"), "--imatrix", str(matrix), "--target-size", f"{limit}b",
            "--target-scoring", q["scoring"], "--state-file", str(state), *q["extra_args"]]
+    if exclude:  # the saved scores hold every type, llama-quantize drops these when it reads them
+        cmd += ["--target-exclude", ",".join(exclude)]
     if max_buffer_mib:
         cmd += ["--max-buffer-size", str(max_buffer_mib)]
     return cmd + [str(model), str(out), "F16", str(threads or os.cpu_count() or 4)]

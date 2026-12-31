@@ -23,7 +23,7 @@ One build for each size, so nothing is picked afterwards. 768 MB is left out: it
 Data, scoring, pins and working rules are those of [CONTRACT.md](CONTRACT.md). The test texts are the same as in step 1, and their
 results are known for other files; no choice for the fast files uses them.
 
-## Addition of 2027-01-01, 01:55: the types, before any score of a fast file
+## Addition of 2027-01-01, 01:50: the types, before any score of a fast file
 
 The whole model in one type, Kaggle CPU (Xeon 2.20 GHz), 4 threads, in the order of measuring
 ([type_speed.json](results/fast/type_speed.json)):

@@ -1,0 +1,11 @@
+{
+ "build": "s1024-fast",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 42.56,
+ "prompt_tps_sd": 0.27,
+ "gen_tps": 12.03,
+ "gen_tps_sd": 0.17,
+ "peak_rss_mb": 1492.9,
+ "file_mb": 1023.934
+}

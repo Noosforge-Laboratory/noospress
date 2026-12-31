@@ -1,0 +1,1861 @@
+{
+ "rows": [
+  {
+   "build": "unsloth-Q4_K_M",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 42.94,
+   "prompt_tps_sd": 0.9,
+   "gen_tps": 11.59,
+   "gen_tps_sd": 0.21,
+   "peak_rss_mb": 1971.2,
+   "file_mb": 1280.836,
+   "peak_anon_mb": 686.9,
+   "load_before": 2.97,
+   "seconds": 100.9,
+   "round": 0,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q4_K": {
+     "count": 98,
+     "mb": 514.327
+    },
+    "Q5_K": {
+     "count": 36,
+     "mb": 207.618
+    },
+    "Q6_K": {
+     "count": 17,
+     "mb": 544.481
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+  },
+  {
+   "build": "s1024-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 45.83,
+   "prompt_tps_sd": 0.71,
+   "gen_tps": 12.18,
+   "gen_tps_sd": 0.12,
+   "peak_rss_mb": 1492.3,
+   "file_mb": 1023.934,
+   "peak_anon_mb": 464.6,
+   "load_before": 3.5,
+   "seconds": 99.3,
+   "round": 0,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 105,
+     "mb": 556.551
+    },
+    "Q3_K": {
+     "count": 22,
+     "mb": 91.928
+    },
+    "Q4_K": {
+     "count": 9,
+     "mb": 292.037
+    },
+    "Q5_K": {
+     "count": 45,
+     "mb": 63.259
+    },
+    "Q6_K": {
+     "count": 5,
+     "mb": 6.962
+    },
+    "Q8_0": {
+     "count": 1,
+     "mb": 0.035
+    }
+   },
+   "sha256": "d3f0c8d743f660af005ce103759a6e7fd3c65ef73b61f4efc540d2fad8e870de"
+  },
+  {
+   "build": "unsloth-Q3_K_S",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 47.88,
+   "prompt_tps_sd": 3.84,
+   "gen_tps": 11.51,
+   "gen_tps_sd": 2.01,
+   "peak_rss_mb": 1249.6,
+   "file_mb": 1030.947,
+   "peak_anon_mb": 215.1,
+   "load_before": 3.6,
+   "seconds": 94.1,
+   "round": 0,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q3_K": {
+     "count": 132,
+     "mb": 556.892
+    },
+    "Q4_K": {
+     "count": 18,
+     "mb": 42.467
+    },
+    "Q6_K": {
+     "count": 1,
+     "mb": 417.178
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "21026bce70a757887bce861047c26966109206ebe2adeb7b662de9a179952d28"
+  },
+  {
+   "build": "s1024-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 46.37,
+   "prompt_tps_sd": 1.25,
+   "gen_tps": 9.48,
+   "gen_tps_sd": 0.12,
+   "peak_rss_mb": 1491.4,
+   "file_mb": 1023.934,
+   "peak_anon_mb": 464.0,
+   "load_before": 3.79,
+   "seconds": 106.5,
+   "round": 0,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ3_S": {
+     "count": 26,
+     "mb": 113.555
+    },
+    "IQ4_XS": {
+     "count": 99,
+     "mb": 514.772
+    },
+    "Q4_K": {
+     "count": 8,
+     "mb": 291.447
+    },
+    "Q5_K": {
+     "count": 47,
+     "mb": 80.56
+    },
+    "Q6_K": {
+     "count": 6,
+     "mb": 10.403
+    },
+    "Q8_0": {
+     "count": 1,
+     "mb": 0.035
+    }
+   },
+   "sha256": "dfb4a1c298b00ba109730b6d5e3e5e916c9bf8787e1ceff252a5e927e6666c3a"
+  },
+  {
+   "build": "s932-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.22,
+   "prompt_tps_sd": 0.11,
+   "gen_tps": 13.16,
+   "gen_tps_sd": 0.18,
+   "peak_rss_mb": 1397.7,
+   "file_mb": 931.934,
+   "peak_anon_mb": 462.3,
+   "load_before": 3.66,
+   "seconds": 93.6,
+   "round": 0,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 76,
+     "mb": 267.631
+    },
+    "Q2_K": {
+     "count": 12,
+     "mb": 44.04
+    },
+    "Q3_K": {
+     "count": 70,
+     "mb": 306.409
+    },
+    "Q4_K": {
+     "count": 9,
+     "mb": 289.696
+    },
+    "Q5_K": {
+     "count": 17,
+     "mb": 7.502
+    },
+    "Q6_K": {
+     "count": 3,
+     "mb": 3.494
+    }
+   },
+   "sha256": "0905036aa10fe37230db721762214b9d38338f5e1952eea8fed94cdc6052fd13"
+  },
+  {
+   "build": "unsloth-UD-IQ3_XXS",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 50.31,
+   "prompt_tps_sd": 0.11,
+   "gen_tps": 6.6,
+   "gen_tps_sd": 0.04,
+   "peak_rss_mb": 1107.8,
+   "file_mb": 931.824,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.58,
+   "seconds": 110.6,
+   "round": 0,
+   "types": {
+    "F16": {
+     "count": 36,
+     "mb": 2.359
+    },
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 4,
+     "mb": 6.046
+    },
+    "IQ2_XS": {
+     "count": 2,
+     "mb": 2.728
+    },
+    "IQ3_S": {
+     "count": 9,
+     "mb": 12.165
+    },
+    "IQ3_XXS": {
+     "count": 112,
+     "mb": 450.38
+    },
+    "IQ4_XS": {
+     "count": 5,
+     "mb": 33.423
+    },
+    "Q5_K": {
+     "count": 1,
+     "mb": 349.635
+    },
+    "Q6_K": {
+     "count": 18,
+     "mb": 61.932
+    }
+   },
+   "sha256": "36347f47f9eab7d433c7c37be1f87ac2253378c3d530da3cb25fb5f71f8f1a58"
+  },
+  {
+   "build": "s932-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.75,
+   "prompt_tps_sd": 0.06,
+   "gen_tps": 6.87,
+   "gen_tps_sd": 0.02,
+   "peak_rss_mb": 1400.2,
+   "file_mb": 931.934,
+   "peak_anon_mb": 464.7,
+   "load_before": 3.62,
+   "seconds": 113.8,
+   "round": 0,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 6,
+     "mb": 18.809
+    },
+    "IQ3_S": {
+     "count": 61,
+     "mb": 266.774
+    },
+    "IQ3_XXS": {
+     "count": 17,
+     "mb": 64.238
+    },
+    "IQ4_XS": {
+     "count": 77,
+     "mb": 265.437
+    },
+    "Q4_K": {
+     "count": 11,
+     "mb": 292.073
+    },
+    "Q5_K": {
+     "count": 11,
+     "mb": 4.506
+    },
+    "Q6_K": {
+     "count": 4,
+     "mb": 6.935
+    }
+   },
+   "sha256": "00578c5fa0336f16d0c4358255124724d433b28874bb0afe57e3f8425eefc199"
+  },
+  {
+   "build": "s860-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.27,
+   "prompt_tps_sd": 0.13,
+   "gen_tps": 12.68,
+   "gen_tps_sd": 0.17,
+   "peak_rss_mb": 1037.0,
+   "file_mb": 859.935,
+   "peak_anon_mb": 173.3,
+   "load_before": 3.61,
+   "seconds": 89.9,
+   "round": 0,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 80,
+     "mb": 250.449
+    },
+    "Q2_K": {
+     "count": 14,
+     "mb": 45.427
+    },
+    "Q3_K": {
+     "count": 72,
+     "mb": 539.334
+    },
+    "Q4_K": {
+     "count": 7,
+     "mb": 0.7
+    },
+    "Q5_K": {
+     "count": 11,
+     "mb": 7.367
+    },
+    "Q6_K": {
+     "count": 3,
+     "mb": 3.494
+    }
+   },
+   "sha256": "12e598e5d90dd2910c9aed563ae40a5714f75c853059fd8fd8c71191e18c67a9"
+  },
+  {
+   "build": "unsloth-UD-IQ2_M",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 45.76,
+   "prompt_tps_sd": 5.08,
+   "gen_tps": 7.06,
+   "gen_tps_sd": 0.1,
+   "peak_rss_mb": 1035.9,
+   "file_mb": 859.857,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.72,
+   "seconds": 113.3,
+   "round": 0,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 77,
+     "mb": 298.926
+    },
+    "IQ2_XS": {
+     "count": 1,
+     "mb": 0.303
+    },
+    "IQ3_S": {
+     "count": 20,
+     "mb": 56.771
+    },
+    "IQ3_XXS": {
+     "count": 34,
+     "mb": 87.908
+    },
+    "Q5_K": {
+     "count": 19,
+     "mb": 401.539
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "7df5673b6c1a8efb3b5f5988a506d991ab936b3e00ad29f94e0f75cfbf8599da"
+  },
+  {
+   "build": "s860-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 46.83,
+   "prompt_tps_sd": 1.32,
+   "gen_tps": 6.54,
+   "gen_tps_sd": 0.04,
+   "peak_rss_mb": 1040.2,
+   "file_mb": 859.935,
+   "peak_anon_mb": 176.8,
+   "load_before": 3.49,
+   "seconds": 119.9,
+   "round": 0,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 6,
+     "mb": 18.809
+    },
+    "IQ3_S": {
+     "count": 61,
+     "mb": 277.559
+    },
+    "IQ3_XXS": {
+     "count": 18,
+     "mb": 69.055
+    },
+    "IQ4_XS": {
+     "count": 67,
+     "mb": 246.932
+    },
+    "Q3_K": {
+     "count": 1,
+     "mb": 218.522
+    },
+    "Q4_K": {
+     "count": 8,
+     "mb": 4.202
+    },
+    "Q5_K": {
+     "count": 21,
+     "mb": 4.731
+    },
+    "Q6_K": {
+     "count": 5,
+     "mb": 6.962
+    }
+   },
+   "sha256": "3cd72af671ddd2d8b7966ffead16043f6b15612abd25591c40a39082317ae960"
+  },
+  {
+   "build": "s860-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.68,
+   "prompt_tps_sd": 0.12,
+   "gen_tps": 6.61,
+   "gen_tps_sd": 0.01,
+   "peak_rss_mb": 1040.1,
+   "file_mb": 859.935,
+   "peak_anon_mb": 176.8,
+   "load_before": 3.79,
+   "seconds": 112.7,
+   "round": 1,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 6,
+     "mb": 18.809
+    },
+    "IQ3_S": {
+     "count": 61,
+     "mb": 277.559
+    },
+    "IQ3_XXS": {
+     "count": 18,
+     "mb": 69.055
+    },
+    "IQ4_XS": {
+     "count": 67,
+     "mb": 246.932
+    },
+    "Q3_K": {
+     "count": 1,
+     "mb": 218.522
+    },
+    "Q4_K": {
+     "count": 8,
+     "mb": 4.202
+    },
+    "Q5_K": {
+     "count": 21,
+     "mb": 4.731
+    },
+    "Q6_K": {
+     "count": 5,
+     "mb": 6.962
+    }
+   },
+   "sha256": "3cd72af671ddd2d8b7966ffead16043f6b15612abd25591c40a39082317ae960"
+  },
+  {
+   "build": "unsloth-UD-IQ2_M",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 49.45,
+   "prompt_tps_sd": 0.05,
+   "gen_tps": 7.27,
+   "gen_tps_sd": 0.05,
+   "peak_rss_mb": 1036.0,
+   "file_mb": 859.857,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.62,
+   "seconds": 108.4,
+   "round": 1,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 77,
+     "mb": 298.926
+    },
+    "IQ2_XS": {
+     "count": 1,
+     "mb": 0.303
+    },
+    "IQ3_S": {
+     "count": 20,
+     "mb": 56.771
+    },
+    "IQ3_XXS": {
+     "count": 34,
+     "mb": 87.908
+    },
+    "Q5_K": {
+     "count": 19,
+     "mb": 401.539
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "7df5673b6c1a8efb3b5f5988a506d991ab936b3e00ad29f94e0f75cfbf8599da"
+  },
+  {
+   "build": "s860-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.05,
+   "prompt_tps_sd": 0.17,
+   "gen_tps": 12.77,
+   "gen_tps_sd": 0.15,
+   "peak_rss_mb": 1036.8,
+   "file_mb": 859.935,
+   "peak_anon_mb": 173.3,
+   "load_before": 3.71,
+   "seconds": 90.1,
+   "round": 1,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 80,
+     "mb": 250.449
+    },
+    "Q2_K": {
+     "count": 14,
+     "mb": 45.427
+    },
+    "Q3_K": {
+     "count": 72,
+     "mb": 539.334
+    },
+    "Q4_K": {
+     "count": 7,
+     "mb": 0.7
+    },
+    "Q5_K": {
+     "count": 11,
+     "mb": 7.367
+    },
+    "Q6_K": {
+     "count": 3,
+     "mb": 3.494
+    }
+   },
+   "sha256": "12e598e5d90dd2910c9aed563ae40a5714f75c853059fd8fd8c71191e18c67a9"
+  },
+  {
+   "build": "s932-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.81,
+   "prompt_tps_sd": 0.1,
+   "gen_tps": 6.4,
+   "gen_tps_sd": 0.63,
+   "peak_rss_mb": 1400.0,
+   "file_mb": 931.934,
+   "peak_anon_mb": 464.7,
+   "load_before": 3.62,
+   "seconds": 115.6,
+   "round": 1,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 6,
+     "mb": 18.809
+    },
+    "IQ3_S": {
+     "count": 61,
+     "mb": 266.774
+    },
+    "IQ3_XXS": {
+     "count": 17,
+     "mb": 64.238
+    },
+    "IQ4_XS": {
+     "count": 77,
+     "mb": 265.437
+    },
+    "Q4_K": {
+     "count": 11,
+     "mb": 292.073
+    },
+    "Q5_K": {
+     "count": 11,
+     "mb": 4.506
+    },
+    "Q6_K": {
+     "count": 4,
+     "mb": 6.935
+    }
+   },
+   "sha256": "00578c5fa0336f16d0c4358255124724d433b28874bb0afe57e3f8425eefc199"
+  },
+  {
+   "build": "unsloth-UD-IQ3_XXS",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 50.28,
+   "prompt_tps_sd": 0.1,
+   "gen_tps": 6.65,
+   "gen_tps_sd": 0.01,
+   "peak_rss_mb": 1108.2,
+   "file_mb": 931.824,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.85,
+   "seconds": 110.7,
+   "round": 1,
+   "types": {
+    "F16": {
+     "count": 36,
+     "mb": 2.359
+    },
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 4,
+     "mb": 6.046
+    },
+    "IQ2_XS": {
+     "count": 2,
+     "mb": 2.728
+    },
+    "IQ3_S": {
+     "count": 9,
+     "mb": 12.165
+    },
+    "IQ3_XXS": {
+     "count": 112,
+     "mb": 450.38
+    },
+    "IQ4_XS": {
+     "count": 5,
+     "mb": 33.423
+    },
+    "Q5_K": {
+     "count": 1,
+     "mb": 349.635
+    },
+    "Q6_K": {
+     "count": 18,
+     "mb": 61.932
+    }
+   },
+   "sha256": "36347f47f9eab7d433c7c37be1f87ac2253378c3d530da3cb25fb5f71f8f1a58"
+  },
+  {
+   "build": "s932-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 47.81,
+   "prompt_tps_sd": 1.02,
+   "gen_tps": 13.17,
+   "gen_tps_sd": 0.2,
+   "peak_rss_mb": 1397.7,
+   "file_mb": 931.934,
+   "peak_anon_mb": 462.3,
+   "load_before": 3.66,
+   "seconds": 90.1,
+   "round": 1,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 76,
+     "mb": 267.631
+    },
+    "Q2_K": {
+     "count": 12,
+     "mb": 44.04
+    },
+    "Q3_K": {
+     "count": 70,
+     "mb": 306.409
+    },
+    "Q4_K": {
+     "count": 9,
+     "mb": 289.696
+    },
+    "Q5_K": {
+     "count": 17,
+     "mb": 7.502
+    },
+    "Q6_K": {
+     "count": 3,
+     "mb": 3.494
+    }
+   },
+   "sha256": "0905036aa10fe37230db721762214b9d38338f5e1952eea8fed94cdc6052fd13"
+  },
+  {
+   "build": "s1024-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 47.29,
+   "prompt_tps_sd": 0.11,
+   "gen_tps": 9.48,
+   "gen_tps_sd": 0.09,
+   "peak_rss_mb": 1491.4,
+   "file_mb": 1023.934,
+   "peak_anon_mb": 464.0,
+   "load_before": 3.66,
+   "seconds": 100.4,
+   "round": 1,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ3_S": {
+     "count": 26,
+     "mb": 113.555
+    },
+    "IQ4_XS": {
+     "count": 99,
+     "mb": 514.772
+    },
+    "Q4_K": {
+     "count": 8,
+     "mb": 291.447
+    },
+    "Q5_K": {
+     "count": 47,
+     "mb": 80.56
+    },
+    "Q6_K": {
+     "count": 6,
+     "mb": 10.403
+    },
+    "Q8_0": {
+     "count": 1,
+     "mb": 0.035
+    }
+   },
+   "sha256": "dfb4a1c298b00ba109730b6d5e3e5e916c9bf8787e1ceff252a5e927e6666c3a"
+  },
+  {
+   "build": "unsloth-Q3_K_S",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 49.59,
+   "prompt_tps_sd": 0.08,
+   "gen_tps": 12.79,
+   "gen_tps_sd": 0.17,
+   "peak_rss_mb": 1249.8,
+   "file_mb": 1030.947,
+   "peak_anon_mb": 215.1,
+   "load_before": 3.62,
+   "seconds": 91.3,
+   "round": 1,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q3_K": {
+     "count": 132,
+     "mb": 556.892
+    },
+    "Q4_K": {
+     "count": 18,
+     "mb": 42.467
+    },
+    "Q6_K": {
+     "count": 1,
+     "mb": 417.178
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "21026bce70a757887bce861047c26966109206ebe2adeb7b662de9a179952d28"
+  },
+  {
+   "build": "s1024-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 47.29,
+   "prompt_tps_sd": 0.07,
+   "gen_tps": 12.29,
+   "gen_tps_sd": 0.17,
+   "peak_rss_mb": 1492.1,
+   "file_mb": 1023.934,
+   "peak_anon_mb": 464.6,
+   "load_before": 4.16,
+   "seconds": 92.6,
+   "round": 1,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 105,
+     "mb": 556.551
+    },
+    "Q3_K": {
+     "count": 22,
+     "mb": 91.928
+    },
+    "Q4_K": {
+     "count": 9,
+     "mb": 292.037
+    },
+    "Q5_K": {
+     "count": 45,
+     "mb": 63.259
+    },
+    "Q6_K": {
+     "count": 5,
+     "mb": 6.962
+    },
+    "Q8_0": {
+     "count": 1,
+     "mb": 0.035
+    }
+   },
+   "sha256": "d3f0c8d743f660af005ce103759a6e7fd3c65ef73b61f4efc540d2fad8e870de"
+  },
+  {
+   "build": "unsloth-Q4_K_M",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 43.6,
+   "prompt_tps_sd": 1.54,
+   "gen_tps": 11.08,
+   "gen_tps_sd": 2.3,
+   "peak_rss_mb": 1971.4,
+   "file_mb": 1280.836,
+   "peak_anon_mb": 686.9,
+   "load_before": 3.66,
+   "seconds": 107.2,
+   "round": 1,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q4_K": {
+     "count": 98,
+     "mb": 514.327
+    },
+    "Q5_K": {
+     "count": 36,
+     "mb": 207.618
+    },
+    "Q6_K": {
+     "count": 17,
+     "mb": 544.481
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+  },
+  {
+   "build": "unsloth-Q4_K_M",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 44.3,
+   "prompt_tps_sd": 0.18,
+   "gen_tps": 12.72,
+   "gen_tps_sd": 0.15,
+   "peak_rss_mb": 1971.3,
+   "file_mb": 1280.836,
+   "peak_anon_mb": 686.9,
+   "load_before": 3.8,
+   "seconds": 97.3,
+   "round": 2,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q4_K": {
+     "count": 98,
+     "mb": 514.327
+    },
+    "Q5_K": {
+     "count": 36,
+     "mb": 207.618
+    },
+    "Q6_K": {
+     "count": 17,
+     "mb": 544.481
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+  },
+  {
+   "build": "s1024-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 47.03,
+   "prompt_tps_sd": 0.85,
+   "gen_tps": 12.31,
+   "gen_tps_sd": 0.17,
+   "peak_rss_mb": 1492.1,
+   "file_mb": 1023.934,
+   "peak_anon_mb": 464.6,
+   "load_before": 3.64,
+   "seconds": 96.9,
+   "round": 2,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 105,
+     "mb": 556.551
+    },
+    "Q3_K": {
+     "count": 22,
+     "mb": 91.928
+    },
+    "Q4_K": {
+     "count": 9,
+     "mb": 292.037
+    },
+    "Q5_K": {
+     "count": 45,
+     "mb": 63.259
+    },
+    "Q6_K": {
+     "count": 5,
+     "mb": 6.962
+    },
+    "Q8_0": {
+     "count": 1,
+     "mb": 0.035
+    }
+   },
+   "sha256": "d3f0c8d743f660af005ce103759a6e7fd3c65ef73b61f4efc540d2fad8e870de"
+  },
+  {
+   "build": "unsloth-Q3_K_S",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 49.93,
+   "prompt_tps_sd": 0.12,
+   "gen_tps": 12.74,
+   "gen_tps_sd": 0.11,
+   "peak_rss_mb": 1249.5,
+   "file_mb": 1030.947,
+   "peak_anon_mb": 215.1,
+   "load_before": 3.58,
+   "seconds": 88.0,
+   "round": 2,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q3_K": {
+     "count": 132,
+     "mb": 556.892
+    },
+    "Q4_K": {
+     "count": 18,
+     "mb": 42.467
+    },
+    "Q6_K": {
+     "count": 1,
+     "mb": 417.178
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "21026bce70a757887bce861047c26966109206ebe2adeb7b662de9a179952d28"
+  },
+  {
+   "build": "s1024-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 47.42,
+   "prompt_tps_sd": 0.07,
+   "gen_tps": 9.52,
+   "gen_tps_sd": 0.06,
+   "peak_rss_mb": 1491.6,
+   "file_mb": 1023.934,
+   "peak_anon_mb": 464.0,
+   "load_before": 3.88,
+   "seconds": 100.8,
+   "round": 2,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ3_S": {
+     "count": 26,
+     "mb": 113.555
+    },
+    "IQ4_XS": {
+     "count": 99,
+     "mb": 514.772
+    },
+    "Q4_K": {
+     "count": 8,
+     "mb": 291.447
+    },
+    "Q5_K": {
+     "count": 47,
+     "mb": 80.56
+    },
+    "Q6_K": {
+     "count": 6,
+     "mb": 10.403
+    },
+    "Q8_0": {
+     "count": 1,
+     "mb": 0.035
+    }
+   },
+   "sha256": "dfb4a1c298b00ba109730b6d5e3e5e916c9bf8787e1ceff252a5e927e6666c3a"
+  },
+  {
+   "build": "s932-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.24,
+   "prompt_tps_sd": 0.09,
+   "gen_tps": 13.28,
+   "gen_tps_sd": 0.18,
+   "peak_rss_mb": 1397.7,
+   "file_mb": 931.934,
+   "peak_anon_mb": 462.3,
+   "load_before": 3.98,
+   "seconds": 89.2,
+   "round": 2,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 76,
+     "mb": 267.631
+    },
+    "Q2_K": {
+     "count": 12,
+     "mb": 44.04
+    },
+    "Q3_K": {
+     "count": 70,
+     "mb": 306.409
+    },
+    "Q4_K": {
+     "count": 9,
+     "mb": 289.696
+    },
+    "Q5_K": {
+     "count": 17,
+     "mb": 7.502
+    },
+    "Q6_K": {
+     "count": 3,
+     "mb": 3.494
+    }
+   },
+   "sha256": "0905036aa10fe37230db721762214b9d38338f5e1952eea8fed94cdc6052fd13"
+  },
+  {
+   "build": "unsloth-UD-IQ3_XXS",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 50.44,
+   "prompt_tps_sd": 0.08,
+   "gen_tps": 5.94,
+   "gen_tps_sd": 0.66,
+   "peak_rss_mb": 1107.8,
+   "file_mb": 931.824,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.68,
+   "seconds": 116.4,
+   "round": 2,
+   "types": {
+    "F16": {
+     "count": 36,
+     "mb": 2.359
+    },
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 4,
+     "mb": 6.046
+    },
+    "IQ2_XS": {
+     "count": 2,
+     "mb": 2.728
+    },
+    "IQ3_S": {
+     "count": 9,
+     "mb": 12.165
+    },
+    "IQ3_XXS": {
+     "count": 112,
+     "mb": 450.38
+    },
+    "IQ4_XS": {
+     "count": 5,
+     "mb": 33.423
+    },
+    "Q5_K": {
+     "count": 1,
+     "mb": 349.635
+    },
+    "Q6_K": {
+     "count": 18,
+     "mb": 61.932
+    }
+   },
+   "sha256": "36347f47f9eab7d433c7c37be1f87ac2253378c3d530da3cb25fb5f71f8f1a58"
+  },
+  {
+   "build": "s932-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.66,
+   "prompt_tps_sd": 0.19,
+   "gen_tps": 6.87,
+   "gen_tps_sd": 0.03,
+   "peak_rss_mb": 1400.1,
+   "file_mb": 931.934,
+   "peak_anon_mb": 464.7,
+   "load_before": 3.89,
+   "seconds": 115.9,
+   "round": 2,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 6,
+     "mb": 18.809
+    },
+    "IQ3_S": {
+     "count": 61,
+     "mb": 266.774
+    },
+    "IQ3_XXS": {
+     "count": 17,
+     "mb": 64.238
+    },
+    "IQ4_XS": {
+     "count": 77,
+     "mb": 265.437
+    },
+    "Q4_K": {
+     "count": 11,
+     "mb": 292.073
+    },
+    "Q5_K": {
+     "count": 11,
+     "mb": 4.506
+    },
+    "Q6_K": {
+     "count": 4,
+     "mb": 6.935
+    }
+   },
+   "sha256": "00578c5fa0336f16d0c4358255124724d433b28874bb0afe57e3f8425eefc199"
+  },
+  {
+   "build": "s860-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.31,
+   "prompt_tps_sd": 0.15,
+   "gen_tps": 12.68,
+   "gen_tps_sd": 0.18,
+   "peak_rss_mb": 1036.5,
+   "file_mb": 859.935,
+   "peak_anon_mb": 173.3,
+   "load_before": 3.64,
+   "seconds": 90.2,
+   "round": 2,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 80,
+     "mb": 250.449
+    },
+    "Q2_K": {
+     "count": 14,
+     "mb": 45.427
+    },
+    "Q3_K": {
+     "count": 72,
+     "mb": 539.334
+    },
+    "Q4_K": {
+     "count": 7,
+     "mb": 0.7
+    },
+    "Q5_K": {
+     "count": 11,
+     "mb": 7.367
+    },
+    "Q6_K": {
+     "count": 3,
+     "mb": 3.494
+    }
+   },
+   "sha256": "12e598e5d90dd2910c9aed563ae40a5714f75c853059fd8fd8c71191e18c67a9"
+  },
+  {
+   "build": "unsloth-UD-IQ2_M",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 49.49,
+   "prompt_tps_sd": 0.2,
+   "gen_tps": 7.29,
+   "gen_tps_sd": 0.02,
+   "peak_rss_mb": 1035.6,
+   "file_mb": 859.857,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.61,
+   "seconds": 107.4,
+   "round": 2,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 77,
+     "mb": 298.926
+    },
+    "IQ2_XS": {
+     "count": 1,
+     "mb": 0.303
+    },
+    "IQ3_S": {
+     "count": 20,
+     "mb": 56.771
+    },
+    "IQ3_XXS": {
+     "count": 34,
+     "mb": 87.908
+    },
+    "Q5_K": {
+     "count": 19,
+     "mb": 401.539
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "7df5673b6c1a8efb3b5f5988a506d991ab936b3e00ad29f94e0f75cfbf8599da"
+  },
+  {
+   "build": "s860-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 49.17,
+   "prompt_tps_sd": 0.06,
+   "gen_tps": 6.64,
+   "gen_tps_sd": 0.02,
+   "peak_rss_mb": 1040.2,
+   "file_mb": 859.935,
+   "peak_anon_mb": 176.8,
+   "load_before": 3.62,
+   "seconds": 111.9,
+   "round": 2,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 6,
+     "mb": 18.809
+    },
+    "IQ3_S": {
+     "count": 61,
+     "mb": 277.559
+    },
+    "IQ3_XXS": {
+     "count": 18,
+     "mb": 69.055
+    },
+    "IQ4_XS": {
+     "count": 67,
+     "mb": 246.932
+    },
+    "Q3_K": {
+     "count": 1,
+     "mb": 218.522
+    },
+    "Q4_K": {
+     "count": 8,
+     "mb": 4.202
+    },
+    "Q5_K": {
+     "count": 21,
+     "mb": 4.731
+    },
+    "Q6_K": {
+     "count": 5,
+     "mb": 6.962
+    }
+   },
+   "sha256": "3cd72af671ddd2d8b7966ffead16043f6b15612abd25591c40a39082317ae960"
+  },
+  {
+   "build": "s860-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 49.1,
+   "prompt_tps_sd": 0.15,
+   "gen_tps": 6.67,
+   "gen_tps_sd": 0.02,
+   "peak_rss_mb": 1040.2,
+   "file_mb": 859.935,
+   "peak_anon_mb": 176.8,
+   "load_before": 3.63,
+   "seconds": 111.6,
+   "round": 3,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 6,
+     "mb": 18.809
+    },
+    "IQ3_S": {
+     "count": 61,
+     "mb": 277.559
+    },
+    "IQ3_XXS": {
+     "count": 18,
+     "mb": 69.055
+    },
+    "IQ4_XS": {
+     "count": 67,
+     "mb": 246.932
+    },
+    "Q3_K": {
+     "count": 1,
+     "mb": 218.522
+    },
+    "Q4_K": {
+     "count": 8,
+     "mb": 4.202
+    },
+    "Q5_K": {
+     "count": 21,
+     "mb": 4.731
+    },
+    "Q6_K": {
+     "count": 5,
+     "mb": 6.962
+    }
+   },
+   "sha256": "3cd72af671ddd2d8b7966ffead16043f6b15612abd25591c40a39082317ae960"
+  },
+  {
+   "build": "unsloth-UD-IQ2_M",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 43.42,
+   "prompt_tps_sd": 6.99,
+   "gen_tps": 7.26,
+   "gen_tps_sd": 0.05,
+   "peak_rss_mb": 1035.9,
+   "file_mb": 859.857,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.63,
+   "seconds": 115.6,
+   "round": 3,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 77,
+     "mb": 298.926
+    },
+    "IQ2_XS": {
+     "count": 1,
+     "mb": 0.303
+    },
+    "IQ3_S": {
+     "count": 20,
+     "mb": 56.771
+    },
+    "IQ3_XXS": {
+     "count": 34,
+     "mb": 87.908
+    },
+    "Q5_K": {
+     "count": 19,
+     "mb": 401.539
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "7df5673b6c1a8efb3b5f5988a506d991ab936b3e00ad29f94e0f75cfbf8599da"
+  },
+  {
+   "build": "s860-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.19,
+   "prompt_tps_sd": 0.17,
+   "gen_tps": 12.63,
+   "gen_tps_sd": 0.2,
+   "peak_rss_mb": 1036.6,
+   "file_mb": 859.935,
+   "peak_anon_mb": 173.3,
+   "load_before": 3.56,
+   "seconds": 90.1,
+   "round": 3,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 80,
+     "mb": 250.449
+    },
+    "Q2_K": {
+     "count": 14,
+     "mb": 45.427
+    },
+    "Q3_K": {
+     "count": 72,
+     "mb": 539.334
+    },
+    "Q4_K": {
+     "count": 7,
+     "mb": 0.7
+    },
+    "Q5_K": {
+     "count": 11,
+     "mb": 7.367
+    },
+    "Q6_K": {
+     "count": 3,
+     "mb": 3.494
+    }
+   },
+   "sha256": "12e598e5d90dd2910c9aed563ae40a5714f75c853059fd8fd8c71191e18c67a9"
+  },
+  {
+   "build": "s932-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 48.15,
+   "prompt_tps_sd": 0.29,
+   "gen_tps": 6.79,
+   "gen_tps_sd": 0.02,
+   "peak_rss_mb": 1400.0,
+   "file_mb": 931.934,
+   "peak_anon_mb": 464.7,
+   "load_before": 3.63,
+   "seconds": 113.1,
+   "round": 3,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 6,
+     "mb": 18.809
+    },
+    "IQ3_S": {
+     "count": 61,
+     "mb": 266.774
+    },
+    "IQ3_XXS": {
+     "count": 17,
+     "mb": 64.238
+    },
+    "IQ4_XS": {
+     "count": 77,
+     "mb": 265.437
+    },
+    "Q4_K": {
+     "count": 11,
+     "mb": 292.073
+    },
+    "Q5_K": {
+     "count": 11,
+     "mb": 4.506
+    },
+    "Q6_K": {
+     "count": 4,
+     "mb": 6.935
+    }
+   },
+   "sha256": "00578c5fa0336f16d0c4358255124724d433b28874bb0afe57e3f8425eefc199"
+  },
+  {
+   "build": "unsloth-UD-IQ3_XXS",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 50.17,
+   "prompt_tps_sd": 0.13,
+   "gen_tps": 6.3,
+   "gen_tps_sd": 0.62,
+   "peak_rss_mb": 1108.0,
+   "file_mb": 931.824,
+   "peak_anon_mb": 172.6,
+   "load_before": 3.63,
+   "seconds": 113.7,
+   "round": 3,
+   "types": {
+    "F16": {
+     "count": 36,
+     "mb": 2.359
+    },
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ2_S": {
+     "count": 4,
+     "mb": 6.046
+    },
+    "IQ2_XS": {
+     "count": 2,
+     "mb": 2.728
+    },
+    "IQ3_S": {
+     "count": 9,
+     "mb": 12.165
+    },
+    "IQ3_XXS": {
+     "count": 112,
+     "mb": 450.38
+    },
+    "IQ4_XS": {
+     "count": 5,
+     "mb": 33.423
+    },
+    "Q5_K": {
+     "count": 1,
+     "mb": 349.635
+    },
+    "Q6_K": {
+     "count": 18,
+     "mb": 61.932
+    }
+   },
+   "sha256": "36347f47f9eab7d433c7c37be1f87ac2253378c3d530da3cb25fb5f71f8f1a58"
+  },
+  {
+   "build": "s932-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 47.63,
+   "prompt_tps_sd": 0.28,
+   "gen_tps": 12.98,
+   "gen_tps_sd": 0.14,
+   "peak_rss_mb": 1397.6,
+   "file_mb": 931.934,
+   "peak_anon_mb": 462.3,
+   "load_before": 3.63,
+   "seconds": 93.1,
+   "round": 3,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 76,
+     "mb": 267.631
+    },
+    "Q2_K": {
+     "count": 12,
+     "mb": 44.04
+    },
+    "Q3_K": {
+     "count": 70,
+     "mb": 306.409
+    },
+    "Q4_K": {
+     "count": 9,
+     "mb": 289.696
+    },
+    "Q5_K": {
+     "count": 17,
+     "mb": 7.502
+    },
+    "Q6_K": {
+     "count": 3,
+     "mb": 3.494
+    }
+   },
+   "sha256": "0905036aa10fe37230db721762214b9d38338f5e1952eea8fed94cdc6052fd13"
+  },
+  {
+   "build": "s1024-mix",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 44.76,
+   "prompt_tps_sd": 3.55,
+   "gen_tps": 9.5,
+   "gen_tps_sd": 0.07,
+   "peak_rss_mb": 1491.5,
+   "file_mb": 1023.934,
+   "peak_anon_mb": 464.1,
+   "load_before": 3.55,
+   "seconds": 104.1,
+   "round": 3,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ3_S": {
+     "count": 26,
+     "mb": 113.555
+    },
+    "IQ4_XS": {
+     "count": 99,
+     "mb": 514.772
+    },
+    "Q4_K": {
+     "count": 8,
+     "mb": 291.447
+    },
+    "Q5_K": {
+     "count": 47,
+     "mb": 80.56
+    },
+    "Q6_K": {
+     "count": 6,
+     "mb": 10.403
+    },
+    "Q8_0": {
+     "count": 1,
+     "mb": 0.035
+    }
+   },
+   "sha256": "dfb4a1c298b00ba109730b6d5e3e5e916c9bf8787e1ceff252a5e927e6666c3a"
+  },
+  {
+   "build": "unsloth-Q3_K_S",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 45.11,
+   "prompt_tps_sd": 9.47,
+   "gen_tps": 12.71,
+   "gen_tps_sd": 0.18,
+   "peak_rss_mb": 1249.5,
+   "file_mb": 1030.947,
+   "peak_anon_mb": 215.1,
+   "load_before": 3.57,
+   "seconds": 102.5,
+   "round": 3,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q3_K": {
+     "count": 132,
+     "mb": 556.892
+    },
+    "Q4_K": {
+     "count": 18,
+     "mb": 42.467
+    },
+    "Q6_K": {
+     "count": 1,
+     "mb": 417.178
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "21026bce70a757887bce861047c26966109206ebe2adeb7b662de9a179952d28"
+  },
+  {
+   "build": "s1024-fast",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 46.97,
+   "prompt_tps_sd": 0.23,
+   "gen_tps": 12.32,
+   "gen_tps_sd": 0.12,
+   "peak_rss_mb": 1491.9,
+   "file_mb": 1023.934,
+   "peak_anon_mb": 464.6,
+   "load_before": 3.69,
+   "seconds": 97.7,
+   "round": 3,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "IQ4_XS": {
+     "count": 105,
+     "mb": 556.551
+    },
+    "Q3_K": {
+     "count": 22,
+     "mb": 91.928
+    },
+    "Q4_K": {
+     "count": 9,
+     "mb": 292.037
+    },
+    "Q5_K": {
+     "count": 45,
+     "mb": 63.259
+    },
+    "Q6_K": {
+     "count": 5,
+     "mb": 6.962
+    },
+    "Q8_0": {
+     "count": 1,
+     "mb": 0.035
+    }
+   },
+   "sha256": "d3f0c8d743f660af005ce103759a6e7fd3c65ef73b61f4efc540d2fad8e870de"
+  },
+  {
+   "build": "unsloth-Q4_K_M",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "threads": 4,
+   "prompt_tps": 44.4,
+   "prompt_tps_sd": 0.13,
+   "gen_tps": 12.89,
+   "gen_tps_sd": 0.17,
+   "peak_rss_mb": 1971.4,
+   "file_mb": 1280.836,
+   "peak_anon_mb": 686.9,
+   "load_before": 3.59,
+   "seconds": 101.8,
+   "round": 3,
+   "types": {
+    "F32": {
+     "count": 133,
+     "mb": 2.195
+    },
+    "Q4_K": {
+     "count": 98,
+     "mb": 514.327
+    },
+    "Q5_K": {
+     "count": 36,
+     "mb": 207.618
+    },
+    "Q6_K": {
+     "count": 17,
+     "mb": 544.481
+    },
+    "Q8_0": {
+     "count": 36,
+     "mb": 1.253
+    }
+   },
+   "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+  }
+ ],
+ "failed": {}
+}

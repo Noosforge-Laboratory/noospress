@@ -24,7 +24,7 @@
 
 ---
 
-> **Status:** v0.1.0, a first experiment with one model, Qwen3.5-2B, in two languages. There is no one-command tool for your own model yet.
+> **Status:** v0.2.0, an early experiment with one model, Qwen3.5-2B, in two languages. There is no one-command tool for your own model yet.
 
 > **Author:** Nguyễn Huỳnh Đăng Nhựt ([@nhdnhut](https://github.com/nhdnhut)). AI agents write most of this project.
 
@@ -41,36 +41,43 @@ Qwen3.5-2B, scores on the test half of the data. *Four tasks* is the plain mean 
 | Original (BF16) | 3776 MB | 75.1 | 83.9 | 0 | 0 |
 | Usual 4-bit (Unsloth Q4_K_M) | 1281 MB | 73.9 | 82.5 | 0.025 | 0.019 |
 | **Noospress 1024 MB** | 1024 MB | **74.1** | **81.3** | **0.048** | **0.039** |
+| **Noospress 1024 MB Fast** | 1024 MB | **72.1** | **80.5** | **0.049** | **0.041** |
 | Unsloth Q3_K_S | 1031 MB | 62.9 | 75.3 | 0.185 | 0.131 |
 | **Noospress 932 MB** | 932 MB | **64.2** | **73.9** | **0.085** | **0.074** |
+| **Noospress 932 MB Fast** | 932 MB | **67.9** | **79.4** | **0.099** | **0.086** |
 | Unsloth UD-IQ3_XXS | 932 MB | 56.5 | 70.9 | 0.208 | 0.140 |
 | **Noospress 860 MB** | 860 MB | **65.2** | **73.7** | **0.135** | **0.129** |
+| **Noospress 860 MB Fast** | 860 MB | **65.7** | **78.9** | **0.148** | **0.142** |
 | Unsloth UD-IQ2_M | 860 MB | 44.0 | 54.3 | 0.381 | 0.249 |
 | **Noospress 768 MB** | 768 MB | **57.6** | **65.5** | **0.223** | **0.204** |
 | Unsloth UD-IQ2_XXS | 768 MB | 22.0 | 27.9 | 1.063 | 0.632 |
 
 What we found, good and bad:
 
-- **At all four sizes our file is closer to the original than Unsloth's file of the same size**, in both languages, and no task is significantly worse. The rule for this was [written down before the first result](CONTRACT.md).
-- **We missed our own promise.** We wanted 20% less than the usual 4-bit with at most 1 point lost. The 1024 MB file is 20.06% smaller. Vietnamese changed by +0.15 points (95% interval −2.75 to +3.16), but English lost 1.18 (−3.30 to +1.06).
-- **Below 1 GB the loss is large.** Vietnamese reading falls from 71.7 (4-bit) to 59.4 at 932 MB and 46.6 at 768 MB, where guessing gives 25. Use the smallest files only when nothing else fits.
+- **At every size our files are closer to the original than Unsloth's file of the same size**, in both languages, and no task is significantly worse. The rules were written down before the results, for the [first files](CONTRACT.md) and for the [fast ones](CONTRACT-2-fast.md).
+- **We missed our own promise.** We wanted 20% less than the usual 4-bit with at most 1 point lost. The 1024 MB file is 20.06% smaller. Vietnamese changed by +0.15 points (95% interval −2.75 to +3.16), but English lost 1.18 (−3.30 to +1.06). The fast file of that size lost 1.84 and 2.04.
+- **Below 1 GB the loss is large.** Vietnamese reading falls from 71.7 (4-bit) to 65.1 or 59.4 at 932 MB (fast or first file) and 46.6 at 768 MB, where guessing gives 25. Use the smallest files only when nothing else fits.
 - **The gain comes mostly from the recipe, not from the language of the text.** We expected Vietnamese calibration text to be the key. With Unsloth's own importance matrix in our recipe the results are almost as good; mixed English and Vietnamese text brings the Vietnamese distance down by another 3 to 8%.
-- **Small is not fast.** On a CPU with 4 threads our files write 21 to 46% slower than the usual 4-bit.
+- **Small can be fast, for a small price.** On a CPU our first files write 21 to 46% slower than the usual 4-bit. The fast files write at least as fast as it. They are 4 to 16% further from the original than the first files of the same size. At 1024 MB they also score a little lower, within the uncertainty. At 932 and 860 MB they score higher, mostly in English function calling and Vietnamese reading.
 
-| On a CPU, 4 threads (Xeon 2.00 GHz) | Peak memory | Writing, tokens per second |
+| On a CPU, 4 threads (Xeon 2.20 GHz) | Peak memory | Writing, tokens per second |
 |---|---|---|
-| Usual 4-bit (Unsloth Q4_K_M) | 1971 MB | 12.4 |
-| Unsloth Q3_K_S | 1248 MB | 12.0 |
-| Noospress 1024 MB | 1491 MB | 9.7 |
-| Noospress 932 MB | 1400 MB | 7.5 |
-| Noospress 860 MB | 1040 MB | 7.2 |
-| Noospress 768 MB | 945 MB | 6.6 |
+| Usual 4-bit (Unsloth Q4_K_M) | 1971 MB | 12.1 |
+| Unsloth Q3_K_S | 1250 MB | 12.4 |
+| Noospress 1024 MB | 1491 MB | 9.5 |
+| **Noospress 1024 MB Fast** | 1492 MB | **12.3** |
+| Noospress 932 MB | 1400 MB | 6.7 |
+| **Noospress 932 MB Fast** | 1398 MB | **13.1** |
+| Noospress 860 MB | 1040 MB | 6.6 |
+| **Noospress 860 MB Fast** | 1037 MB | **12.7** |
 
-All 22 files, each task and all intervals: [results/REPORT.md](results/REPORT.md). Every single answer: `results/raw/`.
+Mean of 4 rounds in one session. The 768 MB file was timed in an earlier session: 945 MB of memory and 6.6 tokens per second, where the usual 4-bit reached 12.4.
+
+Each task and all intervals: [the first 22 files](results/REPORT.md) and [the fast files](results/fast/REPORT.md). Every single answer: `results/raw/`.
 
 ## Usage
 
-The files are normal GGUF, nothing else has to be installed. Take the 1024 MB file unless your memory is too small for it.
+The files are normal GGUF, nothing else has to be installed. Take the 1024 MB file for the best answers, or 1024 MB Fast if the first one writes too slowly for you. With less memory, take 860 MB Fast.
 
 ```bash
 ollama run hf.co/noosforge/Qwen3.5-2B-Noospress-GGUF:Qwen3.5-2B-Noospress-1024MB.gguf
@@ -79,6 +86,8 @@ ollama run hf.co/noosforge/Qwen3.5-2B-Noospress-GGUF:Qwen3.5-2B-Noospress-1024MB
 ```bash
 llama-server -hf noosforge/Qwen3.5-2B-Noospress-GGUF --hf-file Qwen3.5-2B-Noospress-1024MB.gguf
 ```
+
+For another file, change the size in the name, for example `Qwen3.5-2B-Noospress-860MB-Fast.gguf`.
 
 In LM Studio, search for `noosforge/Qwen3.5-2B-Noospress-GGUF`. The files are for text only, without the vision part of the model.
 
@@ -90,6 +99,8 @@ Everything is done with [llama.cpp](https://github.com/ggml-org/llama.cpp) b1384
 2. Measure for each of the 187 weight tensors how far the model moves away when only that one gets worse (`llama-imatrix --dkl-probe`).
 3. Let `llama-quantize --target-size` spend the bytes where they matter most.
 
+For the fast files, step 3 may not use the types that a CPU computes slowly. We [timed each type alone](CONTRACT-2-fast.md) and left the slow ones out before any score was known. The slowest, IQ3_S, writes 3 times slower than Q3_K at the same size.
+
 The last step can run with little memory: with `--max-buffer-size 256` it peaked at 1.3 GB when the scores were already there. The first two need more; we ran them on a GPU.
 
 ## Measure it again
@@ -99,10 +110,11 @@ git clone https://github.com/Noosforge-Laboratory/noospress && cd noospress
 uv sync
 uv run pytest                                                          # about 2 minutes
 uv run python -m noospress.report --results results --data data       # the report from the raw answers
+uv run python -m noospress.report_fast --results results --data data  # the same for the fast files
 uv run python kaggle/launch.py push                                    # all of it, on your own Kaggle account
 ```
 
-The full run took about 11 hours of a free Kaggle GPU (T4). The notebook and the data set it makes are private.
+That command makes the first files; add `--recipe step2 --builds s1024-fast,s932-fast,s860-fast` for the fast ones. The full run took about 11 hours of a free Kaggle GPU (T4), the fast files another 1.2. The notebook and the data set it makes are private.
 
 ## Limits
 
@@ -119,8 +131,9 @@ The full run took about 11 hours of a free Kaggle GPU (T4). The notebook and the
 | Document | Content |
 |---|---|
 | [CONTRACT.md](CONTRACT.md) | The question, the rule and the changes to it, all from before the first result |
-| [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | The next step, not done yet: files that are also fast on a CPU |
-| [results/REPORT.md](results/REPORT.md) | All results, with intervals |
+| [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | The rule for the fast files, and the speed of each type |
+| [results/REPORT.md](results/REPORT.md) | All results of the first files, with intervals |
+| [results/fast/REPORT.md](results/fast/REPORT.md) | All results of the fast files |
 | [data/SOURCES.md](data/SOURCES.md) | Where each text comes from and how it was filtered |
 
 ## Contributing

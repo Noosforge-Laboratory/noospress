@@ -1,0 +1,11 @@
+{
+ "build": "s860-fast",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "prompt_tps": 45.22,
+ "prompt_tps_sd": 0.24,
+ "gen_tps": 12.89,
+ "gen_tps_sd": 0.25,
+ "peak_rss_mb": 1082.1,
+ "file_mb": 859.935
+}

@@ -18,7 +18,7 @@
 
 ---
 
-> **Tình trạng:** v0.1.0, thử nghiệm đầu tiên với một model là Qwen3.5-2B và hai ngôn ngữ. Chưa có công cụ một lệnh để nén model của riêng bạn.
+> **Tình trạng:** v0.2.0, thử nghiệm ban đầu với một model là Qwen3.5-2B và hai ngôn ngữ. Chưa có công cụ một lệnh để nén model của riêng bạn.
 
 > **Tác giả:** Nguyễn Huỳnh Đăng Nhựt ([@nhdnhut](https://github.com/nhdnhut)). Phần lớn dự án do các agent AI viết.
 
@@ -37,38 +37,45 @@ Qwen3.5-2B, điểm trên phần dữ liệu kiểm tra. *Bốn bài* là trung 
 | Bản gốc (BF16) | 3776 MB | 75,1 | 83,9 | 0 | 0 |
 | 4-bit thông dụng (Unsloth Q4_K_M) | 1281 MB | 73,9 | 82,5 | 0,025 | 0,019 |
 | **Noospress 1024 MB** | 1024 MB | **74,1** | **81,3** | **0,048** | **0,039** |
+| **Noospress 1024 MB Fast** | 1024 MB | **72,1** | **80,5** | **0,049** | **0,041** |
 | Unsloth Q3_K_S | 1031 MB | 62,9 | 75,3 | 0,185 | 0,131 |
 | **Noospress 932 MB** | 932 MB | **64,2** | **73,9** | **0,085** | **0,074** |
+| **Noospress 932 MB Fast** | 932 MB | **67,9** | **79,4** | **0,099** | **0,086** |
 | Unsloth UD-IQ3_XXS | 932 MB | 56,5 | 70,9 | 0,208 | 0,140 |
 | **Noospress 860 MB** | 860 MB | **65,2** | **73,7** | **0,135** | **0,129** |
+| **Noospress 860 MB Fast** | 860 MB | **65,7** | **78,9** | **0,148** | **0,142** |
 | Unsloth UD-IQ2_M | 860 MB | 44,0 | 54,3 | 0,381 | 0,249 |
 | **Noospress 768 MB** | 768 MB | **57,6** | **65,5** | **0,223** | **0,204** |
 | Unsloth UD-IQ2_XXS | 768 MB | 22,0 | 27,9 | 1,063 | 0,632 |
 
 Những gì chúng tôi thấy, cả tốt lẫn xấu:
 
-- **Ở cả bốn mức dung lượng, file của chúng tôi giống bản gốc hơn file Unsloth cùng cỡ**, ở cả hai ngôn ngữ, và không bài nào kém đi rõ rệt. Luật chấm được [viết ra trước khi có kết quả đầu tiên](CONTRACT.md).
-- **Chúng tôi chưa giữ được lời hứa của mình.** Mục tiêu là nhẹ hơn bản 4-bit 20% và mất không quá 1 điểm. File 1024 MB nhẹ hơn 20,06%. Tiếng Việt thay đổi +0,15 điểm (khoảng tin cậy 95% từ −2,75 đến +3,16), nhưng tiếng Anh mất 1,18 điểm (−3,30 đến +1,06).
-- **Dưới 1 GB thì mất nhiều.** Điểm đọc hiểu tiếng Việt giảm từ 71,7 (4-bit) còn 59,4 ở 932 MB và 46,6 ở 768 MB, trong khi đoán bừa được 25. Chỉ dùng file nhỏ nhất khi không còn file nào khác vừa máy.
+- **Ở mọi mức dung lượng, file của chúng tôi giống bản gốc hơn file Unsloth cùng cỡ**, ở cả hai ngôn ngữ, và không bài nào kém đi rõ rệt. Luật chấm được viết ra trước khi có kết quả, cho cả [các file đầu](CONTRACT.md) lẫn [các file nhanh](CONTRACT-2-fast.md).
+- **Chúng tôi chưa giữ được lời hứa của mình.** Mục tiêu là nhẹ hơn bản 4-bit 20% và mất không quá 1 điểm. File 1024 MB nhẹ hơn 20,06%. Tiếng Việt thay đổi +0,15 điểm (khoảng tin cậy 95% từ −2,75 đến +3,16), nhưng tiếng Anh mất 1,18 điểm (−3,30 đến +1,06). File nhanh cùng cỡ mất 1,84 và 2,04 điểm.
+- **Dưới 1 GB thì mất nhiều.** Điểm đọc hiểu tiếng Việt giảm từ 71,7 (4-bit) còn 65,1 hoặc 59,4 ở 932 MB (file nhanh hoặc file đầu) và 46,6 ở 768 MB, trong khi đoán bừa được 25. Chỉ dùng file nhỏ nhất khi không còn file nào khác vừa máy.
 - **Phần hơn chủ yếu đến từ công thức nén, không phải từ ngôn ngữ của dữ liệu.** Chúng tôi từng nghĩ văn bản tiếng Việt là chìa khóa. Nhưng khi dùng ma trận của chính Unsloth trong công thức này, kết quả gần như tốt ngang. Văn bản trộn Anh và Việt giảm thêm 3 đến 8% độ lệch ở tiếng Việt.
-- **Nhẹ không có nghĩa là nhanh.** Trên CPU 4 luồng, file của chúng tôi viết chậm hơn bản 4-bit thông dụng từ 21 đến 46%.
+- **Nhẹ vẫn có thể nhanh, với một cái giá nhỏ.** Trên CPU, các file đầu của chúng tôi viết chậm hơn bản 4-bit thông dụng từ 21 đến 46%. Các file nhanh viết ít nhất là ngang bản đó. Chúng lệch khỏi bản gốc nhiều hơn 4 đến 16% so với file đầu cùng cỡ. Ở 1024 MB, điểm cũng thấp hơn một chút, trong mức sai số. Ở 932 và 860 MB, điểm lại cao hơn, chủ yếu ở gọi công cụ tiếng Anh và đọc hiểu tiếng Việt.
 
-| Trên CPU, 4 luồng (Xeon 2.00 GHz) | RAM tối đa | Tốc độ viết, token mỗi giây |
+| Trên CPU, 4 luồng (Xeon 2.20 GHz) | RAM tối đa | Tốc độ viết, token mỗi giây |
 |---|---|---|
-| 4-bit thông dụng (Unsloth Q4_K_M) | 1971 MB | 12,4 |
-| Unsloth Q3_K_S | 1248 MB | 12,0 |
-| Noospress 1024 MB | 1491 MB | 9,7 |
-| Noospress 932 MB | 1400 MB | 7,5 |
-| Noospress 860 MB | 1040 MB | 7,2 |
-| Noospress 768 MB | 945 MB | 6,6 |
+| 4-bit thông dụng (Unsloth Q4_K_M) | 1971 MB | 12,1 |
+| Unsloth Q3_K_S | 1250 MB | 12,4 |
+| Noospress 1024 MB | 1491 MB | 9,5 |
+| **Noospress 1024 MB Fast** | 1492 MB | **12,3** |
+| Noospress 932 MB | 1400 MB | 6,7 |
+| **Noospress 932 MB Fast** | 1398 MB | **13,1** |
+| Noospress 860 MB | 1040 MB | 6,6 |
+| **Noospress 860 MB Fast** | 1037 MB | **12,7** |
 
-Đủ 22 file, từng bài và mọi khoảng tin cậy: [results/REPORT.md](results/REPORT.md). Từng câu trả lời một: `results/raw/`.
+Trung bình 4 vòng đo trong cùng một phiên. File 768 MB đo ở phiên trước đó: 945 MB RAM và 6,6 token mỗi giây, khi bản 4-bit thông dụng đạt 12,4.
+
+Từng bài và mọi khoảng tin cậy: [22 file đầu](results/REPORT.md) và [các file nhanh](results/fast/REPORT.md). Từng câu trả lời một: `results/raw/`.
 
 <a id="cach-dung"></a>
 
 ## Cách dùng
 
-Đây là file GGUF bình thường, không phải cài thêm gì. Hãy lấy file 1024 MB, trừ khi máy bạn không đủ RAM.
+Đây là file GGUF bình thường, không phải cài thêm gì. Lấy file 1024 MB nếu muốn câu trả lời tốt nhất, hoặc 1024 MB Fast nếu bản đầu viết quá chậm trên máy bạn. Máy ít RAM hơn thì lấy 860 MB Fast.
 
 ```bash
 ollama run hf.co/noosforge/Qwen3.5-2B-Noospress-GGUF:Qwen3.5-2B-Noospress-1024MB.gguf
@@ -77,6 +84,8 @@ ollama run hf.co/noosforge/Qwen3.5-2B-Noospress-GGUF:Qwen3.5-2B-Noospress-1024MB
 ```bash
 llama-server -hf noosforge/Qwen3.5-2B-Noospress-GGUF --hf-file Qwen3.5-2B-Noospress-1024MB.gguf
 ```
+
+Muốn dùng file khác thì đổi dung lượng trong tên, ví dụ `Qwen3.5-2B-Noospress-860MB-Fast.gguf`.
 
 Trong LM Studio, tìm `noosforge/Qwen3.5-2B-Noospress-GGUF`. Các file này chỉ dùng cho văn bản, không có phần xem ảnh của model.
 
@@ -88,6 +97,8 @@ Mọi thứ làm bằng [llama.cpp](https://github.com/ggml-org/llama.cpp) b1384
 2. Với từng tensor trong 187 tensor trọng số, đo xem model lệch đi bao nhiêu khi chỉ riêng nó bị giảm chất lượng (`llama-imatrix --dkl-probe`).
 3. Để `llama-quantize --target-size` dành dung lượng cho những phần quan trọng nhất.
 
+Với các file nhanh, bước 3 không được dùng những kiểu nén mà CPU tính chậm. Chúng tôi [đo tốc độ từng kiểu](CONTRACT-2-fast.md) và loại kiểu chậm trước khi biết bất kỳ điểm nào. Kiểu chậm nhất, IQ3_S, viết chậm gấp 3 lần Q3_K dù nặng bằng nhau.
+
 Bước cuối chạy được với ít RAM: có `--max-buffer-size 256` thì tối đa 1,3 GB khi đã có sẵn điểm đo. Hai bước đầu cần nhiều hơn, chúng tôi chạy trên GPU.
 
 ## Tự đo lại
@@ -97,10 +108,11 @@ git clone https://github.com/Noosforge-Laboratory/noospress && cd noospress
 uv sync
 uv run pytest                                                          # khoảng 2 phút
 uv run python -m noospress.report --results results --data data       # lập lại báo cáo từ các câu trả lời
+uv run python -m noospress.report_fast --results results --data data  # tương tự, cho các file nhanh
 uv run python kaggle/launch.py push                                    # chạy lại tất cả, bằng tài khoản Kaggle của bạn
 ```
 
-Chạy hết mất khoảng 11 giờ GPU miễn phí của Kaggle (T4). Notebook và bộ dữ liệu được tạo ở chế độ riêng tư.
+Lệnh trên tạo các file đầu; thêm `--recipe step2 --builds s1024-fast,s932-fast,s860-fast` để tạo các file nhanh. Chạy hết mất khoảng 11 giờ GPU miễn phí của Kaggle (T4), các file nhanh thêm 1,2 giờ. Notebook và bộ dữ liệu được tạo ở chế độ riêng tư.
 
 <a id="gioi-han"></a>
 
@@ -119,8 +131,9 @@ Chạy hết mất khoảng 11 giờ GPU miễn phí của Kaggle (T4). Notebook
 | Tài liệu | Nội dung |
 |---|---|
 | [CONTRACT.md](CONTRACT.md) | Câu hỏi, luật chấm và các thay đổi, tất cả viết trước kết quả đầu tiên |
-| [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | Bước tiếp theo, chưa xong: file vừa nhẹ vừa nhanh trên CPU |
-| [results/REPORT.md](results/REPORT.md) | Toàn bộ kết quả, có khoảng tin cậy |
+| [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | Luật chấm các file nhanh và tốc độ của từng kiểu nén |
+| [results/REPORT.md](results/REPORT.md) | Toàn bộ kết quả của các file đầu, có khoảng tin cậy |
+| [results/fast/REPORT.md](results/fast/REPORT.md) | Toàn bộ kết quả của các file nhanh |
 | [data/SOURCES.md](data/SOURCES.md) | Nguồn của từng văn bản và cách lọc |
 
 ## Đóng góp

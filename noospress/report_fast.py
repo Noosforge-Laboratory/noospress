@@ -45,6 +45,8 @@ def judge(res: R.Results, speed: dict) -> dict:
             d["why"].append("the file that was timed is not the file that was scored")
         fast = None if ratio is None else ratio >= SPEED
         state = "no" if fast is False or d["state"] == "no win" else "undecided" if fast is None or d["state"] != "win" or res.broken else "publish"
+        if ratio is None and not (s and q):
+            d["why"].append("the writing speed is missing")
         if fast is False:
             d["why"].append(f"writes at {100 * ratio:.0f}% of the speed of Q4_K_M, the rule asks for 90%")
         price = {t: {x: R.compare(res, b, f"{p}-mix", t, x) for x in E.LANGS} for t in ("kld", *E.TASKS)}

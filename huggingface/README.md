@@ -55,7 +55,7 @@ All results, the rule fixed before the first one, and each single answer: [the r
 
 With llama.cpp b13846: an importance matrix from 250,000 tokens of English and Vietnamese Wikipedia, the measured effect of each tensor (`llama-imatrix --dkl-probe`), then `llama-quantize --target-size --target-scoring measured`. The label "IQ3_S" or "IQ4_XS" in a file is only its most frequent type, each file mixes several.
 
-The files are, except for that label, byte for byte the ones that were measured. SHA-256 before and after the label: `files.json`.
+The weights are byte for byte the ones that were measured. Only information in the header changed afterwards: the type label and who made the file. SHA-256 of the file and of the measured one: `files.json`.
 
 ---
 

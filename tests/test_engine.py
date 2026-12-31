@@ -235,3 +235,23 @@ def test_file_type_label(tmp_path):
     r = gguf.GGUFReader(str(f))
     assert int(r.fields["general.file_type"].parts[r.fields["general.file_type"].data[0]][0]) == int(gguf.LlamaFileType.MOSTLY_Q8_0)
     assert [t.data.tobytes() for t in r.tensors] == before
+
+
+def test_relabel_keeps_everything_else(tmp_path):
+    import gguf
+    import numpy as np
+    from noospress import label
+    src, dst = tmp_path / "a.gguf", tmp_path / "b.gguf"
+    w = gguf.GGUFWriter(str(src), "llama")
+    w.add_string("general.quantized_by", "Somebody")
+    w.add_array("general.tags", ["other"])
+    w.add_array("tokenizer.ggml.tokens", ["a", "ệ"])
+    w.add_uint32("llama.block_count", 3)
+    w.add_tensor("x.weight", gguf.quants.quantize(np.arange(512, dtype=np.float32).reshape(2, 256), gguf.GGMLQuantizationType.Q8_0),
+                 raw_dtype=gguf.GGMLQuantizationType.Q8_0)
+    w.add_tensor("y.weight", np.arange(6, dtype=np.float32).reshape(2, 3))
+    w.write_header_to_file(); w.write_kv_data_to_file(); w.write_tensors_to_file(); w.close()
+    label.relabel(str(src), str(dst))  # checks tensors and metadata itself
+    f = gguf.GGUFReader(str(dst)).fields
+    assert f["general.quantized_by"].contents() == "Noospress (Noosforge)" and f["general.tags"].contents() == label.TAGS
+    assert f["tokenizer.ggml.tokens"].contents() == ["a", "ệ"]

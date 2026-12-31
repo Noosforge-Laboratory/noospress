@@ -119,6 +119,7 @@ The full run took about 11 hours of a free Kaggle GPU (T4). The notebook and the
 | Document | Content |
 |---|---|
 | [CONTRACT.md](CONTRACT.md) | The question, the rule and the changes to it, all from before the first result |
+| [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | The next step, not done yet: files that are also fast on a CPU |
 | [results/REPORT.md](results/REPORT.md) | All results, with intervals |
 | [data/SOURCES.md](data/SOURCES.md) | Where each text comes from and how it was filtered |
 

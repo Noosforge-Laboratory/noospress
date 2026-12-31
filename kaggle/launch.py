@@ -25,6 +25,8 @@ from noospress import recipe as R  # noqa: E402
 
 WORK = ROOT / ".work" / "kaggle"
 GGUF = "0.19.0"
+TYPES = ["Q4_K_S", "Q4_0", "Q4_1", "IQ4_XS", "IQ4_NL", "Q3_K_S", "IQ3_S", "IQ3_XXS", "Q2_K", "IQ2_S", "Q5_K_S", "Q5_0", "Q6_K",
+         "Q8_0", "unsloth-Q4_K_M", "unsloth-Q3_K_S"]
 SMOKE_PAGES = {"vi": ["Việt Nam", "Hà Nội", "Phở", "Sông Mê Kông"], "en": ["Vietnam", "Hanoi", "Pho", "Mekong"]}
 SMOKE_PROMPT = "Hãy giới thiệu ngắn gọn về Hà Nội trong ba câu."
 
@@ -107,7 +109,10 @@ def push(a, slug: str) -> None:
     job = {"recipe": "step1", "data": "data", "gguf": GGUF, "builds": todo, "hours": a.hours, "speed": True,
            "evaluate": not a.smoke, "prompt": SMOKE_PROMPT if a.smoke or keep else "", "release": keep,
            "matrices": ["unsloth"] if a.smoke else [], "memory": "mix"}
-    folder = stage(slug, a.smoke)
+    send(slug, stage(slug, a.smoke), "runner.py", job, gpu=True)
+
+
+def send(slug: str, folder: Path, script: str, job: dict, gpu: bool) -> None:
     ref = f"{username()}/{slug}"
     if slug in kaggle("datasets", "list", "--mine", "--csv"):
         print(kaggle("datasets", "version", "-p", str(folder), "-m", "update", "--dir-mode", "zip").splitlines()[-1])
@@ -123,17 +128,25 @@ def push(a, slug: str) -> None:
     kernel = WORK / slug / "kernel"
     shutil.rmtree(kernel, ignore_errors=True)
     kernel.mkdir(parents=True)
-    code = (ROOT / "kaggle" / "runner.py").read_text(encoding="utf-8")
+    code = (ROOT / "kaggle" / script).read_text(encoding="utf-8")
     code, n = re.subn(r"^JOB = \{\}$", lambda _: f"JOB = {job!r}", code, flags=re.M)
     assert n == 1
     (kernel / "runner.py").write_text(code, encoding="utf-8")
     check_private(kernel)
     (kernel / "kernel-metadata.json").write_text(json.dumps({
         "id": f"{ref}-run", "title": f"{slug}-run", "code_file": "runner.py", "language": "python",
-        "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-        "machine_shape": "NvidiaTeslaT4", "dataset_sources": [ref], "competition_sources": [], "kernel_sources": [],
+        "kernel_type": "script", "is_private": True, "enable_gpu": gpu, "enable_internet": True,
+        **({"machine_shape": "NvidiaTeslaT4"} if gpu else {}), "dataset_sources": [ref], "competition_sources": [], "kernel_sources": [],
         "model_sources": []}))
     print(kaggle("kernels", "push", "-p", str(kernel)))
+
+
+def push_types() -> None:
+    """The speed of each type on a CPU. Needs no GPU, so it costs no GPU quota."""
+    slug = "noospress-types"
+    folder = stage(slug, False)
+    shutil.copytree(WORK / "noospress-step1" / "output" / "out" / "imatrix", folder / "prior" / "imatrix", dirs_exist_ok=True)
+    send(slug, folder, "type_speed.py", {"gguf": GGUF, "types": TYPES}, gpu=False)
 
 
 def pull(slug: str, smoke: bool) -> None:
@@ -153,14 +166,17 @@ def main() -> None:
     ap.add_argument("--builds", default="")
     ap.add_argument("--release", default="", help="build these finished ones again and keep the files, in out/models")
     ap.add_argument("--hours", type=float, default=9.0, help="start no new build after this time (Kaggle stops at 12)")
+    ap.add_argument("--types", action="store_true", help="the job that measures the speed of each type on a CPU")
     a = ap.parse_args()
-    slug = "noospress-smoke" if a.smoke else "noospress-step1"
-    if a.do == "push":
+    slug = "noospress-types" if a.types else "noospress-smoke" if a.smoke else "noospress-step1"
+    if a.do == "push" and a.types:
+        push_types()
+    elif a.do == "push":
         push(a, slug)
     elif a.do == "status":
         print(kaggle("kernels", "status", f"{username()}/{slug}-run", check=False).replace(username(), "me"))
     else:
-        pull(slug, a.smoke)
+        pull(slug, a.smoke or a.types)
 
 
 if __name__ == "__main__":

@@ -119,6 +119,7 @@ Chạy hết mất khoảng 11 giờ GPU miễn phí của Kaggle (T4). Notebook
 | Tài liệu | Nội dung |
 |---|---|
 | [CONTRACT.md](CONTRACT.md) | Câu hỏi, luật chấm và các thay đổi, tất cả viết trước kết quả đầu tiên |
+| [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | Bước tiếp theo, chưa xong: file vừa nhẹ vừa nhanh trên CPU |
 | [results/REPORT.md](results/REPORT.md) | Toàn bộ kết quả, có khoảng tin cậy |
 | [data/SOURCES.md](data/SOURCES.md) | Nguồn của từng văn bản và cách lọc |
 

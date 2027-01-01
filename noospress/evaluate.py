@@ -456,17 +456,21 @@ def locked(path):
 class Kld:
     """The base file of each language and split is made once from BF16 and reused by every build that shares `work`."""
 
-    def __init__(self, bins, reference, data, work, *, gpu=None, ngl=999, threads=None, blocks=None):
+    def __init__(self, bins, reference, data, work, *, gpu=None, ngl=999, threads=None, blocks=None, ref_bins=None, ref_ngl=None):
         self.bins, self.ref, self.data, self.work = Path(bins), Path(reference), Path(data), Path(work)
         self.env, self.blocks = bin_env(bins, gpu), blocks or KLD_BLOCKS
-        self.opts = ["-c", str(KLD_CTX), "-b", str(KLD_CTX), "-ub", str(KLD_CTX), "-ngl", str(ngl), "--fit", "off",
+        self.opts = ["-c", str(KLD_CTX), "-b", str(KLD_CTX), "-ub", str(KLD_CTX), "--fit", "off",
                      "--offline", *(["-t", str(threads)] if threads else [])]
+        # the original may be too large for a GPU that holds the smaller file
+        self.ref_bins, self.ref_ngl = Path(ref_bins or bins), ngl if ref_ngl is None else ref_ngl
+        self.ref_env, self.ngl = bin_env(self.ref_bins, gpu), ngl
         self._ref_sha = None
 
-    def _run(self, args, log) -> str:
+    def _run(self, args, log, ref=False) -> str:
+        bins, ngl, env = (self.ref_bins, self.ref_ngl, self.ref_env) if ref else (self.bins, self.ngl, self.env)
         with open(log, "ab") as err:
-            p = subprocess.run([str(self.bins / "llama-perplexity"), *args, *self.opts], stdout=subprocess.PIPE, stderr=err,
-                               stdin=subprocess.DEVNULL, env=self.env, preexec_fn=_die_with_parent)
+            p = subprocess.run([str(bins / "llama-perplexity"), *args, *self.opts, "-ngl", str(ngl)], stdout=subprocess.PIPE, stderr=err,
+                               stdin=subprocess.DEVNULL, env=env, preexec_fn=_die_with_parent)
         with open(log, "ab") as f:
             f.write(p.stdout)
         if p.returncode:
@@ -507,7 +511,7 @@ class Kld:
             raise EvalError(f"the base file for {name} may need {need / 1e9:.1f} GB, {self.work} has {free / 1e9:.1f} GB free")
         t = time.monotonic()
         self._run(["-m", str(self.ref), "-f", str(text), "--chunks", str(blocks), "--kl-divergence-base", str(path)],
-                  self.work / f"kld-{name}.base.log")
+                  self.work / f"kld-{name}.base.log", ref=True)
         if not path.exists() or path.stat().st_size < 20:
             raise EvalError(f"no base file for {name}: the text may be shorter than {blocks} blocks")
         ctx, vocab, got, tokens = self._header(path)
@@ -548,7 +552,8 @@ def read_done(path: Path, build: str) -> set:
 
 
 def evaluate(build, model, data, bins, out, work, reference=None, *, tasks=("kld", *TASKS), langs=LANGS, parallel=4,
-             gpu=None, ngl=999, threads=None, kld_blocks=None, splits=SPLITS, limit=None) -> dict:
+             gpu=None, ngl=999, threads=None, kld_blocks=None, splits=SPLITS, limit=None,
+             ref_bins=None, ref_ngl=None) -> dict:
     """Measure what is not measured yet and return the meta information. `failed` in it is empty on success.
 
     `limit` ({task: n}) takes only n items of each language and split, spread evenly over the list."""
@@ -627,7 +632,7 @@ def evaluate(build, model, data, bins, out, work, reference=None, *, tasks=("kld
                         if (t, it["lang"], it["id"]) not in done:
                             fail(t, it["lang"], it["id"], e)
         if "kld" in tasks:
-            kld = Kld(bins, reference, data, work, gpu=gpu, ngl=ngl, threads=threads, blocks=kld_blocks)
+            kld = Kld(bins, reference, data, work, gpu=gpu, ngl=ngl, threads=threads, blocks=kld_blocks, ref_bins=ref_bins, ref_ngl=ref_ngl)
             for lang, split in [(x, s) for x in langs for s in splits]:
                 ids = kld_ids(split, kld.blocks)
                 left = [i for i, b in enumerate(ids) if ("kld", lang, b) not in done]

@@ -18,7 +18,7 @@ MIN_BLOCKS = 10
 TOO_LONG = "exceeds the available context size"
 
 
-def _own_text(cpu, bins, a, b, text: Path, work: Path, quick: bool, ngl: int) -> list[float]:
+def _own_text(cpu, bins, a, b, text: Path, work: Path, quick: bool, ngl: int, ref_bins, ref_ngl: int) -> list[float]:
     """Distance on a text that the user gives, in blocks of 512 tokens."""
     n = E.token_count(cpu, a, text, work / "tokenize.log") // V.KLD_CTX
     if n < MIN_BLOCKS:
@@ -27,7 +27,7 @@ def _own_text(cpu, bins, a, b, text: Path, work: Path, quick: bool, ngl: int) ->
     data = work / "own"
     (data / "eval" / "kld").mkdir(parents=True, exist_ok=True)
     (data / "eval" / "kld" / "own.test.txt").write_bytes(text.read_bytes())
-    k = V.Kld(bins, a, data, work, ngl=ngl, blocks={"dev": blocks, "test": blocks})
+    k = V.Kld(bins, a, data, work, ngl=ngl, blocks={"dev": blocks, "test": blocks}, ref_bins=ref_bins, ref_ngl=ref_ngl)
     return k.measure(b, "own", "test", work / "kld-own.log")[0]
 
 
@@ -37,7 +37,8 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
     work = Path(work or "~/.cache/noospress").expanduser()
     a, b = S.find(original), S.find(small)
     here = P.machine(work)
-    gpu = sum(here["gpus"]) >= 1.1 * a.size + 3 * P.GB
+    room = lambda f: sum(here["gpus"]) >= 1.1 * f.size + 3 * P.GB      # a GPU may hold the smaller file and not the original
+    gpu, gpu_small = room(a), room(b)
     out = Path(out or f"{Path(b.record()['file']).stem}-check")
     out.mkdir(parents=True, exist_ok=True)
     blocks = QUICK_BLOCKS if quick else V.KLD_BLOCKS
@@ -49,12 +50,13 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
     if not gpu and a.size + P.GB > here["ram_free"]:
         say(f"warning: the original ({a.size / P.GB:.1f} GB) does not fit in the free memory ({here['ram_free'] / P.GB:.1f} GB)")
     cpu = E.fetch_bins(work / "bin", False)
-    bins = E.fetch_bins(work / "bin", True) if gpu else cpu
+    cuda = E.fetch_bins(work / "bin", True) if gpu or gpu_small else cpu
+    bins, ngl = {"original": cuda if gpu else cpu, "small": cuda if gpu_small else cpu}, {"original": 999 if gpu else 0, "small": 999 if gpu_small else 0}
     files = {"original": a.get(work / "models"), "small": b.get(work / "models")}
     # the scratch files hold the distances to one original, so each original has its own folder
     scratch = work / f"{a.name}-{a.size}" / ("check-quick" if quick else "check")
     scratch.mkdir(parents=True, exist_ok=True)
-    data, ngl, got, too_long = R.ROOT / "data", 999 if gpu else 0, {}, set()
+    data, got, too_long = R.ROOT / "data", {}, set()
     say("measuring", "a small part of the questions" if quick else "all questions")
     for who in ("small", "original"):
         if who == "original" and small_only:
@@ -65,8 +67,9 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
             t0 = time.monotonic()
             raw = (out if who == "small" else scratch) / f"{build}.jsonl"   # the original is measured once for all its smaller files
             with V.locked(scratch / "original.lock") if who == "original" else contextlib.nullcontext():
-                meta = V.evaluate(build, files[who], data, bins, raw, scratch, files["original"], langs=langs,
-                                  tasks=(("kld", *V.TASKS) if who == "small" else V.TASKS), parallel=4 if gpu else 1, ngl=ngl,
+                meta = V.evaluate(build, files[who], data, bins[who], raw, scratch, files["original"], langs=langs,
+                                  tasks=(("kld", *V.TASKS) if who == "small" else V.TASKS), parallel=4 if ngl[who] else 1, ngl=ngl[who],
+                                  ref_bins=bins["original"], ref_ngl=ngl["original"],
                                   splits=("test",), limit=QUICK if quick else None, kld_blocks=blocks)
             long = [f for f in meta["failed"] if TOO_LONG in f["error"]]
             too_long |= {(f["task"], f["lang"], f["id"]) for f in long}
@@ -79,7 +82,7 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
             got[who] = {}
     if text:
         langs = (*langs, "own")
-        means = _own_text(cpu, bins, files["original"], files["small"], Path(text), scratch, quick, ngl)
+        means = _own_text(cpu, bins["small"], files["original"], files["small"], Path(text), scratch, quick, ngl["small"], bins["original"], ngl["original"])
         got["small"][("kld", "own")] = {f"test-{i:03d}": {"score": v} for i, v in enumerate(means)}
     j = T.judge(got["original"], got["small"], T.load_items(data), langs)
     if too_long:

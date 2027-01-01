@@ -158,6 +158,30 @@ def test_check(tmp_path, monkeypatch, capsys):
     assert cli.main(["check", a, b, "--work", "w", "--out", "r3"]) == 2 and "1 questions could not be measured, first tools" in capsys.readouterr().err
 
 
+def test_a_small_gpu_measures_the_smaller_file(tmp_path, monkeypatch):
+    """The original stays on the CPU when only the smaller file fits the GPU."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(P, "machine", lambda f: {**here(), "gpus": [8 * 2**30]})
+    monkeypatch.setattr(E, "fetch_bins", lambda into, cuda: tmp_path / ("cuda" if cuda else "cpu"))
+    a, b = model(tmp_path / "a-F16.gguf"), model(tmp_path / "b.gguf", gguf.GGMLQuantizationType.Q8_0)
+    real, seen = C.S.find, {}
+
+    def find(ref):
+        f = real(ref)
+        f.size = 18 * 10**9 if "F16" in str(ref) else 4 * 10**9
+        return f
+
+    def evaluate(build, m, data, bins, out, work, ref, *, ngl, parallel, ref_bins, ref_ngl, **_):
+        seen[build] = (bins.name, ngl, parallel, ref_bins.name, ref_ngl)
+        raise StopIteration
+
+    monkeypatch.setattr(C.S, "find", find)
+    monkeypatch.setattr(C.V, "evaluate", evaluate)
+    with pytest.raises(StopIteration):
+        C.check(str(a), str(b), work="w", out="r", small_only=True)
+    assert seen == {"small": ("cuda", 999, 4, "cpu", 0)}
+
+
 def test_speed_goes_back_and_forth(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(E, "fetch_bins", lambda into, cuda: tmp_path)

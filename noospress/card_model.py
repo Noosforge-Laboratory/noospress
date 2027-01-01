@@ -75,7 +75,7 @@ def page(cfg, repo, root=R.ROOT) -> tuple[str, list[str]]:
         out.append("- **Not published, because it did not meet our rule:** " + ", ".join(held) + ".")
     out += [f"- {n}" for n in cfg.get("notes", [])]
     out += ["- In brackets: 95% interval. Only English and Vietnamese were measured; other languages may have lost more.",
-            "- Compared with [Unsloth's files](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) of 2 March 2026.",
+            f"- Compared with [Unsloth's files](https://huggingface.co/unsloth/{cfg['model']}-GGUF) of 2 March 2026.",
             "- It is a small model: it can state wrong facts with confidence.", "",
             f"All results and the rule fixed before the first one: [the report]({GITHUB}{cfg['results']}/REPORT.md).", "",
             "## Tiếng Việt", "", f"Các file nhỏ hơn của {cfg['model']} cho máy không có card đồ họa, kèm điểm đo được bằng tiếng Việt và tiếng Anh. Chỉ dùng cho văn bản.", ""]

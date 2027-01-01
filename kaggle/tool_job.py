@@ -72,9 +72,10 @@ def main():
             x.start()
         for x in lanes:
             x.join()
-    for f in JOB.get("keep", []):       # large files that are wanted after the session
-        (OUT / "models").mkdir(exist_ok=True)
-        shutil.copy(HERE / f, OUT / "models" / f)
+        for f in JOB.get("keep", []):       # large files that are wanted after the session, saved early in case it is cut off
+            if (HERE / f).exists() and not (OUT / "models" / f).exists():
+                (OUT / "models").mkdir(exist_ok=True)
+                shutil.copy(HERE / f, OUT / "models" / f)
     say("all done", [(d["run"][:3], d["code"]) for d in done])
 
 

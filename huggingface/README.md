@@ -19,6 +19,8 @@ tags:
 
 Small files of [Qwen/Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) for computers with little memory, with their measured loss in English and Vietnamese. Text only, without the vision part. Made by [Noospress](https://github.com/Noosforge-Laboratory/noospress), an experiment at version 0.2.0.
 
+**More memory?** [Qwen3.5-4B](https://huggingface.co/noosforge/Qwen3.5-4B-Noospress-GGUF) in 2190 MB and 1760 MB answers clearly better. **Another model?** [Press it yourself](https://github.com/Noosforge-Laboratory/noospress).
+
 ## Which file
 
 | File | Size | Peak memory on a CPU | Writing on a CPU, tokens/s | Four tasks, Vietnamese | Four tasks, English | Our check says | Take it when |

@@ -213,7 +213,7 @@ Lệnh trên tạo các file đầu; thêm `--recipe step2 --builds s1024-fast,s
 
 ## Đóng góp
 
-Đọc [hướng dẫn đóng góp](https://github.com/Noosforge-Laboratory/.github/blob/main/CONTRIBUTING.vi.md). Cần nhất là văn bản kiểm tra và văn bản hiệu chỉnh cho các ngôn ngữ khác: khoảng 250.000 token do người viết, có giấy phép tự do, và câu hỏi có đáp án. [data/SOURCES.md](data/SOURCES.md) ghi cách chúng tôi làm.
+Đọc [hướng dẫn đóng góp](https://github.com/Noosforge-Laboratory/.github/blob/main/CONTRIBUTING.vi.md). Cần nhất là văn bản và câu hỏi cho các ngôn ngữ khác: [cách thêm ngôn ngữ của bạn](docs/ADD-A-LANGUAGE.md#tiếng-việt).
 
 ## Bảo mật
 

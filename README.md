@@ -211,7 +211,7 @@ That command makes the first files; add `--recipe step2 --builds s1024-fast,s932
 
 ## Contributing
 
-Read the [contributing guide](https://github.com/Noosforge-Laboratory/.github/blob/main/CONTRIBUTING.md). Test texts and calibration texts in other languages help the most: about 250,000 tokens of text that people wrote, with a free license, and questions with an answer key. [data/SOURCES.md](data/SOURCES.md) shows how ours were made.
+Read the [contributing guide](https://github.com/Noosforge-Laboratory/.github/blob/main/CONTRIBUTING.md). Texts and questions in other languages help the most: [how to add your language](docs/ADD-A-LANGUAGE.md).
 
 ## Security
 

@@ -5,7 +5,7 @@ description = "Lighter local models, measured in your language"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
-dependencies = ["numpy", "pyarrow", "tokenizers>=1.0", "gguf==0.19.0"]
+dependencies = ["numpy", "gguf==0.19.0"]
 
 [project.scripts]
 noospress = "noospress.cli:main"
@@ -20,7 +20,8 @@ path = "noospress/__init__.py"
 "data/LICENSE.md" = "noospress/files/data/LICENSE.md"
 
 [dependency-groups]
-dev = ["pytest", "sacrebleu==2.6.0", "kaggle==2.2.6"]
+data = ["pyarrow", "tokenizers>=1.0"]   # only to build data/ again
+dev = [{include-group = "data"}, "pytest", "sacrebleu==2.6.0", "kaggle==2.2.6"]
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

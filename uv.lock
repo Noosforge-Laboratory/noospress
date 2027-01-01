@@ -603,30 +603,38 @@ source = { editable = "." }
 dependencies = [
     { name = "gguf" },
     { name = "numpy" },
-    { name = "pyarrow" },
-    { name = "tokenizers" },
 ]
 
 [package.dev-dependencies]
+data = [
+    { name = "pyarrow" },
+    { name = "tokenizers" },
+]
 dev = [
     { name = "kaggle" },
+    { name = "pyarrow" },
     { name = "pytest" },
     { name = "sacrebleu" },
+    { name = "tokenizers" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "gguf", specifier = "==0.19.0" },
     { name = "numpy" },
-    { name = "pyarrow" },
-    { name = "tokenizers", specifier = ">=1.0" },
 ]
 
 [package.metadata.requires-dev]
+data = [
+    { name = "pyarrow" },
+    { name = "tokenizers", specifier = ">=1.0" },
+]
 dev = [
     { name = "kaggle", specifier = "==2.2.6" },
+    { name = "pyarrow" },
     { name = "pytest" },
     { name = "sacrebleu", specifier = "==2.6.0" },
+    { name = "tokenizers", specifier = ">=1.0" },
 ]
 
 [[package]]

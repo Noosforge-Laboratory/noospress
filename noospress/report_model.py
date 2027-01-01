@@ -1,4 +1,4 @@
-"""Applies a model contract (CONTRACT-4-qwen4b.md) to what `noospress press`, `check` and `speed` measured.
+"""Applies a model contract (such as CONTRACT-4-qwen4b.md) to what `noospress press`, `check` and `speed` measured.
 
     python -m noospress.report_model qwen4b --collect .work/kaggle/noospress-tool/output/out    # bring the session home
     python -m noospress.report_model qwen4b                                                      # REPORT.md from it
@@ -14,14 +14,20 @@ from . import report as P
 from . import stability as S
 
 SPEED = 0.90
+FAITHFUL = 0.01        # a file that answers in place of the original may be this far from it, not further
 
 
 def config(name) -> dict:
     return json.loads((R.ROOT / "recipes" / f"{name}.json").read_text())
 
 
-def collect(cfg: dict, out: Path, root=R.ROOT) -> None:
-    """Raw answers under the names of the contract, cards, checks and speed."""
+def reference(cfg) -> str:
+    """Whose answers the scores are compared with: the original, or the nearly lossless file that stands in for it."""
+    return "stand-in" if cfg.get("answers") else "bf16"
+
+
+def collect(cfg: dict, outs: list[Path], root=R.ROOT) -> None:
+    """Raw answers under the names of the contract, cards, checks and speed. The work may be split over several sessions."""
     to = Path(root) / cfg["results"]
     for d in ("raw", "checks", "cards"):
         (to / d).mkdir(parents=True, exist_ok=True)
@@ -31,16 +37,25 @@ def collect(cfg: dict, out: Path, root=R.ROOT) -> None:
                                                          for x in src.read_text().splitlines()))
         E.write_json(to / "raw" / f"{build}.meta.json", {**json.loads(src.with_name(src.stem + ".meta.json").read_text()), "build": build})
 
-    [original] = (out / "cache").glob(f"{cfg['model']}-*/check/original.jsonl")
-    raw(original, "bf16")
+    def find(pattern: str) -> Path:
+        got = [p for out in outs for p in sorted(out.glob(pattern))]
+        if not got:
+            raise SystemExit(f"{pattern} is in none of the sessions")
+        return got[-1]
+
+    who = f"answers-{Path(cfg['answers']).stem}" if cfg.get("answers") else "original"
+    raw(find(f"cache/{cfg['model']}-*/check/{who}.jsonl"), reference(cfg))
     for b, f in cfg["files"].items():
         stem = Path(f["file"]).stem
-        raw(out / "results" / f"{stem}-check" / "small.jsonl", b)
+        raw(find(f"results/{stem}-check/small.jsonl"), b)
         for kind in ("json", "md"):
-            shutil.copy(out / "results" / f"{stem}-check" / f"check.{kind}", to / "checks" / f"{b}.{kind}")
+            shutil.copy(find(f"results/{stem}-check/check.{kind}"), to / "checks" / f"{b}.{kind}")
         if "against" in f:
-            shutil.copy(out / "results" / f"{stem}.json", to / "cards" / f"{b}.json")
-    shutil.copy(out / "results" / "speed.json", to / "speed.json")
+            made = {json.loads(p.read_text()).get("weights_sha256") for out in outs for p in out.glob(f"results/{stem}.json")}
+            if len(made) > 1:
+                raise SystemExit(f"{stem} is not the same file in all sessions, so its results cannot be put together")
+            shutil.copy(find(f"results/{stem}.json"), to / "cards" / f"{b}.json")
+    shutil.copy(find("results/speed.json"), to / "speed.json")
 
 
 def significant(res, a, b, lower: bool) -> list[str]:
@@ -64,11 +79,16 @@ def significant(res, a, b, lower: bool) -> list[str]:
 def judge(cfg, res, checks, speed) -> dict:
     tps = {f["file"]: f["gen_tps"] for f in speed["files"]}
     usual = tps.get(cfg["files"][cfg["usual"]]["file"])
-    out = {}
+    out, unfaithful = {}, []
+    if cfg.get("answers"):
+        for x in ("vi", "en"):
+            d = res.mean("stand-in", "kld", x)
+            if d is None or d > FAITHFUL:
+                unfaithful.append(f"{cfg['answers']} is no fair stand-in for the original in {P.LANG[x]} (distance {'missing' if d is None else f'{d:.4f}'})")
     for b, f in cfg["files"].items():
         if "against" not in f:
             continue
-        why, size = [], res.bytes(b)
+        why, size = [*unfaithful], res.bytes(b)
         if checks[b]["verdict"] not in S.LEVELS[:2]:
             why.append(f"the check says: {checks[b]['verdict']}")
         if size is None or size > f["target_mb"] * 1e6:
@@ -91,14 +111,14 @@ def judge(cfg, res, checks, speed) -> dict:
 
 def write(cfg, root=R.ROOT, data=None) -> dict:
     folder = Path(root) / cfg["results"]
-    builds = ["bf16", *cfg["files"]]
+    builds = [reference(cfg), *cfg["files"]]
     res = P.Results(folder, data or R.ROOT / "data", builds=builds)
     res.broken = [b for b in res.broken if "BF16 against itself" not in b]
     checks = {b: json.loads((folder / "checks" / f"{b}.json").read_text()) for b in cfg["files"]}
     speed = json.loads((folder / "speed.json").read_text())
     tps = {f["file"]: f for f in speed["files"]}
     j = judge(cfg, res, checks, speed)
-    name = {b: f["file"].removesuffix(".gguf") for b, f in cfg["files"].items()} | {"bf16": "Original, BF16"}
+    name = {b: f["file"].removesuffix(".gguf") for b, f in cfg["files"].items()} | {"bf16": "Original, BF16", "stand-in": f"{Path(cfg.get('answers', '')).stem}, in place of the original"}
     fmt = lambda v, n=1: P.MISSING if v is None else f"{v:.{n}f}"
     four = lambda b, x: None if None in (v := [res.mean(b, t, x) for t in E.TASKS]) else sum(v) / 4
     out = [f"# {cfg['model']}", "", f"Rule: [{cfg['contract']}](../../{cfg['contract']}), fixed before the first result. All files of ours were made with "
@@ -145,11 +165,11 @@ def write(cfg, root=R.ROOT, data=None) -> dict:
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("name")
-    p.add_argument("--collect")
+    p.add_argument("--collect", nargs="+", help="the output folder of the session, or of all sessions in order")
     a = p.parse_args(argv)
     cfg = config(a.name)
     if a.collect:
-        collect(cfg, Path(a.collect))
+        collect(cfg, [Path(c) for c in a.collect])
     for b, d in write(cfg).items():
         print(b, "publish" if d["publish"] else "no", d["verdict"], "; ".join(d["why"]))
 

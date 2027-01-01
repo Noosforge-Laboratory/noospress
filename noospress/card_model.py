@@ -54,6 +54,7 @@ def page(cfg, repo, root=R.ROOT) -> tuple[str, list[str]]:
     line = lambda name, size, s, m, v: f"| {name} | {size / 1e6:.0f} MB | {s['peak_rss_mb']:.0f} MB | {s['gen_tps']:.1f} | {m['vi']:.1f} | {m['en']:.1f} | {v} |"
     original = next(iter(table))[4]["langs"]
     top = {x: sum(t["original"] for t in original[x]["tasks"].values()) / 4 for x in ("vi", "en")}
+    stand_in = f"{cfg['answers'].removesuffix('.gguf')}, in place of the original, which was too large to answer all questions" if cfg.get("answers") else "Original, BF16"
     out = [HEAD.format(license="apache-2.0", base=f"Qwen/{cfg['model']}"), f"# {cfg['model']}, Noospress GGUF", "",
            f"Smaller files of [{cfg['model']}](https://huggingface.co/Qwen/{cfg['model']}) for computers without a graphics card, with their measured loss in English and "
            "Vietnamese. Text only, without the vision part. Made with the open command [`noospress press`](https://github.com/Noosforge-Laboratory/noospress), nothing adjusted by hand.",
@@ -61,7 +62,7 @@ def page(cfg, repo, root=R.ROOT) -> tuple[str, list[str]]:
            "| File | Size | Peak memory on a CPU | Writing on a CPU, tokens/s | Four tasks, Vietnamese | Four tasks, English | Our check says |", "|---|---|---|---|---|---|---|"]
     out += [line(f"`{f['file']}`", size, s, m, f"**{c['verdict']}**") for _, f, m, s, c, _, size in ours]
     out += [line(f"*Unsloth `{b.removeprefix('unsloth-')}`, for comparison*", size, s, m, c["verdict"]) for b, f, m, s, c, _, size in table if b.startswith("unsloth")]
-    out += [f"| *Original, BF16* | | | | {top['vi']:.1f} | {top['en']:.1f} | |", "",
+    out += [f"| *{stand_in}* | | | | {top['vi']:.1f} | {top['en']:.1f} | |", "",
             "*Four tasks* is the mean of reading, translation, function calling and finding a fact in a long document, from 0 to 100. *Our check* is the verdict of "
             f"`noospress check`, by [limits fixed beforehand]({GITHUB}CONTRACT-3-check.md). Speed and memory: {speed['cpu']}, {speed['threads']} threads, a short text; "
             "a longer context needs more memory.", "",
@@ -75,7 +76,7 @@ def page(cfg, repo, root=R.ROOT) -> tuple[str, list[str]]:
         out.append("- **Not published, because it did not meet our rule:** " + ", ".join(held) + ".")
     out += [f"- {n}" for n in cfg.get("notes", [])]
     out += ["- In brackets: 95% interval. Only English and Vietnamese were measured; other languages may have lost more.",
-            f"- Compared with [Unsloth's files](https://huggingface.co/unsloth/{cfg['model']}-GGUF) of 2 March 2026.",
+            f"- Compared with [Unsloth's files](https://huggingface.co/unsloth/{cfg['model']}-GGUF) of {cfg.get('unsloth_date', '2 March 2026')}.",
             "- It is a small model: it can state wrong facts with confidence.", "",
             f"All results and the rule fixed before the first one: [the report]({GITHUB}{cfg['results']}/REPORT.md).", "",
             "## Tiếng Việt", "", f"Các file nhỏ hơn của {cfg['model']} cho máy không có card đồ họa, kèm điểm đo được bằng tiếng Việt và tiếng Anh. Chỉ dùng cho văn bản.", ""]

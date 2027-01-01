@@ -1,0 +1,31 @@
+# Qwen3.5-4B-Q4_K_M.gguf
+
+**Verdict: good**
+
+Compared with `Qwen3.5-4B-BF16.gguf`, 67% smaller. Rule: [CONTRACT-3-check.md](https://github.com/Noosforge-Laboratory/noospress/blob/main/CONTRACT-3-check.md).
+
+| | language | measured [95% interval] | level | good up to | do not use above |
+|---|---|---|---|---|---|
+| broken answers | English | +0.0 points [0.0, 0.0] | good | 1.0 | 5.0 |
+| distance | English | 0.015 [0.014, 0.015] | good | 0.06 | 0.25 |
+| points lost | English | +0.2 points [-0.1, 0.4] | good | 3.0 | 10.0 |
+| broken answers | Vietnamese | +0.5 points [0.0, 1.1] | good | 1.0 | 5.0 |
+| distance | Vietnamese | 0.020 [0.019, 0.020] | good | 0.06 | 0.25 |
+| points lost | Vietnamese | +0.8 points [0.2, 1.6] | good | 3.0 | 10.0 |
+
+Broken answers: more loops, empty answers, wrong language or unreadable tool calls than the original. Distance: how far the next word moves away from the original (KLD). Points lost: mean of the tasks below.
+
+| task | language | original | this file | questions |
+|---|---|---|---|---|
+| reading | English | 91.0 | 90.3 | 601 |
+| translation | English | 61.2 | 61.2 | 325 |
+| tools | English | 98.6 | 98.6 | 70 |
+| longdoc | English | 95.0 | 95.0 | 40 |
+| reading | Vietnamese | 84.9 | 83.4 | 601 |
+| translation | Vietnamese | 58.2 | 58.1 | 325 |
+| tools | Vietnamese | 98.6 | 97.1 | 70 |
+| longdoc | Vietnamese | 95.0 | 95.0 | 40 |
+
+Flaws found:
+
+- language, Vietnamese: 5 (3 in the original)

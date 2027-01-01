@@ -11,7 +11,7 @@
 <p>Công cụ mã nguồn mở, nén model xuống dung lượng bạn chọn để dùng với Ollama, LM Studio và llama.cpp,<br>rồi đo xem nó còn ổn định không. Có cả file nén sẵn cho máy ít RAM.</p>
 
 <p>
-<a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Tải model</b></a> · <a href="#tu-nen"><b>Tự nén model</b></a> · <a href="#ket-qua"><b>Kết quả</b></a> · <a href="#cach-dung"><b>Cách dùng</b></a> · <a href="#gioi-han"><b>Giới hạn</b></a> · <a href="README.md"><b>English</b></a>
+<a href="https://huggingface.co/noosforge/Qwen3.5-4B-Noospress-GGUF"><b>Tải bản 4B</b></a> · <a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Tải model</b></a> · <a href="#tu-nen"><b>Tự nén model</b></a> · <a href="#ket-qua"><b>Kết quả</b></a> · <a href="#cach-dung"><b>Cách dùng</b></a> · <a href="#gioi-han"><b>Giới hạn</b></a> · <a href="README.md"><b>English</b></a>
 </p>
 
 </div>
@@ -64,7 +64,29 @@ Bạn được dùng, chia sẻ và bán file tạo ra trong phạm vi giấy ph
 
 ## Kết quả
 
-Qwen3.5-2B, điểm trên phần dữ liệu kiểm tra. *Bốn bài* là trung bình của đọc hiểu, dịch, gọi công cụ và tìm thông tin trong tài liệu dài, thang 0 đến 100. *Độ lệch* là phân kỳ KL so với model gốc, càng thấp càng giống bản gốc.
+Điểm trên phần dữ liệu kiểm tra. *Bốn bài* là trung bình của đọc hiểu, dịch, gọi công cụ và tìm thông tin trong tài liệu dài, thang 0 đến 100. *Độ lệch* là phân kỳ KL so với model gốc, càng thấp càng giống bản gốc.
+
+### Qwen3.5-4B, nén bằng chính lệnh này
+
+| File | Dung lượng | RAM tối đa trên CPU | Tốc độ viết, token mỗi giây | Bốn bài, tiếng Việt | Bốn bài, tiếng Anh | Độ lệch, tiếng Việt | Độ lệch, tiếng Anh | Kiểm tra |
+|---|---|---|---|---|---|---|---|---|
+| Bản gốc (BF16) | 8424 MB | | | 84,1 | 86,4 | 0 | 0 | |
+| 4-bit thông dụng (Unsloth Q4_K_M) | 2741 MB | 4291 MB | 5,7 | 83,4 | 86,3 | 0,020 | 0,015 | dùng tốt |
+| **Noospress 2190 MB Fast** | 2190 MB | 2743 MB | 5,6 | **84,2** | **86,4** | **0,046** | **0,039** | cẩn thận |
+| Noospress 2106 MB Fast, *không đăng* | 2106 MB | 2653 MB | 5,7 | 82,5 | 86,1 | 0,059 | 0,051 | dùng tốt |
+| Unsloth Q3_K_S | 2106 MB | 2436 MB | 5,7 | 84,0 | 87,5 | 0,121 | 0,089 | cẩn thận |
+| **Noospress 1760 MB Fast** | 1760 MB | 2247 MB | 6,0 | **81,4** | **84,1** | **0,166** | **0,148** | cẩn thận |
+| Unsloth UD-IQ2_M | 1760 MB | 1949 MB | 3,2 | 78,9 | 82,5 | 0,281 | 0,197 | không nên dùng |
+
+- **Lần này lời hứa được giữ, trong phạm vi đo được.** File 2190 MB nhẹ hơn bản 4-bit thông dụng 20,1%, cần ít RAM hơn 36% và viết nhanh ngang. Điểm bốn bài thay đổi +0,85 ở tiếng Việt (khoảng tin cậy 95% từ −0,61 đến +2,62) và +0,07 ở tiếng Anh (−1,52 đến +1,39), nên chưa loại trừ được khả năng mất hơn 1 điểm một chút ở tiếng Anh. File này đọc câu hỏi chậm hơn 26%. Phép kiểm tra ghi "cẩn thận" vì 8 trong 325 bản dịch tiếng Việt bị chen vài chữ Hán (bản gốc có 3).
+- **Ở 1760 MB, file của chúng tôi hơn rõ file Unsloth cùng cỡ** về đọc hiểu và dịch ở cả hai ngôn ngữ, và viết nhanh gần gấp đôi. Đổi lại, file cần nhiều RAM hơn 15%.
+- **Một trong ba file không đạt [luật đã đặt](CONTRACT-4-qwen4b.md) nên chúng tôi không đăng.** File 2106 MB giống bản gốc hơn Q3_K_S của Unsloth, nhưng điểm đọc hiểu tiếng Anh kém hơn 2,2.
+- **Q3_K_S của Unsloth là file tốt với model này.** Điểm ngang file 2190 MB của chúng tôi mà nhẹ hơn một chút. Vậy lệch ít hơn không phải lúc nào cũng trả lời đúng nhiều hơn.
+- **Ngưỡng của `check` được thử trên một model chưa từng dùng để đặt ngưỡng.** Khi không có đáp án, kết luận trùng với số điểm mất thật ở 6 trong 12 trường hợp, nghiêm hơn ở 6 trường hợp và không lần nào dễ dãi hơn.
+
+Tốc độ: 4 luồng của Xeon 2.00 GHz, trung bình 4 vòng. Từng bài và khoảng tin cậy: [báo cáo](results/qwen4b/REPORT.md).
+
+### Qwen3.5-2B, các file đầu tiên
 
 | File | Dung lượng | Bốn bài, tiếng Việt | Bốn bài, tiếng Anh | Độ lệch, tiếng Việt | Độ lệch, tiếng Anh |
 |---|---|---|---|---|---|
@@ -84,7 +106,7 @@ Qwen3.5-2B, điểm trên phần dữ liệu kiểm tra. *Bốn bài* là trung 
 
 Những gì chúng tôi thấy, cả tốt lẫn xấu:
 
-- **Ở mọi mức dung lượng, file của chúng tôi giống bản gốc hơn file Unsloth cùng cỡ**, ở cả hai ngôn ngữ, và không bài nào kém đi rõ rệt. Luật chấm được viết ra trước khi có kết quả, cho cả [các file đầu](CONTRACT.md) lẫn [các file nhanh](CONTRACT-2-fast.md).
+- **Với model này, ở mọi mức dung lượng, file của chúng tôi giống bản gốc hơn file Unsloth cùng cỡ**, ở cả hai ngôn ngữ, và không bài nào kém đi rõ rệt. Luật chấm được viết ra trước khi có kết quả, cho cả [các file đầu](CONTRACT.md) lẫn [các file nhanh](CONTRACT-2-fast.md).
 - **Chúng tôi chưa giữ được lời hứa của mình.** Mục tiêu là nhẹ hơn bản 4-bit 20% và mất không quá 1 điểm. File 1024 MB nhẹ hơn 20,06%. Tiếng Việt thay đổi +0,15 điểm (khoảng tin cậy 95% từ −2,75 đến +3,16), nhưng tiếng Anh mất 1,18 điểm (−3,30 đến +1,06). File nhanh cùng cỡ mất 1,84 và 2,04 điểm.
 - **Dưới 1 GB thì mất nhiều.** Điểm đọc hiểu tiếng Việt giảm từ 71,7 (4-bit) còn 65,1 hoặc 59,4 ở 932 MB (file nhanh hoặc file đầu) và 46,6 ở 768 MB, trong khi đoán bừa được 25. Chỉ dùng file nhỏ nhất khi không còn file nào khác vừa máy.
 - **Phần hơn chủ yếu đến từ công thức nén, không phải từ ngôn ngữ của dữ liệu.** Chúng tôi từng nghĩ văn bản tiếng Việt là chìa khóa. Nhưng khi dùng ma trận của chính Unsloth trong công thức này, kết quả gần như tốt ngang. Văn bản trộn Anh và Việt giảm thêm 3 đến 8% độ lệch ở tiếng Việt.
@@ -111,7 +133,18 @@ Từng bài và mọi khoảng tin cậy: [22 file đầu](results/REPORT.md) v�
 
 ## Cách dùng
 
-Các file nén sẵn của Qwen3.5-2B. Đây là file GGUF bình thường, không phải cài thêm gì. Lấy file 1024 MB nếu muốn câu trả lời tốt nhất, hoặc 1024 MB Fast nếu bản đầu viết quá chậm trên máy bạn. Máy ít RAM hơn thì lấy 860 MB Fast.
+Đây là file GGUF bình thường, không phải cài thêm gì. Lấy file lớn nhất mà RAM trống của bạn chứa được:
+
+| RAM trống | File |
+|---|---|
+| từ 3,5 GB | Qwen3.5-4B, 2190 MB Fast |
+| khoảng 3 GB | Qwen3.5-4B, 1760 MB Fast |
+| khoảng 2 GB | Qwen3.5-2B, 1024 MB, hoặc 1024 MB Fast nếu bản đầu viết quá chậm |
+| khoảng 1,5 GB | Qwen3.5-2B, 860 MB Fast |
+
+```bash
+ollama run hf.co/noosforge/Qwen3.5-4B-Noospress-GGUF:Qwen3.5-4B-Noospress-2190MB-Fast.gguf
+```
 
 ```bash
 ollama run hf.co/noosforge/Qwen3.5-2B-Noospress-GGUF:Qwen3.5-2B-Noospress-1024MB.gguf
@@ -123,7 +156,7 @@ llama-server -hf noosforge/Qwen3.5-2B-Noospress-GGUF --hf-file Qwen3.5-2B-Noospr
 
 Muốn dùng file khác thì đổi dung lượng trong tên, ví dụ `Qwen3.5-2B-Noospress-860MB-Fast.gguf`.
 
-Trong LM Studio, tìm `noosforge/Qwen3.5-2B-Noospress-GGUF`. Các file này chỉ dùng cho văn bản, không có phần xem ảnh của model.
+Trong LM Studio, tìm `noosforge/Qwen3.5`. Các file này chỉ dùng cho văn bản, không có phần xem ảnh của model.
 
 ## Công thức nén
 
@@ -145,6 +178,7 @@ uv sync
 uv run pytest                                                          # khoảng 2 phút
 uv run python -m noospress.report --results results --data data       # lập lại báo cáo từ các câu trả lời
 uv run python -m noospress.report_fast --results results --data data  # tương tự, cho các file nhanh
+uv run python -m noospress.report_model qwen4b                         # tương tự, cho các file 4B
 uv run python kaggle/launch.py push                                    # chạy lại tất cả, bằng tài khoản Kaggle của bạn
 ```
 
@@ -154,8 +188,8 @@ Lệnh trên tạo các file đầu; thêm `--recipe step2 --builds s1024-fast,s
 
 ## Giới hạn
 
-- Mới thử một model 2 tỷ tham số. Kết quả này không nói gì về model lớn hơn.
-- So với file Unsloth ngày 2/3/2026 của model này, là bản mới nhất ở đó tính đến 31/12/2026. Chưa thử các cách mới hơn mà họ dùng cho model khác.
+- Mới thử hai model cùng họ, 2 và 4 tỷ tham số. Kết quả này không nói gì về model lớn hơn hay họ khác.
+- So với file Unsloth ngày 2/3/2026 của hai model này, là bản mới nhất ở đó tính đến 31/12/2026. Chưa thử các cách mới hơn mà họ dùng cho model khác.
 - Văn bản tiếng Việt dùng để đo độ lệch là bản dịch từ tiếng Anh. Chưa đo trên văn bản viết gốc bằng tiếng Việt.
 - Bộ kiểm tra gọi công cụ (70 câu mỗi ngôn ngữ) và tài liệu dài (40 câu) còn nhỏ, nên điểm chưa chắc chắn.
 - Tài liệu dài lấy từ Wikipedia, cùng nguồn với dữ liệu hiệu chỉnh, dù không trùng bài.
@@ -170,6 +204,8 @@ Lệnh trên tạo các file đầu; thêm `--recipe step2 --builds s1024-fast,s
 | [CONTRACT-3-check.md](CONTRACT-3-check.md) | Khi nào một bản nén là dùng tốt, cẩn thận hay không nên dùng |
 | [results/check/REPORT.md](results/check/REPORT.md) | Áp luật đó lên 24 file |
 | [results/modes/README.md](results/modes/README.md) | So sánh hai chế độ measured và estimated |
+| [CONTRACT-4-qwen4b.md](CONTRACT-4-qwen4b.md) | Luật chấm các file 4B |
+| [results/qwen4b/REPORT.md](results/qwen4b/REPORT.md) | Toàn bộ kết quả của các file 4B, có khoảng tin cậy |
 | [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | Luật chấm các file nhanh và tốc độ của từng kiểu nén |
 | [results/REPORT.md](results/REPORT.md) | Toàn bộ kết quả của các file đầu, có khoảng tin cậy |
 | [results/fast/REPORT.md](results/fast/REPORT.md) | Toàn bộ kết quả của các file nhanh |
@@ -185,4 +221,4 @@ Xin đừng mở issue công khai cho lỗi bảo mật. Đọc [chính sách b�
 
 ## Giấy phép
 
-Mã nguồn: [Apache-2.0](LICENSE). Các văn bản giữ giấy phép của nguồn, xem [data/LICENSE.md](data/LICENSE.md). Model gốc là [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), Apache-2.0.
+Mã nguồn: [Apache-2.0](LICENSE). Các văn bản giữ giấy phép của nguồn, xem [data/LICENSE.md](data/LICENSE.md). Model gốc là [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) và [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), Apache-2.0.

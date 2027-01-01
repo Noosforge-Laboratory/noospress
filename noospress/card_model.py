@@ -73,6 +73,7 @@ def page(cfg, repo, root=R.ROOT) -> tuple[str, list[str]]:
     held = [f"{cfg['files'][b]['target_mb']} MB ({'; '.join(d['why'])})" for b, d in judged.items() if not d["publish"]]
     if held:
         out.append("- **Not published, because it did not meet our rule:** " + ", ".join(held) + ".")
+    out += [f"- {n}" for n in cfg.get("notes", [])]
     out += ["- In brackets: 95% interval. Only English and Vietnamese were measured; other languages may have lost more.",
             "- Compared with [Unsloth's files](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) of 2 March 2026.",
             "- It is a small model: it can state wrong facts with confidence.", "",

@@ -1,0 +1,95 @@
+{
+ "noospress": "0.3.0.dev0",
+ "file": "Qwen3.5-4B-Noospress-2106MB-Fast.gguf",
+ "bytes": 2105934080,
+ "sha256": "374d87a100a86ff44e6b0b6ebe41103ed72ab349b7117c16daa2507d6ff796c9",
+ "weights_sha256": "4d5484a401b5b7aa67059104ee794511cae362f46898a114b961ca8ddfc68b9c",
+ "source": {
+  "name": "Qwen3.5-4B",
+  "size": 8424393632,
+  "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-BF16.gguf",
+  "sha256": "9e6e2841a75f503ccb330831832fd7861266e187e0dbf149a954219ccb8c197a",
+  "repo": "unsloth/Qwen3.5-4B-GGUF",
+  "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+  "license": "apache-2.0",
+  "file": "Qwen3.5-4B-BF16.gguf"
+ },
+ "goal": "cpu",
+ "mode": "measured",
+ "bits_per_weight": 4.0,
+ "type": "IQ4_XS",
+ "types": {
+  "F32": {
+   "count": 177,
+   "mb": 3.846
+  },
+  "IQ4_XS": {
+   "count": 134,
+   "mb": 975.892
+  },
+  "Q3_K": {
+   "count": 85,
+   "mb": 722.022
+  },
+  "Q4_K": {
+   "count": 1,
+   "mb": 357.581
+  },
+  "Q5_K": {
+   "count": 27,
+   "mb": 35.482
+  },
+  "Q6_K": {
+   "count": 2,
+   "mb": 0.134
+  }
+ },
+ "llama_cpp": "b13846",
+ "left_out": [
+  "IQ1_S",
+  "IQ1_M",
+  "IQ2_XXS",
+  "IQ2_XS",
+  "IQ2_S",
+  "IQ3_XXS",
+  "IQ3_S",
+  "Q4_1",
+  "Q5_0",
+  "Q5_1"
+ ],
+ "matrix": {
+  "text": "mix.txt",
+  "text_sha256": "a520c8d21a22b32c9de2d65fe04a1827d269cfde6f150bf830bb20f0ea5a1479",
+  "chunks": null,
+  "collect": {
+   "code": 0,
+   "seconds": 916.8,
+   "cpu_seconds": 1152.9,
+   "peak_rss_mb": 8911.5,
+   "peak_anon_mb": 746.4
+  },
+  "normalize": {
+   "source_chunks": 488,
+   "tensors": 248
+  },
+  "probe": {
+   "code": 0,
+   "seconds": 2495.6,
+   "cpu_seconds": 4890.7,
+   "peak_rss_mb": 5451.2,
+   "peak_anon_mb": 2830.7
+  },
+  "probe_rows": 249,
+  "sha256": "4c69cf26ab349ec4bcfd047303c0b2be9fa1b0d11fe9ae40b0dac698adb76158"
+ },
+ "quantize": {
+  "code": 0,
+  "seconds": 213.5,
+  "cpu_seconds": 814.1,
+  "peak_rss_mb": 11650.2,
+  "peak_anon_mb": 3157.6,
+  "target_bytes": 2106000000,
+  "limit_bytes": 2105934464,
+  "bytes": 2105934048
+ }
+}

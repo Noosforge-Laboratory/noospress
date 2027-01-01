@@ -1,0 +1,138 @@
+{
+ "langs": {
+  "en": {
+   "signals": {
+    "broken": {
+     "value": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "items": 435,
+     "level": "good"
+    },
+    "kld": {
+     "value": 0.051019999999999996,
+     "ci": [
+      0.049142440625,
+      0.05302872187500001
+     ],
+     "items": 80,
+     "level": "good"
+    },
+    "lost": {
+     "value": 0.3271916477848275,
+     "ci": [
+      -1.0562260235020386,
+      1.9415191330218853
+     ],
+     "items": 1036,
+     "level": "good"
+    }
+   },
+   "flaws": {},
+   "tasks": {
+    "reading": {
+     "original": 91.01497504159734,
+     "small": 90.34941763727122,
+     "items": 601
+    },
+    "translation": {
+     "original": 61.16823630769231,
+     "small": 61.59645569230768,
+     "items": 325
+    },
+    "tools": {
+     "original": 98.57142857142857,
+     "small": 100.0,
+     "items": 70
+    },
+    "longdoc": {
+     "original": 95.0,
+     "small": 92.5,
+     "items": 40
+    }
+   }
+  },
+  "vi": {
+   "signals": {
+    "broken": {
+     "value": 0.45977011494252873,
+     "ci": [
+      0.0,
+      1.1494252873563218
+     ],
+     "items": 435,
+     "level": "good"
+    },
+    "kld": {
+     "value": 0.05936,
+     "ci": [
+      0.0577356,
+      0.06105639687500001
+     ],
+     "items": 80,
+     "level": "good"
+    },
+    "lost": {
+     "value": 1.6070765702949297,
+     "ci": [
+      -0.692192768360425,
+      4.039859847125669
+     ],
+     "items": 1036,
+     "level": "good"
+    }
+   },
+   "flaws": {
+    "language": {
+     "original": 3,
+     "small": 5
+    }
+   },
+   "tasks": {
+    "reading": {
+     "original": 84.8585690515807,
+     "small": 83.52745424292846,
+     "items": 601
+    },
+    "translation": {
+     "original": 58.15911015384616,
+     "small": 58.41906153846155,
+     "items": 325
+    },
+    "tools": {
+     "original": 98.57142857142857,
+     "small": 95.71428571428571,
+     "items": 70
+    },
+    "longdoc": {
+     "original": 95.0,
+     "small": 92.5,
+     "items": 40
+    }
+   }
+  }
+ },
+ "notes": [],
+ "answers": 870,
+ "verdict": "good",
+ "because": [],
+ "quick": false,
+ "original": {
+  "name": "Qwen3.5-4B",
+  "size": 8424393632,
+  "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-BF16.gguf",
+  "sha256": "9e6e2841a75f503ccb330831832fd7861266e187e0dbf149a954219ccb8c197a",
+  "repo": "unsloth/Qwen3.5-4B-GGUF",
+  "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+  "license": "apache-2.0",
+  "file": "Qwen3.5-4B-BF16.gguf"
+ },
+ "small": {
+  "name": "Qwen3.5-4B-Noospress-2106MB-Fast",
+  "size": 2105934080,
+  "file": "Qwen3.5-4B-Noospress-2106MB-Fast.gguf"
+ },
+ "smaller_by": 0.7500195062110318
+}

@@ -3,6 +3,9 @@
  "contract": "CONTRACT-4-qwen4b.md",
  "results": "results/qwen4b",
  "usual": "unsloth-Q4_K_M",
+ "notes": ["The 2190 MB file is marked *careful* because a few Chinese characters slipped into 8 of 325 Vietnamese translations; the original does it in 3.",
+           "**Unsloth's Q3_K_S (2106 MB) is a good alternative for this model:** it scores as high as our 2190 MB file and is a little smaller, although it is further from the original.",
+           "Our 2190 MB file reads a long prompt about 26% slower than the usual 4-bit on a CPU; it writes as fast."],
  "files": {
   "A": {"file": "Qwen3.5-4B-Noospress-2190MB-Fast.gguf", "target_mb": 2190, "against": "unsloth-Q3_K_S", "rule": "not worse", "promise": true},
   "B": {"file": "Qwen3.5-4B-Noospress-2106MB-Fast.gguf", "target_mb": 2106, "against": "unsloth-Q3_K_S", "rule": "better"},

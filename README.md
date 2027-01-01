@@ -17,7 +17,7 @@
 </p>
 
 <p>
-<a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Download the models</b></a> · <a href="#press-your-own-model"><b>Press your own model</b></a> · <a href="#results"><b>Results</b></a> · <a href="#usage"><b>Usage</b></a> · <a href="#limits"><b>Limits</b></a> · <a href="README.vi.md"><b>Tiếng Việt</b></a>
+<a href="https://huggingface.co/noosforge/Qwen3.5-4B-Noospress-GGUF"><b>Download 4B</b></a> · <a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Download 2B</b></a> · <a href="#press-your-own-model"><b>Press your own model</b></a> · <a href="#results"><b>Results</b></a> · <a href="#usage"><b>Usage</b></a> · <a href="#limits"><b>Limits</b></a> · <a href="README.vi.md"><b>Tiếng Việt</b></a>
 </p>
 
 </div>
@@ -66,7 +66,29 @@ The result can be used, shared and sold as far as the license of the original al
 
 ## Results
 
-Qwen3.5-2B, scores on the test half of the data. *Four tasks* is the plain mean of reading, translation, function calling and finding a fact in a long document, from 0 to 100. *Distance* is the KL divergence to the original model: lower is closer.
+Scores on the test half of the data. *Four tasks* is the plain mean of reading, translation, function calling and finding a fact in a long document, from 0 to 100. *Distance* is the KL divergence to the original model: lower is closer.
+
+### Qwen3.5-4B, made with the command
+
+| File | Size | Peak memory on a CPU | Writing, tokens per second | Four tasks, Vietnamese | Four tasks, English | Distance, Vietnamese | Distance, English | Check |
+|---|---|---|---|---|---|---|---|---|
+| Original (BF16) | 8424 MB | | | 84.1 | 86.4 | 0 | 0 | |
+| Usual 4-bit (Unsloth Q4_K_M) | 2741 MB | 4291 MB | 5.7 | 83.4 | 86.3 | 0.020 | 0.015 | good |
+| **Noospress 2190 MB Fast** | 2190 MB | 2743 MB | 5.6 | **84.2** | **86.4** | **0.046** | **0.039** | careful |
+| Noospress 2106 MB Fast, *not published* | 2106 MB | 2653 MB | 5.7 | 82.5 | 86.1 | 0.059 | 0.051 | good |
+| Unsloth Q3_K_S | 2106 MB | 2436 MB | 5.7 | 84.0 | 87.5 | 0.121 | 0.089 | careful |
+| **Noospress 1760 MB Fast** | 1760 MB | 2247 MB | 6.0 | **81.4** | **84.1** | **0.166** | **0.148** | careful |
+| Unsloth UD-IQ2_M | 1760 MB | 1949 MB | 3.2 | 78.9 | 82.5 | 0.281 | 0.197 | do not use |
+
+- **Here the promise holds, as far as we can measure.** The 2190 MB file is 20.1% smaller than the usual 4-bit, needs 36% less memory and writes as fast. The four tasks changed by +0.85 points in Vietnamese (95% interval −0.61 to +2.62) and +0.07 in English (−1.52 to +1.39), so a loss of a little more than 1 point in English is not ruled out. It reads the prompt 26% slower. The check says careful because a few Chinese characters slipped into 8 of 325 Vietnamese translations (3 in the original).
+- **At 1760 MB our file is clearly better than Unsloth's of the same size** in reading and translation in both languages, and writes almost twice as fast. It needs 15% more memory.
+- **One of our three files failed [the rule](CONTRACT-4-qwen4b.md), so we did not publish it.** The 2106 MB file is closer to the original than Unsloth's Q3_K_S, but answers 2.2 points fewer English reading questions.
+- **Unsloth's Q3_K_S is a good file for this model.** Its scores are as high as ours at 2190 MB, and it is a little smaller. So a smaller distance does not always mean more right answers.
+- **The limits of `check` were tried on a model they were not made on.** Without an answer key they gave the same level as the lost points in 6 of 12 cases and a stricter one in 6, never a milder one.
+
+Speed: 4 threads of a Xeon 2.00 GHz, mean of 4 rounds. All tasks and intervals: [the report](results/qwen4b/REPORT.md).
+
+### Qwen3.5-2B, the first files
 
 | File | Size | Four tasks, Vietnamese | Four tasks, English | Distance, Vietnamese | Distance, English |
 |---|---|---|---|---|---|
@@ -86,7 +108,7 @@ Qwen3.5-2B, scores on the test half of the data. *Four tasks* is the plain mean 
 
 What we found, good and bad:
 
-- **At every size our files are closer to the original than Unsloth's file of the same size**, in both languages, and no task is significantly worse. The rules were written down before the results, for the [first files](CONTRACT.md) and for the [fast ones](CONTRACT-2-fast.md).
+- **At every size of this model our files are closer to the original than Unsloth's file of the same size**, in both languages, and no task is significantly worse. The rules were written down before the results, for the [first files](CONTRACT.md) and for the [fast ones](CONTRACT-2-fast.md).
 - **We missed our own promise.** We wanted 20% less than the usual 4-bit with at most 1 point lost. The 1024 MB file is 20.06% smaller. Vietnamese changed by +0.15 points (95% interval −2.75 to +3.16), but English lost 1.18 (−3.30 to +1.06). The fast file of that size lost 1.84 and 2.04.
 - **Below 1 GB the loss is large.** Vietnamese reading falls from 71.7 (4-bit) to 65.1 or 59.4 at 932 MB (fast or first file) and 46.6 at 768 MB, where guessing gives 25. Use the smallest files only when nothing else fits.
 - **The gain comes mostly from the recipe, not from the language of the text.** We expected Vietnamese calibration text to be the key. With Unsloth's own importance matrix in our recipe the results are almost as good; mixed English and Vietnamese text brings the Vietnamese distance down by another 3 to 8%.
@@ -111,7 +133,18 @@ Each task and all intervals: [the first 22 files](results/REPORT.md) and [the fa
 
 ## Usage
 
-Ready files of Qwen3.5-2B. They are normal GGUF, nothing else has to be installed. Take the 1024 MB file for the best answers, or 1024 MB Fast if the first one writes too slowly for you. With less memory, take 860 MB Fast.
+The files are normal GGUF, nothing else has to be installed. Take the largest one that fits your free memory:
+
+| Free memory | File |
+|---|---|
+| 3.5 GB or more | Qwen3.5-4B, 2190 MB Fast |
+| about 3 GB | Qwen3.5-4B, 1760 MB Fast |
+| about 2 GB | Qwen3.5-2B, 1024 MB, or 1024 MB Fast if the first one writes too slowly |
+| about 1.5 GB | Qwen3.5-2B, 860 MB Fast |
+
+```bash
+ollama run hf.co/noosforge/Qwen3.5-4B-Noospress-GGUF:Qwen3.5-4B-Noospress-2190MB-Fast.gguf
+```
 
 ```bash
 ollama run hf.co/noosforge/Qwen3.5-2B-Noospress-GGUF:Qwen3.5-2B-Noospress-1024MB.gguf
@@ -123,7 +156,7 @@ llama-server -hf noosforge/Qwen3.5-2B-Noospress-GGUF --hf-file Qwen3.5-2B-Noospr
 
 For another file, change the size in the name, for example `Qwen3.5-2B-Noospress-860MB-Fast.gguf`.
 
-In LM Studio, search for `noosforge/Qwen3.5-2B-Noospress-GGUF`. The files are for text only, without the vision part of the model.
+In LM Studio, search for `noosforge/Qwen3.5`. The files are for text only, without the vision part of the model.
 
 ## The recipe
 
@@ -145,6 +178,7 @@ uv sync
 uv run pytest                                                          # about 2 minutes
 uv run python -m noospress.report --results results --data data       # the report from the raw answers
 uv run python -m noospress.report_fast --results results --data data  # the same for the fast files
+uv run python -m noospress.report_model qwen4b                         # the same for the 4B files
 uv run python kaggle/launch.py push                                    # all of it, on your own Kaggle account
 ```
 
@@ -152,8 +186,8 @@ That command makes the first files; add `--recipe step2 --builds s1024-fast,s932
 
 ## Limits
 
-- One model of 2 billion parameters. Nothing here says how larger models behave.
-- Compared with Unsloth's files of 2 March 2026 for this model, the newest there on 31 December 2026. Their newer methods for other models were not tested.
+- Two models of one family, with 2 and 4 billion parameters. Nothing here says how larger models or other families behave.
+- Compared with Unsloth's files of 2 March 2026 for these models, the newest there on 31 December 2026. Their newer methods for other models were not tested.
 - The Vietnamese text for the distance is translated from English. Text first written in Vietnamese was not measured.
 - The test sets for function calling (70 questions in each language) and long documents (40) are small, so their scores are uncertain.
 - The long documents come from Wikipedia, like our calibration text, though not from the same articles.
@@ -168,6 +202,8 @@ That command makes the first files; add `--recipe step2 --builds s1024-fast,s932
 | [CONTRACT-3-check.md](CONTRACT-3-check.md) | When a smaller file is good, careful or do not use |
 | [results/check/REPORT.md](results/check/REPORT.md) | That rule on 24 files |
 | [results/modes/README.md](results/modes/README.md) | The measured and the estimated mode compared |
+| [CONTRACT-4-qwen4b.md](CONTRACT-4-qwen4b.md) | The rule for the 4B files |
+| [results/qwen4b/REPORT.md](results/qwen4b/REPORT.md) | All results of the 4B files, with intervals |
 | [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | The rule for the fast files, and the speed of each type |
 | [results/REPORT.md](results/REPORT.md) | All results of the first files, with intervals |
 | [results/fast/REPORT.md](results/fast/REPORT.md) | All results of the fast files |
@@ -183,4 +219,4 @@ Please do not open a public issue for a security problem. Read the [security pol
 
 ## License
 
-Code: [Apache-2.0](LICENSE). The texts keep the licenses of their sources, see [data/LICENSE.md](data/LICENSE.md). The models come from [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), Apache-2.0.
+Code: [Apache-2.0](LICENSE). The texts keep the licenses of their sources, see [data/LICENSE.md](data/LICENSE.md). The models come from [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) and [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), Apache-2.0.

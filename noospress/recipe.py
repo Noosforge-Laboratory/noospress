@@ -57,9 +57,14 @@ def _exe(bin_dir, tool: str) -> str:
     return str(Path(bin_dir) / tool)
 
 
+def layers(gpu) -> str:
+    """"part": as many layers as fit go to the GPU, the others stay in memory."""
+    return "auto" if gpu == "part" else "99" if gpu else "0"
+
+
 def imatrix_cmd(rec, bin_dir, model, text, out, *, gpu=True, chunks: int | None = None) -> list[str]:
     cmd = [_exe(bin_dir, "llama-imatrix"), "-m", str(model), "-f", str(text), "-o", str(out),
-           "-c", str(rec["imatrix"]["ctx"]), "-ngl", "99" if gpu else "0"]
+           "-c", str(rec["imatrix"]["ctx"]), "-ngl", layers(gpu)]
     return cmd + (["--chunks", str(chunks)] if chunks else [])
 
 
@@ -67,7 +72,7 @@ def probe_cmd(rec, bin_dir, model, text, matrix, out, *, gpu=True) -> list[str]:
     """Probe-only run: with --in-file nothing is collected, only the degrade-one KLs are added."""
     return [_exe(bin_dir, "llama-imatrix"), "-m", str(model), "-f", str(text), "--in-file", str(matrix),
             "-o", str(out), "-c", str(rec["imatrix"]["ctx"]), "--dkl-probe",
-            "--probe-chunks", str(rec["probe"]["chunks"]), "-ngl", "99" if gpu else "0"]
+            "--probe-chunks", str(rec["probe"]["chunks"]), "-ngl", layers(gpu)]
 
 
 def quantize_cmd(rec, bin_dir, model, matrix, out, state, limit: int, *, threads=None, max_buffer_mib=None,

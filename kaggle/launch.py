@@ -173,7 +173,7 @@ def pull(slug: str, smoke: bool, models=False) -> None:
     out = WORK / slug / "output"
     out.mkdir(parents=True, exist_ok=True)
     print(kaggle("kernels", "output", f"{username()}/{slug}-run", "-p", str(out), "-o",
-                 *([] if models or slug not in ("noospress-tool", "noospress-cpu") else ["--file-pattern", r"^(?!.*\.gguf$).*"])).splitlines()[-1])
+                 *([] if models or slug not in ("noospress-tool", "noospress-cpu") else ["--file-pattern", r"^(?!.*\.gguf$).*|.*imatrix-.*\.gguf$"])).splitlines()[-1])
     if not smoke and (out / "out" / "results").exists():
         shutil.copytree(out / "out" / "results", ROOT / "results", dirs_exist_ok=True)
     summary = out / "out" / "summary.json"

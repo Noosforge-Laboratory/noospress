@@ -8,6 +8,7 @@ from noospress import check as C
 from noospress import cli
 from noospress import engine as E
 from noospress import press as P
+from noospress import recipe as R
 from noospress import source as S
 from noospress import stability as T
 
@@ -89,7 +90,9 @@ def test_plan():
     p = P.plan(int(8.4 * GB), int(1.7 * GB), here())
     assert p["mode"] == "estimated" and len(p["warnings"]) == 2
     assert P.plan(18 * GB, 5 * GB, here([16, 16]))["mode"] == "measured"
-    assert P.plan(18 * GB, 5 * GB, here([16]))["mode"] == "estimated"
+    part = P.plan(18 * GB, 5 * GB, here([16]))
+    assert part["mode"] == "estimated" and part["gpu"] == "part" and not part["warnings"] and P.plan(18 * GB, 5 * GB, here([2]))["gpu"] is False
+    assert R.imatrix_cmd(R.load("step2"), "b", "m", "t", "o", gpu="part")[-1] == "auto" and R.imatrix_cmd(R.load("step2"), "b", "m", "t", "o")[-1] == "99"
     assert "bits" in P.plan(8 * GB, GB // 2, here())["problems"][0]
     assert "smaller" in P.plan(8 * GB, 8 * GB, here())["problems"][0]
     assert "disk" in P.plan(8 * GB, 2 * GB, here(disk=5))["problems"][0]
@@ -190,6 +193,14 @@ def test_check(tmp_path, monkeypatch, capsys):
     assert "**Verdict: do not use, because of distance" in (tmp_path / "r/check.md").read_text()
     assert "0.020" in (tmp_path / "r/check-quick.md").read_text()
     assert cli.main(["check", a, b, "--lang", "none"]) == 2 and cli.main(["check", a, b, "--lang", "fr"]) == 2
+    del runs[:]
+    kld[0] = 0.02
+    c = str(model(tmp_path / "c-Q6_K.gguf", gguf.GGMLQuantizationType.Q8_0))
+    assert cli.main(["check", a, b, "--answers", c, "--work", "w", "--out", "r4"]) == 0
+    assert runs == [("small", "kld", False), ("answers-c-Q6_K", "kld", False)]
+    text = (tmp_path / "r4/check.md").read_text()
+    assert "`c-Q6_K.gguf` answered the questions in place of the original" in text and "0.0200 (en), 0.0200 (vi)" in text
+    kld[0] = 0.9
     failed.append({"task": "longdoc", "lang": "vi", "id": "x", "error": "request (9000 tokens) exceeds the available context size (8192)"})
     assert cli.main(["check", a, b, "--work", "w", "--out", "r2"]) == 1 and "1 questions are too long" in (tmp_path / "r2/check.md").read_text()
     failed.append({"task": "tools", "lang": "vi", "id": "x", "error": "no answer"})
@@ -198,7 +209,7 @@ def test_check(tmp_path, monkeypatch, capsys):
 
 
 def test_a_small_gpu_measures_the_smaller_file(tmp_path, monkeypatch):
-    """The original stays on the CPU when only the smaller file fits the GPU."""
+    """Only a part of the original goes to a GPU that it does not fit."""
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(P, "machine", lambda f: {**here(), "gpus": [8 * 2**30]})
     monkeypatch.setattr(E, "fetch_bins", lambda into, cuda: tmp_path / ("cuda" if cuda else "cpu"))
@@ -218,7 +229,7 @@ def test_a_small_gpu_measures_the_smaller_file(tmp_path, monkeypatch):
     monkeypatch.setattr(C.V, "evaluate", evaluate)
     with pytest.raises(StopIteration):
         C.check(str(a), str(b), work="w", out="r", small_only=True)
-    assert seen == {"small": ("cuda", 999, 4, "cpu", 0)}
+    assert seen == {"small": ("cuda", 999, 4, "cuda", "auto")}
 
 
 def test_speed_goes_back_and_forth(tmp_path, monkeypatch, capsys):

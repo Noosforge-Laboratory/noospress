@@ -14,8 +14,12 @@ from . import source as S
 GB = 10**9
 CALIB = {"en,vi": "mix", "en": "en", "vi": "vi"}
 QUICK_CHUNKS = 40        # of 512 tokens; without a GPU the whole text would take hours
+PART = 4 * GB            # a GPU with at least this much memory takes a part of a model that it cannot hold
 MIN_BPW = 4.0            # below this, Qwen3.5-2B lost a lot
 SLOW_TYPES = tuple(R.load("step2")["variants"]["fast"]["exclude"])
+
+
+PLACES = {True: "on the GPU", "part": "partly on the GPU", False: "on the CPU"}
 
 
 class PressError(E.EngineError):
@@ -43,6 +47,7 @@ def plan(size: int, target: int, here: dict, mode: str = "auto", have_model=Fals
     """Which mode, and what would stop it. `problems` end the run, `warnings` are only shown."""
     gpu = sum(here["gpus"])
     fits = gpu >= 1.1 * size + 1.5 * GB
+    place = True if fits else "part" if gpu >= PART else False
     chosen = mode if mode != "auto" else "measured" if fits else "estimated"
     bpw = 16 * target / size
     disk = (0 if have_model else size * (1 + split)) + 2 * target + 2 * GB      # the file is written twice, the second time with its label
@@ -57,10 +62,10 @@ def plan(size: int, target: int, here: dict, mode: str = "auto", have_model=Fals
         problems.append(f"about {disk / GB:.0f} GB of free disk space is needed, there is {here['disk_free'] / GB:.0f} GB")
     if chosen == "measured" and not fits:
         warnings.append("the measured mode without a GPU that holds the whole model can take many hours")
-    if not fits and size + GB > here["ram_free"]:
+    if not fits and size + GB > here["ram_free"] + (gpu if place else 0):
         warnings.append(f"the original ({size / GB:.1f} GB) does not fit in the free memory ({here['ram_free'] / GB:.1f} GB): "
                         "it will be read from disk again and again, which is very slow")
-    return {"mode": chosen, "gpu": fits, "bits_per_weight": round(bpw, 2), "disk_gb": round(disk / GB, 1), "problems": problems,
+    return {"mode": chosen, "gpu": place, "bits_per_weight": round(bpw, 2), "disk_gb": round(disk / GB, 1), "problems": problems,
             "warnings": warnings}
 
 
@@ -71,7 +76,7 @@ def _full_size(path) -> None:
         raise PressError(f"{Path(path).name} is already compressed ({', '.join(kinds)}). Start from a BF16 or F16 file")
 
 
-def matrix(rec, mode: str, bins, cpu, gpu: bool, model, text: Path, calib: Path | None, work: Path, chunks: int | None, logs: Path):
+def matrix(rec, mode: str, bins, cpu, gpu, model, text: Path, calib: Path | None, work: Path, chunks: int | None, logs: Path):
     """(path, info). Measured: reduced to what every matrix has, then probed. Estimated: as llama-imatrix writes it."""
     key = f"{E.sha256(text)[:12]}-{mode}-{chunks or 'all'}"
     out = work / f"imatrix-{key}.gguf"
@@ -111,7 +116,7 @@ def press(ref: str, size: str, goal: str = "cpu", mode: str = "auto", out=None, 
     have = bool(src.path) or (work / "models" / Path(src.record()["file"])).exists()
     p = plan(src.size, target, here, mode, have, bool(src.parts))
     say(f"{src.record()['file']}: {src.size / GB:.2f} GB -> {target / GB:.2f} GB, {p['bits_per_weight']} bits for each weight")
-    say(f"mode: {p['mode']}, {'on the GPU' if p['gpu'] else 'on the CPU'}; needs about {p['disk_gb']} GB of disk space")
+    say(f"mode: {p['mode']}, {PLACES[p['gpu']]}; needs about {p['disk_gb']} GB of disk space")
     for w in p["warnings"]:
         say("warning:", w)
     if p["problems"]:
@@ -134,7 +139,7 @@ def press(ref: str, size: str, goal: str = "cpu", mode: str = "auto", out=None, 
     model = src.get(work / "models")
     _full_size(model)
     calib = R.ROOT / "data" / "calib"
-    if not p["gpu"]:
+    if p["gpu"] is not True:
         chunks = chunks or QUICK_CHUNKS
     say("finding out which weights matter")
     m, minfo = matrix(rec, p["mode"], bins, cpu, p["gpu"], model, Path(text) if text else calib / f"{CALIB[langs]}.txt",

@@ -53,6 +53,11 @@ class ServerGone(EvalError):
     pass
 
 
+def fit(ngl) -> str:
+    """llama.cpp may choose the number of layers on the GPU only when we ask for that."""
+    return "on" if ngl == "auto" else "off"
+
+
 def sha256_file(path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -292,7 +297,7 @@ class Server:
             self.port = s.getsockname()[1]
         self.cmd = [str(Path(bins) / "llama-server"), "-m", self.model, "--host", "127.0.0.1", "--port", str(self.port),
                     "-c", str(slot_ctx * parallel), "-np", str(parallel), "--no-kv-unified", "-b", "2048", "-ub", "512",
-                    "-ngl", str(ngl), "--fit", "off", "--cache-ram", "0", "--ctx-checkpoints", "0", "--jinja",
+                    "-ngl", str(ngl), "--fit", fit(ngl), "--cache-ram", "0", "--ctx-checkpoints", "0", "--jinja",
                     "--no-ui", "--offline", *(["-t", str(threads)] if threads else [])]
         self.env = bin_env(bins, gpu)
 
@@ -459,7 +464,7 @@ class Kld:
     def __init__(self, bins, reference, data, work, *, gpu=None, ngl=999, threads=None, blocks=None, ref_bins=None, ref_ngl=None):
         self.bins, self.ref, self.data, self.work = Path(bins), Path(reference), Path(data), Path(work)
         self.env, self.blocks = bin_env(bins, gpu), blocks or KLD_BLOCKS
-        self.opts = ["-c", str(KLD_CTX), "-b", str(KLD_CTX), "-ub", str(KLD_CTX), "--fit", "off",
+        self.opts = ["-c", str(KLD_CTX), "-b", str(KLD_CTX), "-ub", str(KLD_CTX),
                      "--offline", *(["-t", str(threads)] if threads else [])]
         # the original may be too large for a GPU that holds the smaller file
         self.ref_bins, self.ref_ngl = Path(ref_bins or bins), ngl if ref_ngl is None else ref_ngl
@@ -469,7 +474,7 @@ class Kld:
     def _run(self, args, log, ref=False) -> str:
         bins, ngl, env = (self.ref_bins, self.ref_ngl, self.ref_env) if ref else (self.bins, self.ngl, self.env)
         with open(log, "ab") as err:
-            p = subprocess.run([str(bins / "llama-perplexity"), *args, *self.opts, "-ngl", str(ngl)], stdout=subprocess.PIPE, stderr=err,
+            p = subprocess.run([str(bins / "llama-perplexity"), *args, *self.opts, "-ngl", str(ngl), "--fit", fit(ngl)], stdout=subprocess.PIPE, stderr=err,
                                stdin=subprocess.DEVNULL, env=env, preexec_fn=_die_with_parent)
         with open(log, "ab") as f:
             f.write(p.stdout)

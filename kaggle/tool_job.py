@@ -33,7 +33,7 @@ def _save():
             to.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, to)
     for f in WORK.rglob("*"):
-        keep = f.is_file() and f.stat().st_size < 60e6 and f.parts[len(WORK.parts)] not in ("bin", "models")
+        keep = f.is_file() and f.stat().st_size < (400e6 if f.name.startswith("imatrix-") else 60e6) and f.parts[len(WORK.parts)] not in ("bin", "models")
         if keep and not f.name.startswith(("raw-", "norm-")):
             to = OUT / "cache" / f.relative_to(WORK)
             to.parent.mkdir(parents=True, exist_ok=True)

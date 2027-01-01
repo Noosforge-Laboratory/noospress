@@ -1,0 +1,28 @@
+{
+ "model": "Qwen3.5-27B",
+ "contract": "CONTRACT-6-qwen27b.md",
+ "results": "results/qwen27b",
+ "usual": "unsloth-Q4_K_M",
+ "answers": "Qwen3.5-27B-Q6_K.gguf",
+ "files": {
+  "A": {
+   "file": "Qwen3.5-27B-Noospress-13390MB-Fast.gguf",
+   "target_mb": 13390,
+   "against": "unsloth-Q3_K_S",
+   "rule": "not worse",
+   "promise": true
+  },
+  "B": {
+   "file": "Qwen3.5-27B-Noospress-12289MB-Fast.gguf",
+   "target_mb": 12289,
+   "against": "unsloth-Q3_K_S",
+   "rule": "better"
+  },
+  "unsloth-Q4_K_M": {
+   "file": "Qwen3.5-27B-Q4_K_M.gguf"
+  },
+  "unsloth-Q3_K_S": {
+   "file": "Qwen3.5-27B-Q3_K_S.gguf"
+  }
+ }
+}

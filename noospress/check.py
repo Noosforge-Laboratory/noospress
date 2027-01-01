@@ -32,43 +32,44 @@ def _own_text(cpu, bins, a, b, text: Path, work: Path, quick: bool, ngl: int, re
 
 
 def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=None, out=None, work=None, say=print,
-          small_only=False) -> dict | None:
-    """Results stay in `out`, so a check that was stopped goes on where it was."""
+          small_only=False, answers=None) -> dict | None:
+    """Results stay in `out`, so a check that was stopped goes on where it was. `answers`: a nearly lossless file that answers the
+    questions in place of an original that is too large for this computer. The distance is always measured to the original."""
     work = Path(work or "~/.cache/noospress").expanduser()
-    a, b = S.find(original), S.find(small)
+    a, b, c = S.find(original), S.find(small), S.find(answers) if answers else None
     here = P.machine(work)
-    room = lambda f: sum(here["gpus"]) >= 1.1 * f.size + 3 * P.GB      # a GPU may hold the smaller file and not the original
-    gpu, gpu_small = room(a), room(b)
+    vram = sum(here["gpus"])
+    place = lambda f: 999 if vram >= 1.1 * f.size + 3 * P.GB else "auto" if vram >= P.PART else 0    # layers on the GPU; "auto": as many as fit
+    ngl = {"original": place(a), "small": place(b), **({"answers": place(c)} if c else {})}
     out = Path(out or f"{Path(b.record()['file']).stem}-check")
     out.mkdir(parents=True, exist_ok=True)
     blocks = QUICK_BLOCKS if quick else V.KLD_BLOCKS
     need = max(V.base_size(250_000, n) for n in blocks.values()) * (len(langs) + bool(text))
     if need > here["disk_free"]:
         raise P.PressError(f"about {need / P.GB:.0f} GB of free disk space is needed in {work}, there is {here['disk_free'] / P.GB:.0f} GB")
-    if not gpu:
+    if ngl["original"] != 999:
         say("warning: no GPU that holds the original, so this is slow" + ("" if quick else ". Use --quick for a first look"))
-    if not gpu and a.size + P.GB > here["ram_free"]:
+    if ngl["original"] != 999 and a.size + P.GB > here["ram_free"] + (vram if ngl["original"] else 0):
         say(f"warning: the original ({a.size / P.GB:.1f} GB) does not fit in the free memory ({here['ram_free'] / P.GB:.1f} GB)")
     cpu = E.fetch_bins(work / "bin", False)
-    cuda = E.fetch_bins(work / "bin", True) if gpu or gpu_small else cpu
-    bins, ngl = {"original": cuda if gpu else cpu, "small": cuda if gpu_small else cpu}, {"original": 999 if gpu else 0, "small": 999 if gpu_small else 0}
-    files = {"original": a.get(work / "models"), "small": b.get(work / "models")}
+    bins = {who: E.fetch_bins(work / "bin", True) if n else cpu for who, n in ngl.items()}
+    files = {"original": a.get(work / "models"), "small": b.get(work / "models"), **({"answers": c.get(work / "models")} if c else {})}
     # the scratch files hold the distances to one original, so each original has its own folder
     scratch = work / f"{a.name}-{a.size}" / ("check-quick" if quick else "check")
     scratch.mkdir(parents=True, exist_ok=True)
     data, got, too_long = R.ROOT / "data", {}, set()
     say("measuring", "a small part of the questions" if quick else "all questions")
-    for who in ("small", "original"):
-        if who == "original" and small_only:
+    for who in ("small", "answers" if c else "original"):
+        if who != "small" and small_only:
             say("the smaller file is measured; start again without --small-only for the verdict")
             return None
-        build = f"{who}{'-quick' if quick else ''}"
+        build = (f"answers-{files[who].stem}" if who == "answers" else who) + ("-quick" if quick else "")
         if langs:
             t0 = time.monotonic()
             raw = (out if who == "small" else scratch) / f"{build}.jsonl"   # the original is measured once for all its smaller files
-            with V.locked(scratch / "original.lock") if who == "original" else contextlib.nullcontext():
+            with V.locked(scratch / "original.lock") if who != "small" else contextlib.nullcontext():
                 meta = V.evaluate(build, files[who], data, bins[who], raw, scratch, files["original"], langs=langs,
-                                  tasks=(("kld", *V.TASKS) if who == "small" else V.TASKS), parallel=4 if ngl[who] else 1, ngl=ngl[who],
+                                  tasks=(V.TASKS if who == "original" else ("kld", *V.TASKS)), parallel=4 if ngl[who] else 1, ngl=ngl[who],
                                   ref_bins=bins["original"], ref_ngl=ngl["original"],
                                   splits=("test",), limit=QUICK if quick else None, kld_blocks=blocks)
             long = [f for f in meta["failed"] if TOO_LONG in f["error"]]
@@ -84,7 +85,13 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
         langs = (*langs, "own")
         means = _own_text(cpu, bins["small"], files["original"], files["small"], Path(text), scratch, quick, ngl["small"], bins["original"], ngl["original"])
         got["small"][("kld", "own")] = {f"test-{i:03d}": {"score": v} for i, v in enumerate(means)}
-    j = T.judge(got["original"], got["small"], T.load_items(data), langs)
+    full = got["answers" if c else "original"]
+    j = T.judge(full, got["small"], T.load_items(data), langs)
+    if c:
+        j["answers_from"] = {"file": c.record()["file"], "distance": {x: sum(d["score"] for d in full["kld", x].values()) / len(full["kld", x])
+                                                                       for x in langs if ("kld", x) in full}}
+        j["notes"].insert(0, f"`{c.record()['file']}` answered the questions in place of the original, which is too large for this computer. "
+                          f"Its own distance to the original: {', '.join(f'{v:.4f} ({x})' for x, v in j['answers_from']['distance'].items())}")
     if too_long:
         j["notes"].insert(0, f"{len(too_long)} questions are too long for this model ({V.SLOT_CTX} tokens) and were left out: "
                           + ", ".join(sorted({f"{t} {x}" for t, x, _ in too_long})))

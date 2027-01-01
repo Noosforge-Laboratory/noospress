@@ -9,7 +9,9 @@ Task scores are points from 0 to 100, KLD is in nats. An item that could not be 
 listed under `failed` in the meta file and the exit code is 1.
 """
 import argparse
+import contextlib
 import ctypes
+import fcntl
 import hashlib
 import json
 import math
@@ -99,6 +101,16 @@ def load_items(data, task) -> list[dict]:
     if not items:
         raise EvalError(f"{path} is empty")
     return items
+
+
+def pick(items: list[dict], n: int | None) -> list[dict]:
+    """n items of each language and split, spread evenly."""
+    if not n:
+        return items
+    groups: dict = {}
+    for it in items:
+        groups.setdefault((it["lang"], it["split"]), []).append(it)
+    return [it for g in groups.values() for it in (g if len(g) <= n else [g[i * len(g) // n] for i in range(n)])]
 
 
 def kld_ids(split: str, blocks=None) -> list[str]:
@@ -259,8 +271,8 @@ def _die_with_parent():
 
 
 def bin_env(bins, gpu=None) -> dict:
-    env = dict(os.environ)
-    env["LD_LIBRARY_PATH"] = ":".join(x for x in (str(bins), env.get("LD_LIBRARY_PATH")) if x)
+    from .engine import bin_env as with_libraries
+    env = with_libraries(bins)
     if gpu is not None:
         env["CUDA_VISIBLE_DEVICES"] = str(gpu)
     return env
@@ -427,6 +439,14 @@ def block_means(stdout: str, blocks: int) -> list[float]:
     return [i * prev[i] - (i - 1) * prev[i - 1] for i in range(1, blocks + 1)]
 
 
+@contextlib.contextmanager
+def locked(path):
+    """Only one process at a time, so that two checks can share the results of one original."""
+    with open(path, "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 class Kld:
     """The base file of each language and split is made once from BF16 and reused by every build that shares `work`."""
 
@@ -456,6 +476,10 @@ class Kld:
         return ctx, vocab, blocks, hashlib.sha256(tokens).hexdigest()[:16]
 
     def base(self, lang: str, split: str) -> tuple[Path, str]:
+        with locked(self.work / "kld.lock"):
+            return self._base(lang, split)
+
+    def _base(self, lang: str, split: str) -> tuple[Path, str]:
         """The base file of one text and its key (reference model, text and tokens)."""
         name, blocks = f"{lang}.{split}", self.blocks[split]
         text = self.data / "eval" / "kld" / f"{name}.txt"
@@ -518,8 +542,10 @@ def read_done(path: Path, build: str) -> set:
 
 
 def evaluate(build, model, data, bins, out, work, reference=None, *, tasks=("kld", *TASKS), langs=LANGS, parallel=4,
-             gpu=None, ngl=999, threads=None, kld_blocks=None) -> dict:
-    """Measure what is not measured yet and return the meta information. `failed` in it is empty on success."""
+             gpu=None, ngl=999, threads=None, kld_blocks=None, splits=SPLITS, limit=None) -> dict:
+    """Measure what is not measured yet and return the meta information. `failed` in it is empty on success.
+
+    `limit` ({task: n}) takes only n items of each language and split, spread evenly over the list."""
     model, out, work = Path(model), Path(out), Path(work)
     if out.name != f"{build}.jsonl":
         raise EvalError(f"the results of {build} belong in {build}.jsonl, not in {out.name}")
@@ -528,11 +554,12 @@ def evaluate(build, model, data, bins, out, work, reference=None, *, tasks=("kld
     out.parent.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
     meta_path = out.with_name(f"{build}.meta.json")
-    items = {t: [it for it in load_items(data, t) if it["lang"] in langs] for t in tasks if t != "kld"}
+    items = {t: pick([it for it in load_items(data, t) if it["lang"] in langs and it["split"] in splits], (limit or {}).get(t))
+             for t in tasks if t != "kld"}
     same = {"protocol": PROTOCOL, "model_sha256": sha256_file(model), "slot_ctx": SLOT_CTX, "parallel": parallel,
             "kld_blocks": kld_blocks or KLD_BLOCKS, "data": {}}
     for t in tasks:
-        for f in [f"kld/{x}.{s}.txt" for x in langs for s in SPLITS] if t == "kld" else [f"{t}.jsonl"]:
+        for f in [f"kld/{x}.{s}.txt" for x in langs for s in splits] if t == "kld" else [f"{t}.jsonl"]:
             same["data"][f] = sha256_file(Path(data) / "eval" / f)
     done = read_done(out, build)
     old = json.loads(meta_path.read_text()) if meta_path.exists() else {}
@@ -595,7 +622,7 @@ def evaluate(build, model, data, bins, out, work, reference=None, *, tasks=("kld
                             fail(t, it["lang"], it["id"], e)
         if "kld" in tasks:
             kld = Kld(bins, reference, data, work, gpu=gpu, ngl=ngl, threads=threads, blocks=kld_blocks)
-            for lang, split in [(x, s) for x in langs for s in SPLITS]:
+            for lang, split in [(x, s) for x in langs for s in splits]:
                 ids = kld_ids(split, kld.blocks)
                 left = [i for i, b in enumerate(ids) if ("kld", lang, b) not in done]
                 if not left:

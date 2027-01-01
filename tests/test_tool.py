@@ -1,0 +1,150 @@
+import json
+
+import gguf
+import numpy as np
+import pytest
+
+from noospress import check as C
+from noospress import cli
+from noospress import engine as E
+from noospress import press as P
+from noospress import source as S
+from noospress import stability as T
+
+GB = 10**9
+
+
+def model(path, kind=gguf.GGMLQuantizationType.F16, seed=0):
+    w = gguf.GGUFWriter(str(path), "llama")
+    w.add_file_type(1)
+    w.add_string("general.license", "apache-2.0")
+    w.add_string("general.quantized_by", "Someone")
+    rng = np.random.default_rng(seed)
+    for name in ("token_embd.weight", "blk.0.ffn_up.weight"):
+        w.add_tensor(name, gguf.quants.quantize(rng.random((32, 256), np.float32), kind), raw_dtype=kind)
+    w.write_header_to_file()
+    w.write_kv_data_to_file()
+    w.write_tensors_to_file()
+    w.close()
+    return path
+
+
+def test_sizes():
+    assert S.parse_size("2.1GB") == 2_100_000_000 and S.parse_size("900 mb") == 900_000_000 and S.parse_size("1,5GB") == 1_500_000_000
+    assert S.parse_size("1GiB") == 2**30
+    for bad in ("2", "big", "-1GB", "2XB", ""):
+        with pytest.raises(E.EngineError):
+            S.parse_size(bad)
+
+
+def entry(name):
+    return {"rfilename": name, "size": 1, "lfs": {"sha256": "x"}}
+
+
+def test_the_right_file_of_a_repository():
+    files = [entry(n) for n in ("m-Q4_K_M.gguf", "mmproj-BF16.gguf", "m-F16.gguf", "m-BF16.gguf", "a.safetensors")]
+    assert S.choose(files, None)["rfilename"] == "m-BF16.gguf"
+    assert S.choose(files[:3], None)["rfilename"] == "m-F16.gguf"
+    assert S.choose(files, "m-Q4_K_M.gguf")["rfilename"] == "m-Q4_K_M.gguf"
+    for left, words in ((files[:2], "no BF16 or F16"), (files[4:], "no GGUF"), ([entry("m-BF16-00001-of-00002.gguf"), entry("m-BF16-00002-of-00002.gguf")], "parts")):
+        with pytest.raises(E.EngineError, match=words):
+            S.choose(left, None)
+
+
+def here(gpus=(), ram=8, disk=100):
+    return {"gpus": [g * GB for g in gpus], "ram": ram * GB, "ram_free": ram * GB, "disk_free": disk * GB}
+
+
+def test_plan():
+    p = P.plan(int(8.4 * GB), int(2.1 * GB), here([16]))
+    assert p["mode"] == "measured" and not p["problems"] and not p["warnings"] and p["bits_per_weight"] == 4.0
+    p = P.plan(int(8.4 * GB), int(1.7 * GB), here())
+    assert p["mode"] == "estimated" and len(p["warnings"]) == 2
+    assert P.plan(18 * GB, 5 * GB, here([16, 16]))["mode"] == "measured"
+    assert P.plan(18 * GB, 5 * GB, here([16]))["mode"] == "estimated"
+    assert "bits" in P.plan(8 * GB, GB // 2, here())["problems"][0]
+    assert "smaller" in P.plan(8 * GB, 8 * GB, here())["problems"][0]
+    assert "disk" in P.plan(8 * GB, 2 * GB, here(disk=5))["problems"][0]
+
+
+@pytest.fixture
+def fake(tmp_path, monkeypatch):
+    """llama.cpp replaced: the matrix is an empty file, the quantizer writes a Q8_0 file."""
+    seen = {}
+
+    def quantize(rec, point, bins, src, matrix, out, state, log, *, target, exclude, max_buffer_mib):
+        seen.update(target=target, exclude=exclude, scoring=rec["quantize"]["scoring"])
+        model(out, gguf.GGMLQuantizationType.Q8_0)
+        return {}
+
+    def matrix(rec, mode, bins, cpu, gpu, m, text, calib, work, chunks, logs):
+        seen.update(text=text.name, chunks=chunks)
+        (work / "m.gguf").touch()
+        return work / "m.gguf", {}
+
+    monkeypatch.setattr(P, "machine", lambda f: here())
+    monkeypatch.setattr(E, "fetch_bins", lambda into, cuda: tmp_path)
+    monkeypatch.setattr(E, "quantize", quantize)
+    monkeypatch.setattr(P, "matrix", matrix)
+    return seen
+
+
+def test_press(fake, tmp_path, monkeypatch, capsys):
+    src = model(tmp_path / "My-Model-F16.gguf")
+    monkeypatch.chdir(tmp_path)
+    assert cli.main(["press", str(src), "--size", "20KB", "--by", "An", "--work", "w"]) == 0
+    assert fake == {"target": 20_000, "exclude": P.SLOW_TYPES, "scoring": "estimated", "text": "mix.txt", "chunks": 40}
+    [new] = tmp_path.glob("My-Model-*-Fast.gguf")
+    f = gguf.GGUFReader(str(new)).fields
+    assert f["general.quantized_by"].contents() == "An" and f["general.license"].contents() == "apache-2.0"
+    card = json.loads(new.with_suffix(".json").read_text())
+    assert card["type"] == "Q8_0" and card["weights_sha256"] == E.weights_sha256(new) and card["sha256"] == E.sha256(new)
+    assert not list(tmp_path.glob("*.part")) and str(tmp_path) not in json.dumps(card["source"])
+    assert cli.main(["press", str(src), "--size", "20KB", "--work", "w"]) == 2 and "already there" in capsys.readouterr().err
+    assert cli.main(["press", str(src), "--size", "20KB", "--for", "quality", "--lang", "vi", "--work", "w", "--out", "b.gguf"]) == 0
+    assert fake["exclude"] == () and fake["text"] == "vi.txt"
+    assert "made with Noospress" in gguf.GGUFReader("b.gguf").fields["general.quantized_by"].contents()
+
+
+def test_press_refuses(fake, tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    small = model(tmp_path / "a.gguf", gguf.GGMLQuantizationType.Q8_0)
+    assert cli.main(["press", str(small), "--size", "8KB", "--work", "w"]) == 2 and "already compressed" in capsys.readouterr().err
+    src = str(model(tmp_path / "b.gguf"))
+    assert cli.main(["press", src, "--size", "20KB", "--lang", "id", "--work", "w"]) == 2 and "--text" in capsys.readouterr().err
+    assert cli.main(["press", "nothing.gguf", "--size", "1GB"]) == 2
+    assert cli.main(["press", src, "--size", "20KB", "--work", "w", "--out", "c.gguf", "--dry-run"]) == 0 and not (tmp_path / "c.gguf").exists()
+
+
+def test_weights_hash_sees_only_the_weights(tmp_path):
+    from noospress.label import relabel
+    a = model(tmp_path / "a.gguf")
+    relabel(str(a), str(tmp_path / "b.gguf"), "An")
+    assert E.sha256(a) != E.sha256(tmp_path / "b.gguf") and E.weights_sha256(a) == E.weights_sha256(tmp_path / "b.gguf")
+    assert E.weights_sha256(model(tmp_path / "c.gguf", seed=1)) != E.weights_sha256(a)
+
+
+def test_check(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(P, "machine", lambda f: here())
+    monkeypatch.setattr(E, "fetch_bins", lambda into, cuda: tmp_path)
+    a, b = str(model(tmp_path / "a-F16.gguf")), str(model(tmp_path / "b.gguf", gguf.GGMLQuantizationType.Q8_0))
+    runs, kld = [], [0.02]
+
+    def evaluate(build, m, data, bins, out, work, ref, *, langs, tasks, limit, kld_blocks, **_):
+        runs.append((build, tasks[0], bool(limit)))
+        items = [i for (t, x, _), i in T.load_items(data).items() if t == "longdoc" and i["split"] == "test"][:30]
+        lines = [{"task": "longdoc", "lang": i["lang"], "id": i["id"], "split": "test", "score": 100, "output": {"text": "yes", "stop": "eos"}} for i in items]
+        if "kld" in tasks:
+            lines += [{"task": "kld", "lang": x, "id": f"test-{n}", "split": "test", "score": kld[0]} for x in langs for n in range(5)]
+        out.write_text("\n".join(map(json.dumps, lines)))
+        return {"failed": []}
+
+    monkeypatch.setattr(C.V, "evaluate", evaluate)
+    assert cli.main(["check", a, b, "--quick", "--work", "w", "--out", "r"]) == 0
+    assert runs == [("small-quick", "kld", True), ("original-quick", "reading", True)]
+    assert "no problem found" in capsys.readouterr().out and "a-F16.gguf" in (tmp_path / "r/check.md").read_text()
+    kld[0] = 0.9
+    assert cli.main(["check", a, b, "--work", "w", "--out", "r"]) == 1                     # do not use
+    assert "**Verdict: do not use, because of distance" in (tmp_path / "r/check.md").read_text()
+    assert cli.main(["check", a, b, "--lang", "none"]) == 2 and cli.main(["check", a, b, "--lang", "fr"]) == 2

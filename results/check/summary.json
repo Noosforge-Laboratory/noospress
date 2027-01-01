@@ -1,0 +1,3329 @@
+{
+ "s1024-en": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.04,
+      "ci": [
+       0.03890248125,
+       0.0411969
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 3.31228454140535,
+      "ci": [
+       1.5505846368744398,
+       5.255354964316339
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {},
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 81.36439267886855,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.594518153846145,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 88.57142857142857,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 95.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 1.3793103448275863,
+      "ci": [
+       0.0,
+       2.9885057471264367
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.05008,
+      "ci": [
+       0.0489172875,
+       0.051372659375000004
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 3.167691440236968,
+      "ci": [
+       0.37650040645672955,
+       6.0999706892404575
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 17
+     },
+     "loop": {
+      "original": 1,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 67.0549084858569,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 54.401214769230776,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 81.42857142857143,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 85.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "careful",
+  "because": [
+   "points lost (en)",
+   "broken answers (vi)",
+   "points lost (vi)"
+  ]
+ },
+ "s1024-fast": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.04102,
+      "ci": [
+       0.03998784375,
+       0.04207336874999999
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 3.4857653383920573,
+      "ci": [
+       0.9628985208580937,
+       6.241263207869208
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {},
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 81.69717138103161,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.99638769230769,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 87.14285714285714,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 95.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 0.9195402298850575,
+      "ci": [
+       -0.45977011494252873,
+       2.2988505747126435
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.04936,
+      "ci": [
+       0.048117234375,
+       0.050606434375
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 3.0623705512607193,
+      "ci": [
+       0.4393184093712861,
+       5.704787841178165
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 15
+     },
+     "loop": {
+      "original": 1,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 68.38602329450916,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 54.205669230769224,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 75.71428571428571,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 90.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "careful",
+  "because": [
+   "points lost (en)",
+   "points lost (vi)"
+  ]
+ },
+ "s1024-mix": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.039400000000000004,
+      "ci": [
+       0.038382756250000004,
+       0.040521284375
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 2.6218279127095867,
+      "ci": [
+       0.4595773747344169,
+       4.861684745037572
+      ],
+      "items": 1036,
+      "level": "good"
+     }
+    },
+    "flaws": {},
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 81.86356073211314,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.35717661538461,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 88.57142857142857,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 97.5,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 0.6896551724137931,
+      "ci": [
+       -0.6896551724137931,
+       2.0689655172413794
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.047510000000000004,
+      "ci": [
+       0.046349678125,
+       0.048756346874999995
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 1.0696901920791355,
+      "ci": [
+       -1.3763176487703643,
+       3.402253408761039
+      ],
+      "items": 1036,
+      "level": "good"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 14
+     },
+     "loop": {
+      "original": 1,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 69.2179700499168,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 54.20158676923078,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 82.85714285714286,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 90.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "good",
+  "because": []
+ },
+ "s1024-unsloth": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.040510000000000004,
+      "ci": [
+       0.039361128125,
+       0.041772012500000004
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 1.6413647484412426,
+      "ci": [
+       -0.44412674496032245,
+       3.947382094434183
+      ],
+      "items": 1036,
+      "level": "good"
+     }
+    },
+    "flaws": {},
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 82.52911813643927,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.39918615384616,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 94.28571428571429,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 95.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 1.3793103448275863,
+      "ci": [
+       0.22988505747126436,
+       2.7586206896551726
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.05005999999999999,
+      "ci": [
+       0.048856062500000005,
+       0.05140203124999999
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 2.589145370847123,
+      "ci": [
+       0.22447645111855707,
+       4.892407024869721
+      ],
+      "items": 1036,
+      "level": "good"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 17
+     },
+     "loop": {
+      "original": 1,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 66.22296173044926,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 53.975917230769234,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 80.0,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 90.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "careful",
+  "because": [
+   "broken answers (vi)"
+  ]
+ },
+ "s1024-vi": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 0.22988505747126436,
+      "ci": [
+       0.0,
+       0.6896551724137931
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.0398,
+      "ci": [
+       0.0386812125,
+       0.040988725
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 2.9991965783949825,
+      "ci": [
+       0.5675228447889052,
+       5.682373261155856
+      ],
+      "items": 1036,
+      "level": "good"
+     }
+    },
+    "flaws": {
+     "loop": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 82.86189683860233,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.349365846153844,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 88.57142857142857,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 95.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 1.6091954022988506,
+      "ci": [
+       0.45977011494252873,
+       2.9885057471264367
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.0484,
+      "ci": [
+       0.047245340625,
+       0.049652940624999996
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 3.2601487942074563,
+      "ci": [
+       0.47171208228227685,
+       5.954465872684719
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 18
+     },
+     "loop": {
+      "original": 1,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 66.55574043261231,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 53.81626769230769,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 77.14285714285714,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 90.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "careful",
+  "because": [
+   "broken answers (vi)",
+   "points lost (vi)"
+  ]
+ },
+ "s768-en": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 5.747126436781609,
+      "ci": [
+       3.67816091954023,
+       8.045977011494253
+      ],
+      "items": 435,
+      "level": "do not use"
+     },
+     "kld": {
+      "value": 0.20445000000000002,
+      "ci": [
+       0.19989593125000002,
+       0.20911953437499994
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 24.836757153206193,
+      "ci": [
+       20.23940031130579,
+       29.42366060113089
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "loop": {
+      "original": 0,
+      "small": 8
+     },
+     "language": {
+      "original": 0,
+      "small": 2
+     },
+     "format": {
+      "original": 0,
+      "small": 18
+     },
+     "endless": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 54.5757071547421,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 55.78531323076923,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 48.57142857142857,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 77.5,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 3.218390804597701,
+      "ci": [
+       0.6896551724137931,
+       5.747126436781609
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.23864000000000002,
+      "ci": [
+       0.233660346875,
+       0.24401930000000005
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 21.06461555210181,
+      "ci": [
+       16.891768617161873,
+       25.61881754586906
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "loop": {
+      "original": 1,
+      "small": 9
+     },
+     "language": {
+      "original": 11,
+      "small": 10
+     },
+     "format": {
+      "original": 0,
+      "small": 4
+     },
+     "endless": {
+      "original": 0,
+      "small": 5
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 53.24459234608985,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 51.62383446153846,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 51.42857142857143,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 60.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "broken answers (en)",
+   "points lost (en)",
+   "points lost (vi)"
+  ]
+ },
+ "s768-mix": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 2.2988505747126435,
+      "ci": [
+       0.9195402298850575,
+       3.67816091954023
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.20376000000000002,
+      "ci": [
+       0.19877979687500003,
+       0.208597265625
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 18.46719666215648,
+      "ci": [
+       14.638863093018047,
+       22.867511548423874
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "loop": {
+      "original": 0,
+      "small": 8
+     },
+     "format": {
+      "original": 0,
+      "small": 2
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 55.40765391014975,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 56.14589415384616,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 72.85714285714286,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 77.5,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 4.597701149425287,
+      "ci": [
+       2.063218390804598,
+       7.126436781609195
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.22315999999999997,
+      "ci": [
+       0.217905896875,
+       0.22880743750000002
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 17.55258532665338,
+      "ci": [
+       13.65562585583597,
+       21.591041563190014
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 13
+     },
+     "loop": {
+      "original": 1,
+      "small": 12
+     },
+     "format": {
+      "original": 0,
+      "small": 5
+     },
+     "empty": {
+      "original": 0,
+      "small": 1
+     },
+     "endless": {
+      "original": 0,
+      "small": 2
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 46.58901830282862,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 51.61324369230769,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 57.142857142857146,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 75.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "points lost (en)",
+   "points lost (vi)"
+  ]
+ },
+ "s768-unsloth": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 1.1494252873563218,
+      "ci": [
+       0.22988505747126436,
+       2.2988505747126435
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.20529999999999998,
+      "ci": [
+       0.20097975312500002,
+       0.20969548124999998
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 14.123245829313781,
+      "ci": [
+       11.014840812090199,
+       17.71119953955632
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "loop": {
+      "original": 0,
+      "small": 3
+     },
+     "format": {
+      "original": 0,
+      "small": 1
+     },
+     "endless": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 54.90848585690516,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 56.52086553846154,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 82.85714285714286,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 85.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 3.4482758620689653,
+      "ci": [
+       0.9195402298850575,
+       5.752873563218359
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.24128,
+      "ci": [
+       0.23598434375,
+       0.247061484375
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 21.080862166572196,
+      "ci": [
+       16.706298622280634,
+       25.519676722244974
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 19
+     },
+     "loop": {
+      "original": 1,
+      "small": 6
+     },
+     "endless": {
+      "original": 0,
+      "small": 3
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 39.267886855241265,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 51.96412492307693,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 60.0,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 65.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "points lost (en)",
+   "points lost (vi)"
+  ]
+ },
+ "s768-vi": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 4.367816091954023,
+      "ci": [
+       2.528735632183908,
+       6.212643678160888
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.20190000000000002,
+      "ci": [
+       0.197313490625,
+       0.20659191875
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 18.88774635281856,
+      "ci": [
+       15.103569505464334,
+       23.007016427434586
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "endless": {
+      "original": 0,
+      "small": 2
+     },
+     "language": {
+      "original": 0,
+      "small": 4
+     },
+     "loop": {
+      "original": 0,
+      "small": 13
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 50.249584026622294,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 55.69319384615384,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 74.28571428571429,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 80.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 4.137931034482759,
+      "ci": [
+       1.6091954022988506,
+       6.896551724137931
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.22186,
+      "ci": [
+       0.216741190625,
+       0.22737271562500003
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 19.94252571415772,
+      "ci": [
+       15.864700785732571,
+       24.577432943737087
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 14
+     },
+     "loop": {
+      "original": 1,
+      "small": 9
+     },
+     "format": {
+      "original": 0,
+      "small": 2
+     },
+     "endless": {
+      "original": 0,
+      "small": 5
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 46.75540765391015,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 51.17280707692308,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 52.857142857142854,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 70.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "points lost (en)",
+   "points lost (vi)"
+  ]
+ },
+ "s860-en": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 1.3793103448275863,
+      "ci": [
+       0.45977011494252873,
+       2.7586206896551726
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.12933000000000003,
+      "ci": [
+       0.1267468125,
+       0.1321637125
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 7.783453925453913,
+      "ci": [
+       4.514989432674938,
+       11.134223592552702
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 5
+     },
+     "endless": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 80.69883527454243,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.161112307692306,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 74.28571428571429,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 92.5,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 3.218390804597701,
+      "ci": [
+       1.1494252873563218,
+       5.517241379310345
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.14006000000000002,
+      "ci": [
+       0.136803590625,
+       0.143672615625
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 12.286145049441407,
+      "ci": [
+       8.023881004563364,
+       16.865193805456563
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 15
+     },
+     "loop": {
+      "original": 1,
+      "small": 8
+     },
+     "format": {
+      "original": 0,
+      "small": 3
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 56.572379367720465,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 53.767072307692295,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 58.57142857142857,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 82.5,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "points lost (vi)"
+  ]
+ },
+ "s860-fast": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 0.22988505747126436,
+      "ci": [
+       0.0,
+       0.6896551724137931
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.1425,
+      "ci": [
+       0.139404546875,
+       0.145808521875
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 5.04435688789746,
+      "ci": [
+       2.783209270641879,
+       7.7319149070779405
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 78.53577371048253,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.066276307692306,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 90.0,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 90.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 2.2988505747126435,
+      "ci": [
+       0.22988505747126436,
+       4.367816091954023
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.14811999999999997,
+      "ci": [
+       0.1444304625,
+       0.15216866874999999
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 9.418552817373975,
+      "ci": [
+       5.5364111454183496,
+       13.404682415982517
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 16
+     },
+     "loop": {
+      "original": 1,
+      "small": 4
+     },
+     "endless": {
+      "original": 0,
+      "small": 2
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 64.72545757071548,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 53.51293446153846,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 57.142857142857146,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 87.5,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "careful",
+  "because": [
+   "distance (en)",
+   "points lost (en)",
+   "broken answers (vi)",
+   "distance (vi)",
+   "points lost (vi)"
+  ]
+ },
+ "s860-mix": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 4.137931034482759,
+      "ci": [
+       2.2988505747126435,
+       5.977011494252873
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.12911,
+      "ci": [
+       0.126411965625,
+       0.13215930624999997
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 10.211459885630177,
+      "ci": [
+       6.687707011851128,
+       13.913027734654241
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 13
+     },
+     "endless": {
+      "original": 0,
+      "small": 1
+     },
+     "loop": {
+      "original": 0,
+      "small": 3
+     },
+     "format": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 75.87354409317804,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 56.20295107692308,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 72.85714285714286,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 90.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 2.528735632183908,
+      "ci": [
+       0.45977011494252873,
+       4.597701149425287
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.13538,
+      "ci": [
+       0.13200380624999997,
+       0.13898105
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 9.972752936607487,
+      "ci": [
+       6.254332245419722,
+       13.723810216755952
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 18
+     },
+     "loop": {
+      "original": 1,
+      "small": 5
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 59.56738768718802,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 53.23991815384615,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 62.857142857142854,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 85.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "points lost (en)"
+  ]
+ },
+ "s860-unsloth": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 0.9195402298850575,
+      "ci": [
+       0.22988505747126436,
+       1.839080459770115
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.13202,
+      "ci": [
+       0.12934614687499998,
+       0.13491140937499999
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 9.40488759640526,
+      "ci": [
+       6.470070588875226,
+       12.809425225033822
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 4
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 78.20299500831946,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 56.742646461538456,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 75.71428571428571,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 87.5,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 1.1494252873563218,
+      "ci": [
+       -0.9195402298850575,
+       3.218390804597701
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.1397,
+      "ci": [
+       0.13620063437500002,
+       0.14355018749999998
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 12.55467923744309,
+      "ci": [
+       8.66341275604807,
+       16.502016303037053
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 15
+     },
+     "loop": {
+      "original": 1,
+      "small": 2
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 54.742096505823625,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 53.45178984615385,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 57.142857142857146,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 85.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "points lost (vi)"
+  ]
+ },
+ "s860-vi": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 7.126436781609195,
+      "ci": [
+       4.827586206896552,
+       9.655172413793103
+      ],
+      "items": 435,
+      "level": "do not use"
+     },
+     "kld": {
+      "value": 0.12835000000000002,
+      "ci": [
+       0.12579791249999997,
+       0.13113676875
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 13.279519735861477,
+      "ci": [
+       9.406973552253113,
+       16.905856690461867
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 28
+     },
+     "loop": {
+      "original": 0,
+      "small": 3
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 74.20965058236273,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 54.52317661538463,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 61.42857142857143,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 92.5,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 3.9080459770114944,
+      "ci": [
+       1.6091954022988506,
+       6.436781609195402
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.13796,
+      "ci": [
+       0.13469611250000002,
+       0.14147001875
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 18.481579133330897,
+      "ci": [
+       14.105079240977034,
+       22.78324728328884
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 17
+     },
+     "loop": {
+      "original": 1,
+      "small": 12
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 55.074875207986686,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 53.69712584615385,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 32.857142857142854,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 85.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "broken answers (en)",
+   "points lost (en)",
+   "points lost (vi)"
+  ]
+ },
+ "s932-en": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 1.3793103448275863,
+      "ci": [
+       0.45977011494252873,
+       2.528735632183908
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.07503,
+      "ci": [
+       0.0730834625,
+       0.07704716249999999
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 6.20071145416979,
+      "ci": [
+       3.48294066323801,
+       8.996061985576691
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 6
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 75.7071547420965,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.41233415384616,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 82.85714285714286,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 95.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 0.9195402298850575,
+      "ci": [
+       -0.6896551724137931,
+       2.7586206896551726
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.0917,
+      "ci": [
+       0.089592309375,
+       0.09401206562499999
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 8.924832892651441,
+      "ci": [
+       4.724377724929147,
+       13.304438864355651
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 16
+     },
+     "loop": {
+      "original": 1,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 59.56738768718802,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 54.2173126153846,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 68.57142857142857,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 82.5,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "careful",
+  "because": [
+   "broken answers (en)",
+   "distance (en)",
+   "points lost (en)",
+   "distance (vi)",
+   "points lost (vi)"
+  ]
+ },
+ "s932-fast": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.08588,
+      "ci": [
+       0.083395328125,
+       0.08837554687500002
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 4.528842469748222,
+      "ci": [
+       2.61282535309603,
+       6.881175122750542
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {},
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 77.87021630615641,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.293891384615385,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 90.0,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 92.5,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 1.3793103448275863,
+      "ci": [
+       -0.22988505747126436,
+       2.9885057471264367
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.09885999999999999,
+      "ci": [
+       0.09655704375,
+       0.1014295625
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 7.208971460514527,
+      "ci": [
+       3.511042159293119,
+       10.828835500975936
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 15
+     },
+     "loop": {
+      "original": 1,
+      "small": 3
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 65.05823627287853,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 53.447052615384614,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 65.71428571428571,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 87.5,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "careful",
+  "because": [
+   "distance (en)",
+   "points lost (en)",
+   "broken answers (vi)",
+   "distance (vi)",
+   "points lost (vi)"
+  ]
+ },
+ "s932-mix": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 1.839080459770115,
+      "ci": [
+       0.6896551724137931,
+       3.218390804597701
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.07376,
+      "ci": [
+       0.071889578125,
+       0.07575004999999999
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 10.019929540893383,
+      "ci": [
+       6.692023454832148,
+       13.481234275356092
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 8
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 77.53743760399334,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.09089323076923,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 68.57142857142857,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 92.5,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 0.9195402298850575,
+      "ci": [
+       -0.6896551724137931,
+       2.2988505747126435
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.0854,
+      "ci": [
+       0.083442228125,
+       0.08743481249999999
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 10.940319538114132,
+      "ci": [
+       7.172009484990219,
+       14.851323812214074
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 13
+     },
+     "loop": {
+      "original": 1,
+      "small": 3
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 59.40099833610649,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 53.82175538461538,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 58.57142857142857,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 85.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "points lost (en)",
+   "points lost (vi)"
+  ]
+ },
+ "s932-unsloth": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 0.6896551724137931,
+      "ci": [
+       0.0,
+       1.6091954022988506
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.07683999999999999,
+      "ci": [
+       0.07482079062500001,
+       0.07885025625
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 5.8061945675156785,
+      "ci": [
+       3.5149176844211114,
+       8.462651932573458
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 3
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 76.53910149750416,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.44416923076924,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 88.57142857142857,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 90.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 0.45977011494252873,
+      "ci": [
+       -1.1494252873563218,
+       2.2988505747126435
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.09305000000000001,
+      "ci": [
+       0.09079664375,
+       0.09545226875
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 9.193600019820446,
+      "ci": [
+       5.220596585684573,
+       13.467706305246747
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 12
+     },
+     "loop": {
+      "original": 1,
+      "small": 2
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 63.727121464226286,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 53.268224615384604,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 64.28571428571429,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 82.5,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "careful",
+  "because": [
+   "distance (en)",
+   "points lost (en)",
+   "distance (vi)",
+   "points lost (vi)"
+  ]
+ },
+ "s932-vi": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 2.0689655172413794,
+      "ci": [
+       0.9195402298850575,
+       3.4482758620689653
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.07547999999999999,
+      "ci": [
+       0.07373423437500001,
+       0.07724658749999999
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 8.811262045254246,
+      "ci": [
+       5.943376833832349,
+       11.847384656453071
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 8
+     },
+     "loop": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 76.2063227953411,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.54239230769231,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 74.28571428571429,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 92.5,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 0.0,
+      "ci": [
+       -1.3793103448275863,
+       1.3793103448275863
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.08897999999999999,
+      "ci": [
+       0.08683869374999999,
+       0.091283209375
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 12.816838531714543,
+      "ci": [
+       8.409854604986652,
+       17.19263567459134
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 10
+     },
+     "loop": {
+      "original": 1,
+      "small": 2
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 61.56405990016639,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 54.152617846153845,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 48.57142857142857,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 85.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "points lost (vi)"
+  ]
+ },
+ "unsloth-Q3_K_S": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 1.1494252873563218,
+      "ci": [
+       0.22988505747126436,
+       2.2988505747126435
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.13062999999999997,
+      "ci": [
+       0.12695515,
+       0.13444566875
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 8.663334649649851,
+      "ci": [
+       5.935597870834781,
+       11.676845287960534
+      ],
+      "items": 1036,
+      "level": "careful"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 2
+     },
+     "loop": {
+      "original": 0,
+      "small": 3
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 76.2063227953411,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 56.70553046153845,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 75.71428571428571,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 92.5,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": -0.45977011494252873,
+      "ci": [
+       -2.2988505747126435,
+       1.3793103448275863
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.18474,
+      "ci": [
+       0.18011050312500002,
+       0.18968439374999999
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 12.216038693039074,
+      "ci": [
+       7.837773954146934,
+       16.049408026976096
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 7
+     },
+     "loop": {
+      "original": 1,
+      "small": 2
+     },
+     "endless": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 63.89351081530782,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 52.44065200000001,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 42.857142857142854,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 92.5,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "points lost (vi)"
+  ]
+ },
+ "unsloth-Q4_K_M": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.0187,
+      "ci": [
+       0.018104118750000002,
+       0.019328440625
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 1.441200089667404,
+      "ci": [
+       0.3579982818740743,
+       2.85713445340001
+      ],
+      "items": 1036,
+      "level": "good"
+     }
+    },
+    "flaws": {},
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 83.19467554076539,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 57.534287384615375,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 94.28571428571429,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 95.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 0.9195402298850575,
+      "ci": [
+       -0.45977011494252873,
+       2.528735632183908
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.02491,
+      "ci": [
+       0.024230468749999998,
+       0.025605684375
+      ],
+      "items": 80,
+      "level": "good"
+     },
+     "lost": {
+      "value": 1.2192904222266918,
+      "ci": [
+       -1.4909369292561847,
+       4.027821822309886
+      ],
+      "items": 1036,
+      "level": "good"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 15
+     },
+     "loop": {
+      "original": 1,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 71.71381031613977,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 54.67877415384615,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 84.28571428571429,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 85.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "good",
+  "because": []
+ },
+ "unsloth-UD-IQ2_M": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 10.344827586206897,
+      "ci": [
+       7.586206896551724,
+       13.10344827586207
+      ],
+      "items": 435,
+      "level": "do not use"
+     },
+     "kld": {
+      "value": 0.24942000000000003,
+      "ci": [
+       0.24163941874999997,
+       0.2574854375
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 29.67413478870381,
+      "ci": [
+       25.57372903482291,
+       34.04254901514692
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "loop": {
+      "original": 0,
+      "small": 44
+     },
+     "format": {
+      "original": 0,
+      "small": 14
+     },
+     "endless": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 62.06322795341098,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 55.019710461538466,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 20.0,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 80.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 15.862068965517242,
+      "ci": [
+       11.954022988505747,
+       20.0
+      ],
+      "items": 435,
+      "level": "do not use"
+     },
+     "kld": {
+      "value": 0.38052,
+      "ci": [
+       0.371006615625,
+       0.39109627499999994
+      ],
+      "items": 80,
+      "level": "do not use"
+     },
+     "lost": {
+      "value": 31.10953157980289,
+      "ci": [
+       26.312421437041287,
+       36.01256989937969
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 11
+     },
+     "loop": {
+      "original": 1,
+      "small": 59
+     },
+     "format": {
+      "original": 0,
+      "small": 7
+     },
+     "endless": {
+      "original": 0,
+      "small": 10
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 56.738768718802,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 48.66427969230769,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 5.714285714285714,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 65.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "broken answers (en)",
+   "points lost (en)",
+   "broken answers (vi)",
+   "distance (vi)",
+   "points lost (vi)"
+  ]
+ },
+ "unsloth-UD-IQ2_XXS": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 51.724137931034484,
+      "ci": [
+       46.89655172413793,
+       56.55172413793103
+      ],
+      "items": 435,
+      "level": "do not use"
+     },
+     "kld": {
+      "value": 0.63232,
+      "ci": [
+       0.6138030906249999,
+       0.651463375
+      ],
+      "items": 80,
+      "level": "do not use"
+     },
+     "lost": {
+      "value": 56.04498689314512,
+      "ci": [
+       51.567763263155264,
+       60.411589749248044
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "loop": {
+      "original": 0,
+      "small": 193
+     },
+     "endless": {
+      "original": 0,
+      "small": 22
+     },
+     "language": {
+      "original": 0,
+      "small": 20
+     },
+     "format": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 42.76206322795341,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 33.83746676923077,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 0.0,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 35.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": 55.172413793103445,
+      "ci": [
+       50.3448275862069,
+       59.54022988505747
+      ],
+      "items": 435,
+      "level": "do not use"
+     },
+     "kld": {
+      "value": 1.06284,
+      "ci": [
+       1.03905501875,
+       1.085450603125
+      ],
+      "items": 80,
+      "level": "do not use"
+     },
+     "lost": {
+      "value": 53.1558061399499,
+      "ci": [
+       48.501096080932875,
+       57.219319687891975
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 76
+     },
+     "loop": {
+      "original": 1,
+      "small": 172
+     },
+     "empty": {
+      "original": 0,
+      "small": 8
+     },
+     "endless": {
+      "original": 0,
+      "small": 5
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 40.26622296173045,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 25.166012923076924,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 0.0,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 22.5,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "broken answers (en)",
+   "distance (en)",
+   "points lost (en)",
+   "broken answers (vi)",
+   "distance (vi)",
+   "points lost (vi)"
+  ]
+ },
+ "unsloth-UD-IQ3_XXS": {
+  "langs": {
+   "en": {
+    "signals": {
+     "broken": {
+      "value": 1.6091954022988506,
+      "ci": [
+       0.45977011494252873,
+       2.9885057471264367
+      ],
+      "items": 435,
+      "level": "careful"
+     },
+     "kld": {
+      "value": 0.1396,
+      "ci": [
+       0.134928296875,
+       0.14425714999999997
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 13.020363100766122,
+      "ci": [
+       9.24886027435364,
+       16.847579824192735
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 0,
+      "small": 4
+     },
+     "endless": {
+      "original": 0,
+      "small": 1
+     },
+     "format": {
+      "original": 0,
+      "small": 3
+     },
+     "loop": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 84.35940099833611,
+      "small": 76.87188019966722,
+      "items": 601
+     },
+     "translation": {
+      "original": 57.848648000000004,
+      "small": 55.397573538461536,
+      "items": 325
+     },
+     "tools": {
+      "original": 98.57142857142857,
+      "small": 61.42857142857143,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 95.0,
+      "small": 90.0,
+      "items": 40
+     }
+    }
+   },
+   "vi": {
+    "signals": {
+     "broken": {
+      "value": -0.6896551724137931,
+      "ci": [
+       -2.528735632183908,
+       1.1494252873563218
+      ],
+      "items": 435,
+      "level": "good"
+     },
+     "kld": {
+      "value": 0.20804,
+      "ci": [
+       0.202780034375,
+       0.21337694687499997
+      ],
+      "items": 80,
+      "level": "careful"
+     },
+     "lost": {
+      "value": 18.686788358212503,
+      "ci": [
+       13.653009374094458,
+       23.803888035642057
+      ],
+      "items": 1036,
+      "level": "do not use"
+     }
+    },
+    "flaws": {
+     "language": {
+      "original": 11,
+      "small": 6
+     },
+     "loop": {
+      "original": 1,
+      "small": 3
+     },
+     "format": {
+      "original": 0,
+      "small": 1
+     }
+    },
+    "tasks": {
+     "reading": {
+      "original": 72.71214642262895,
+      "small": 61.064891846921796,
+      "items": 601
+     },
+     "translation": {
+      "original": 54.62902830769231,
+      "small": 51.8862723076923,
+      "items": 325
+     },
+     "tools": {
+      "original": 85.71428571428571,
+      "small": 32.857142857142854,
+      "items": 70
+     },
+     "longdoc": {
+      "original": 87.5,
+      "small": 80.0,
+      "items": 40
+     }
+    }
+   }
+  },
+  "notes": [],
+  "answers": 870,
+  "verdict": "do not use",
+  "because": [
+   "points lost (en)",
+   "points lost (vi)"
+  ]
+ }
+}

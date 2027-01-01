@@ -5,7 +5,8 @@ import json
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent if (HERE.parent / "recipes" / "pins.json").exists() else HERE / "files"  # a clone, or an installed package
 MB = 10**6
 
 

@@ -313,9 +313,9 @@ def make_matrix(rec, name: str, bins, cpu_bin, model, data, raw_unsloth, out: Pa
 
 # ---------- quantize ----------
 
-def quantize(rec, point: str, bins, model, matrix, out, state, log, *, max_buffer_mib=None, exclude=()) -> dict:
-    """Build at or below the target. The tool's own estimate leaves out the metadata it adds, hence the margin."""
-    target = R.target_bytes(rec, point)
+def quantize(rec, point: str | None, bins, model, matrix, out, state, log, *, max_buffer_mib=None, exclude=(), target=None) -> dict:
+    """Build at or below the target: that of a point of the recipe, or `target` in bytes. The tool's own estimate leaves out the metadata it adds, hence the margin."""
+    target = target or R.target_bytes(rec, point)
     limit = target - rec["quantize"]["margin_bytes"]
     for _ in range(3):
         res = run(R.quantize_cmd(rec, bins, model, matrix, out, state, limit, max_buffer_mib=max_buffer_mib, exclude=exclude),
@@ -335,6 +335,15 @@ def tensor_types(path) -> dict:
         e["count"] += 1
         e["mb"] += int(t.n_bytes) / R.MB
     return {k: {"count": v["count"], "mb": round(v["mb"], 3)} for k, v in sorted(mix.items())}
+
+
+def weights_sha256(path) -> str:
+    """One hash over the names, types and bytes of all tensors. It does not change with the labels of the file."""
+    h = hashlib.sha256()
+    for t in sorted(_gguf().GGUFReader(str(path)).tensors, key=lambda t: t.name):
+        h.update(f"{t.name} {t.tensor_type.name} {list(map(int, t.shape))}\n".encode())
+        h.update(t.data)
+    return h.hexdigest()
 
 
 def set_file_type(path) -> str:

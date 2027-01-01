@@ -149,6 +149,25 @@ def push_types(a) -> None:
     send(slug, folder, "type_speed.py", {"recipe": a.recipe, "gguf": GGUF, "types": a.builds.split(",") if a.builds else TYPES, "rounds": a.rounds}, gpu=False)
 
 
+def push_tool(a) -> None:
+    """Runs the noospress command itself, as a user would: the built package is installed from scratch.
+    The job file is a list of phases, a phase is a list of lanes that run at the same time: {"gpu": "0", "run": [[args], ...]}."""
+    slug = "noospress-tool"
+    folder = WORK / slug / "dataset"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    subprocess.run(["uv", "build", "-q", "--wheel", "-o", str(WORK / slug / "dist"), "--clear"], cwd=ROOT, check=True)
+    [wheel] = (WORK / slug / "dist").glob("*.whl")
+    shutil.copy(wheel, folder / (wheel.name + ".bin"))      # Kaggle unpacks archives that it knows by name
+    cache = WORK / slug / "output" / "out" / "cache"
+    if a.go_on and cache.exists():
+        shutil.copytree(cache, folder / "cache")
+    check_private(folder)
+    (folder / "dataset-metadata.json").write_text(json.dumps(
+        {"title": slug, "id": f"{username()}/{slug}", "licenses": [{"name": "other"}]}))
+    send(slug, folder, "tool_job.py", {"phases": json.loads(Path(a.tool).read_text())}, gpu=True)
+
+
 def pull(slug: str, smoke: bool) -> None:
     out = WORK / slug / "output"
     out.mkdir(parents=True, exist_ok=True)
@@ -169,16 +188,20 @@ def main() -> None:
     ap.add_argument("--recipe", default="step1")
     ap.add_argument("--rounds", type=int, default=2, help="for --types: how often each file is timed")
     ap.add_argument("--types", action="store_true", help="the CPU speed job: each type, or the items of --builds")
+    ap.add_argument("--tool", help="job file with noospress commands, see push_tool; for status and pull any value")
+    ap.add_argument("--go-on", action="store_true", help="for --tool: take along what the last session measured")
     a = ap.parse_args()
-    slug = "noospress-types" if a.types else "noospress-smoke" if a.smoke else "noospress-step1"
-    if a.do == "push" and a.types:
+    slug = "noospress-tool" if a.tool else "noospress-types" if a.types else "noospress-smoke" if a.smoke else "noospress-step1"
+    if a.do == "push" and a.tool:
+        push_tool(a)
+    elif a.do == "push" and a.types:
         push_types(a)
     elif a.do == "push":
         push(a, slug)
     elif a.do == "status":
         print(kaggle("kernels", "status", f"{username()}/{slug}-run", check=False).replace(username(), "me"))
     else:
-        pull(slug, a.smoke or a.types)
+        pull(slug, bool(a.smoke or a.types or a.tool))
 
 
 if __name__ == "__main__":

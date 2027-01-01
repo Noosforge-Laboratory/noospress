@@ -599,7 +599,6 @@ wheels = [
 
 [[package]]
 name = "noospress"
-version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "gguf" },

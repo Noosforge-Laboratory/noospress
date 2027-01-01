@@ -11,16 +11,18 @@ OURS = {"general.quantized_by": "Noospress (Noosforge)", "general.repo_url": REP
 TAGS = ["noospress", "text-generation"]
 
 
-def relabel(src: str, dst: str) -> None:
+def relabel(src: str, dst: str, by: str | None = None) -> None:
+    """`by` is who made the file. Without it, it is one of ours."""
+    ours = {**OURS, "general.quantized_by": by} if by else OURS
     r = gguf.GGUFReader(src)
     arch = r.fields["general.architecture"].contents()
     w = gguf.GGUFWriter(dst, arch)
     for key, f in r.fields.items():
-        if key.startswith("GGUF.") or key == "general.architecture" or key in OURS or key == "general.tags":
+        if key.startswith("GGUF.") or key == "general.architecture" or key in ours or key == "general.tags":
             continue
         kind = f.types[0]
         w.add_key_value(key, f.contents(), kind, f.types[-1] if kind == gguf.GGUFValueType.ARRAY else None)
-    for key, value in OURS.items():
+    for key, value in ours.items():
         w.add_string(key, value)
     w.add_array("general.tags", TAGS)
     for t in r.tensors:

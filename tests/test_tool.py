@@ -46,9 +46,37 @@ def test_the_right_file_of_a_repository():
     assert S.choose(files, None)["rfilename"] == "m-BF16.gguf"
     assert S.choose(files[:3], None)["rfilename"] == "m-F16.gguf"
     assert S.choose(files, "m-Q4_K_M.gguf")["rfilename"] == "m-Q4_K_M.gguf"
-    for left, words in ((files[:2], "no BF16 or F16"), (files[4:], "no GGUF"), ([entry("m-BF16-00001-of-00002.gguf"), entry("m-BF16-00002-of-00002.gguf")], "parts")):
+    for left, words in ((files[:2], "no BF16 or F16"), (files[4:], "no GGUF"), ([entry("m-BF16-00001-of-00002.gguf")], "no GGUF"), ([entry("a/m-BF16.gguf"), entry("b/m-BF16.gguf")], "more than once")):
         with pytest.raises(E.EngineError, match=words):
             S.choose(left, None)
+
+
+def test_a_split_file_is_put_together(tmp_path, monkeypatch):
+    names = [f"BF16/m-BF16-0000{i}-of-00002.gguf" for i in (2, 1)]
+    for wanted in (None, names[0]):
+        f = S.choose([*map(entry, names), entry("m-Q4_0.gguf")], wanted)
+        assert f["rfilename"] == "BF16/m-BF16.gguf" and f["size"] == 2 and [p["rfilename"] for p in f["parts"]] == names[::-1]
+
+    def fetch(url, dest, size, digest):
+        dest.parent.mkdir(exist_ok=True)
+        dest.write_text(digest)
+        return dest
+
+    def run(cmd, log, env=None):
+        if joins:
+            open(cmd[3], "w").write("whole")
+
+    monkeypatch.setattr(E, "download", fetch)
+    monkeypatch.setattr(E, "fetch_bins", lambda into, cuda: tmp_path)
+    monkeypatch.setattr(E, "run", run)
+    src = S.Source(name="m", size=5, url="https://x/BF16/m-BF16.gguf", parts=[{"url": f"https://x/{n}", "size": 1, "sha256": n} for n in names[::-1]])
+    joins = False
+    with pytest.raises(E.EngineError, match="could not be put together"):
+        src.get(tmp_path / "models")
+    joins = True
+    got = src.get(tmp_path / "models")
+    assert got.name == "m-BF16.gguf" and got.read_text() == "whole" and not list(tmp_path.glob("models/*-of-*"))
+    assert P.plan(50 * GB, 12 * GB, here(disk=500), split=True)["disk_gb"] == P.plan(50 * GB, 12 * GB, here(disk=500))["disk_gb"] + 50
 
 
 def here(gpus=(), ram=8, disk=100):
@@ -114,6 +142,17 @@ def test_press_refuses(fake, tmp_path, monkeypatch, capsys):
     assert cli.main(["press", src, "--size", "20KB", "--lang", "id", "--work", "w"]) == 2 and "--text" in capsys.readouterr().err
     assert cli.main(["press", "nothing.gguf", "--size", "1GB"]) == 2
     assert cli.main(["press", src, "--size", "20KB", "--work", "w", "--out", "c.gguf", "--dry-run"]) == 0 and not (tmp_path / "c.gguf").exists()
+
+
+def test_weights_hash_ignores_empty_dimensions(tmp_path):
+    for name, shape in (("a", (8,)), ("b", (1, 1, 1, 8))):
+        w = gguf.GGUFWriter(str(tmp_path / name), "llama")
+        w.add_tensor("x", np.ones(shape, np.float32))
+        w.write_header_to_file()
+        w.write_kv_data_to_file()
+        w.write_tensors_to_file()
+        w.close()
+    assert E.weights_sha256(tmp_path / "a") == E.weights_sha256(tmp_path / "b")
 
 
 def test_weights_hash_sees_only_the_weights(tmp_path):

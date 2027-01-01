@@ -341,7 +341,9 @@ def weights_sha256(path) -> str:
     """One hash over the names, types and bytes of all tensors. It does not change with the labels of the file."""
     h = hashlib.sha256()
     for t in sorted(_gguf().GGUFReader(str(path)).tensors, key=lambda t: t.name):
-        h.update(f"{t.name} {t.tensor_type.name} {list(map(int, t.shape))}\n".encode())
+        shape = list(map(int, t.shape))
+        shape += [1] * (4 - len(shape))         # as llama.cpp writes them; other programs write [576] for [576, 1, 1, 1]
+        h.update(f"{t.name} {t.tensor_type.name} {shape}\n".encode())
         h.update(t.data)
     return h.hexdigest()
 

@@ -15,6 +15,7 @@ from . import stability as T
 QUICK = {"reading": 24, "translation": 12, "tools": 16, "longdoc": 4}
 QUICK_BLOCKS = {"dev": 10, "test": 10}
 MIN_BLOCKS = 10
+TOO_LONG = "exceeds the available context size"
 
 
 def _own_text(cpu, bins, a, b, text: Path, work: Path, quick: bool, ngl: int) -> list[float]:
@@ -30,7 +31,8 @@ def _own_text(cpu, bins, a, b, text: Path, work: Path, quick: bool, ngl: int) ->
     return k.measure(b, "own", "test", work / "kld-own.log")[0]
 
 
-def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=None, out=None, work=None, say=print) -> dict:
+def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=None, out=None, work=None, say=print,
+          small_only=False) -> dict | None:
     """Results stay in `out`, so a check that was stopped goes on where it was."""
     work = Path(work or "~/.cache/noospress").expanduser()
     a, b = S.find(original), S.find(small)
@@ -52,9 +54,12 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
     # the scratch files hold the distances to one original, so each original has its own folder
     scratch = work / f"{a.name}-{a.size}" / ("check-quick" if quick else "check")
     scratch.mkdir(parents=True, exist_ok=True)
-    data, ngl, got = R.ROOT / "data", 999 if gpu else 0, {}
+    data, ngl, got, too_long = R.ROOT / "data", 999 if gpu else 0, {}, set()
     say("measuring", "a small part of the questions" if quick else "all questions")
     for who in ("small", "original"):
+        if who == "original" and small_only:
+            say("the smaller file is measured; start again without --small-only for the verdict")
+            return None
         build = f"{who}{'-quick' if quick else ''}"
         if langs:
             t0 = time.monotonic()
@@ -63,9 +68,11 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
                 meta = V.evaluate(build, files[who], data, bins, raw, scratch, files["original"], langs=langs,
                                   tasks=(("kld", *V.TASKS) if who == "small" else V.TASKS), parallel=4 if gpu else 1, ngl=ngl,
                                   splits=("test",), limit=QUICK if quick else None, kld_blocks=blocks)
-            if meta["failed"]:
-                f = meta["failed"][0]
-                raise P.PressError(f"{len(meta['failed'])} questions could not be measured, first {f['task']} {f['id']}: {f['error']}")
+            long = [f for f in meta["failed"] if TOO_LONG in f["error"]]
+            too_long |= {(f["task"], f["lang"], f["id"]) for f in long}
+            if len(long) < len(meta["failed"]):
+                f = next(f for f in meta["failed"] if f not in long)
+                raise P.PressError(f"{len(meta['failed']) - len(long)} questions could not be measured, first {f['task']} {f['id']}: {f['error']}")
             say(f"{who}: done in {(time.monotonic() - t0) / 60:.0f} minutes")
             got[who] = T.read(raw)
         else:
@@ -75,11 +82,15 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
         means = _own_text(cpu, bins, files["original"], files["small"], Path(text), scratch, quick, ngl)
         got["small"][("kld", "own")] = {f"test-{i:03d}": {"score": v} for i, v in enumerate(means)}
     j = T.judge(got["original"], got["small"], T.load_items(data), langs)
+    if too_long:
+        j["notes"].insert(0, f"{len(too_long)} questions are too long for this model ({V.SLOT_CTX} tokens) and were left out: "
+                          + ", ".join(sorted({f"{t} {x}" for t, x, _ in too_long})))
     j |= {"quick": quick, "original": a.record(), "small": b.record(), "smaller_by": 1 - b.size / a.size}
-    E.write_json(out / "check.json", j)
-    (out / "check.md").write_text(report(j))
+    name = "check-quick" if quick else "check"
+    E.write_json(out / f"{name}.json", j)
+    (out / f"{name}.md").write_text(report(j))
     say(headline(j))
-    say(f"details: {out / 'check.md'}")
+    say(f"details: {out / name}.md")
     return j
 
 

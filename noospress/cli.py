@@ -29,9 +29,15 @@ def main(argv=None) -> int:
     c.add_argument("small", help="the smaller file, or org/repo:file.gguf")
     c.add_argument("--quick", action="store_true", help="a small part of the questions: finds a broken file, cannot prove a good one")
     c.add_argument("--lang", default="en,vi", help="en,vi (default), en, vi or none")
+    c.add_argument("--small-only", action="store_true", help="measure the smaller file now and the original later")
     c.add_argument("--text", help="also measure the distance on your own text, for any language")
     c.add_argument("--out", help="folder for the results")
-    for x in (p, c):
+    v = sub.add_parser("speed", help="compare how fast files write on this CPU", description="Time GGUF files on this CPU, in turn and several times.")
+    v.add_argument("files", nargs="+", help="files to compare; the first one is 100%%")
+    v.add_argument("--threads", type=int, default=4)
+    v.add_argument("--rounds", type=int, default=4, help="every second round goes backwards, so a busy computer hits all files alike")
+    v.add_argument("--out", help="write the numbers to this JSON file")
+    for x in (p, c, v):
         x.add_argument("--work", help="folder for downloads and scratch files (default ~/.cache/noospress)")
     a = ap.parse_args(argv)
 
@@ -43,11 +49,16 @@ def main(argv=None) -> int:
             from .press import press
             press(a.model, a.size, a.goal, a.mode, a.out, a.by, a.lang, a.text, a.work, a.chunks, a.dry_run, say)
             return 0
+        if a.do == "speed":
+            from .speed import speed
+            speed(a.files, a.threads, a.rounds, a.out, a.work, say)
+            return 0
         from .check import check
         langs = () if a.lang == "none" else tuple(a.lang.split(","))
         if set(langs) - {"en", "vi"} or not langs and not a.text:
             raise EngineError("--lang can be en, vi, or none together with --text")
-        return 1 if check(a.original, a.small, langs=langs, quick=a.quick, text=a.text, out=a.out, work=a.work, say=say)["verdict"] == "do not use" else 0
+        got = check(a.original, a.small, langs=langs, quick=a.quick, text=a.text, out=a.out, work=a.work, say=say, small_only=a.small_only)
+        return 1 if got and got["verdict"] == "do not use" else 0
     except (EngineError, EvalError) as e:
         print(f"noospress: {e}", file=sys.stderr)
         return 2

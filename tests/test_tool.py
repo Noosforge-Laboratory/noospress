@@ -129,7 +129,7 @@ def test_check(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(P, "machine", lambda f: here())
     monkeypatch.setattr(E, "fetch_bins", lambda into, cuda: tmp_path)
     a, b = str(model(tmp_path / "a-F16.gguf")), str(model(tmp_path / "b.gguf", gguf.GGMLQuantizationType.Q8_0))
-    runs, kld = [], [0.02]
+    runs, kld, failed = [], [0.02], []
 
     def evaluate(build, m, data, bins, out, work, ref, *, langs, tasks, limit, kld_blocks, **_):
         runs.append((build, tasks[0], bool(limit)))
@@ -138,13 +138,42 @@ def test_check(tmp_path, monkeypatch, capsys):
         if "kld" in tasks:
             lines += [{"task": "kld", "lang": x, "id": f"test-{n}", "split": "test", "score": kld[0]} for x in langs for n in range(5)]
         out.write_text("\n".join(map(json.dumps, lines)))
-        return {"failed": []}
+        return {"failed": failed}
 
     monkeypatch.setattr(C.V, "evaluate", evaluate)
     assert cli.main(["check", a, b, "--quick", "--work", "w", "--out", "r"]) == 0
     assert runs == [("small-quick", "kld", True), ("original-quick", "reading", True)]
-    assert "no problem found" in capsys.readouterr().out and "a-F16.gguf" in (tmp_path / "r/check.md").read_text()
+    assert "no problem found" in capsys.readouterr().out and "a-F16.gguf" in (tmp_path / "r/check-quick.md").read_text()
+    del runs[:]
+    assert cli.main(["check", a, b, "--small-only", "--work", "w", "--out", "r0"]) == 0 and [r[0] for r in runs] == ["small"]
     kld[0] = 0.9
     assert cli.main(["check", a, b, "--work", "w", "--out", "r"]) == 1                     # do not use
     assert "**Verdict: do not use, because of distance" in (tmp_path / "r/check.md").read_text()
+    assert "0.020" in (tmp_path / "r/check-quick.md").read_text()
     assert cli.main(["check", a, b, "--lang", "none"]) == 2 and cli.main(["check", a, b, "--lang", "fr"]) == 2
+    failed.append({"task": "longdoc", "lang": "vi", "id": "x", "error": "request (9000 tokens) exceeds the available context size (8192)"})
+    assert cli.main(["check", a, b, "--work", "w", "--out", "r2"]) == 1 and "1 questions are too long" in (tmp_path / "r2/check.md").read_text()
+    failed.append({"task": "tools", "lang": "vi", "id": "x", "error": "no answer"})
+    capsys.readouterr()
+    assert cli.main(["check", a, b, "--work", "w", "--out", "r3"]) == 2 and "1 questions could not be measured, first tools" in capsys.readouterr().err
+
+
+def test_speed_goes_back_and_forth(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(E, "fetch_bins", lambda into, cuda: tmp_path)
+    for n in "ab":
+        model(tmp_path / f"{n}.gguf")
+    seen = []
+
+    def run(cmd, log, env=None, stdout=None, cwd=None):
+        name = cmd[cmd.index("-m") + 1][-6]
+        seen.append(name)
+        tps = {"a": 10.0, "b": 8.0}[name] + len(seen)
+        stdout.write_text(json.dumps([{"n_prompt": 128, "n_gen": 0, "avg_ts": 40.0, "stddev_ts": 0}, {"n_prompt": 0, "n_gen": 32, "avg_ts": tps, "stddev_ts": 0}]))
+        return {"peak_rss_mb": 100.0}
+
+    monkeypatch.setattr(E, "run", run)
+    assert cli.main(["speed", "a.gguf", "b.gguf", "--work", "w", "--rounds", "2", "--out", "s.json"]) == 0
+    assert seen == ["a", "b", "b", "a"]
+    d = json.loads((tmp_path / "s.json").read_text())
+    assert [round(f["gen_tps"], 1) for f in d["files"]] == [12.5, 10.5] and "84%" in capsys.readouterr().out

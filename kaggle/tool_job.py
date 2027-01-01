@@ -14,6 +14,7 @@ OUT, BIG = Path("/kaggle/working/out"), Path("/tmp/np")
 WORK, HERE = BIG / "work", BIG / "here"
 T0 = time.monotonic()
 done = []
+SAVING = threading.Lock()
 
 
 def say(*a):
@@ -21,6 +22,11 @@ def say(*a):
 
 
 def save():
+    with SAVING:
+        _save()
+
+
+def _save():
     for f in HERE.rglob("*"):
         if f.is_file() and f.suffix != ".gguf" and not f.name.endswith(".part"):
             to = OUT / "results" / f.relative_to(HERE)
@@ -46,6 +52,7 @@ def lane(name, spec):
             say(name, line.rstrip())
             tail = [*tail[-30:], line.rstrip()]
         done.append({"run": args, "code": p.wait(), "minutes": round((time.monotonic() - t) / 60, 1), "tail": tail})
+        save()
         say(name, "ended with", p.returncode, "after", done[-1]["minutes"], "min")
 
 
@@ -65,7 +72,9 @@ def main():
             x.start()
         for x in lanes:
             x.join()
-        save()
+    for f in JOB.get("keep", []):       # large files that are wanted after the session
+        (OUT / "models").mkdir(exist_ok=True)
+        shutil.copy(HERE / f, OUT / "models" / f)
     say("all done", [(d["run"][:3], d["code"]) for d in done])
 
 

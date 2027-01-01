@@ -316,3 +316,17 @@ def test_bad_data_stops_the_run(setup):
     p.write_text(p.read_text() + p.read_text().splitlines()[0] + "\n")
     with pytest.raises(E.EvalError, match="twice"):
         setup()
+
+
+def test_letters_of_a_model_that_wants_to_say_nothing():
+    """Some models end at once: then the server gives no probabilities until the end token is forbidden."""
+    asked = []
+
+    class Quiet(E.Server):
+        def __init__(self): pass
+
+        def post(self, path, body, **_):
+            asked.append(body.get("ignore_eos", False))
+            return {"completion_probabilities": [{"top_logprobs": [{"id": i, "logprob": -i} for i in (1, 2, 3, 4)]}] if body.get("ignore_eos") else []}
+
+    assert Quiet().letter_logprobs("p", [1, 2, 3, 4]) == [-1, -2, -3, -4] and asked == [False, True]

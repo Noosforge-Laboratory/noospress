@@ -369,8 +369,12 @@ class Server:
     def letter_logprobs(self, prompt: str, ids: list[int]) -> list[float]:
         """Log-probability of each answer letter as the next token, from the raw logits. A letter that is not
         among the most likely tokens is looked up in a longer list, at the end in the whole vocabulary."""
+        ask = {**self.GREEDY, "prompt": prompt, "n_predict": 1}
         for n in (100, 5000, 10_000_000):
-            r = self.post("/completion", {**self.GREEDY, "prompt": prompt, "n_predict": 1, "n_probs": n})
+            r = self.post("/completion", {**ask, "n_probs": n})
+            if not r.get("completion_probabilities") and "ignore_eos" not in ask:
+                ask["ignore_eos"] = True    # the model wants to say nothing at all; the order of the four letters stays the same
+                r = self.post("/completion", {**ask, "n_probs": n})
             try:
                 top = {t["id"]: t["logprob"] for t in r["completion_probabilities"][0]["top_logprobs"]}
             except (KeyError, IndexError, TypeError):

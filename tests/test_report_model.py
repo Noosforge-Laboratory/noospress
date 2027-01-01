@@ -65,3 +65,19 @@ def test_same_distance_is_enough_for_a_but_not_for_b(w):
         w.kld[b] = {"vi": 0.15, "en": 0.05}
     j = w.run()
     assert j["A"]["publish"] and not j["B"]["publish"] and "not clearly lower" in j["B"]["why"][0]
+
+
+def test_the_page_holds_only_what_met_the_rule(w):
+    from noospress import card_model as C
+    w.verdict["C"] = "do not use"
+    tasks = {t: {"original": 90.0, "small": 80.0} for t in E.TASKS}
+    w.run()
+    for p in (w.root / CFG["results"] / "checks").glob("*.json"):
+        d = json.loads(p.read_text())
+        for x in d["langs"].values():
+            x["tasks"] = tasks
+        p.write_text(json.dumps(d))
+    text, files = C.page(CFG, "a/b", w.root)
+    assert files == [CFG["files"][b]["file"] for b in "AB"] and f"`{CFG['files']['C']['file']}`" not in text
+    assert "Not published, because it did not meet our rule:** 1760 MB (the check says: do not use)" in text
+    assert "| 80.0 | 80.0 | **good** |" in text and "80,0 điểm tiếng Việt" in text and f"a/b:{files[0]}" in text

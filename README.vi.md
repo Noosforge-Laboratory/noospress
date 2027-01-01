@@ -54,7 +54,9 @@ noospress speed first.gguf second.gguf                                      # fi
 - Với ngôn ngữ khác tiếng Anh và tiếng Việt, lệnh chỉ đo được độ lệch, bằng `--lang none --text my.txt`. Riêng cách đo này đã quá dễ dãi ở 20 trong 48 trường hợp, nên chỉ xem là gợi ý.
 - Ngoài bản gốc, chấm đầy đủ cần khoảng 20 GB ổ đĩa trống, và nên có GPU vì nếu không sẽ mất nhiều giờ. `--quick` cần khoảng 3 GB, tìm được file hỏng nhưng không chứng minh được file tốt.
 
-**Mất bao lâu:** với GPU miễn phí của Kaggle (hai T4), nén model 2B mất 33 phút, model 4B mất 64 phút, và thêm khoảng 6 phút cho mỗi dung lượng khác. Không có GPU thì nén model 2B mất 35 phút, đo trên CPU máy chủ 4 nhân có 31 GB RAM. Máy có RAM trống nhỏ hơn bản gốc sẽ lâu hơn nhiều.
+**Không có GPU?** [Mở notebook mẫu trong Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/Noosforge-Laboratory/noospress/blob/main/examples/kaggle.ipynb) bằng tài khoản miễn phí của bạn, hoặc xem [file](examples/kaggle.ipynb) trước. Notebook nén và chấm model ngay trên trình duyệt; Kaggle yêu cầu tài khoản đã xác minh số điện thoại.
+
+**Mất bao lâu:** với GPU miễn phí của Kaggle (hai T4), nén model 2B mất 33 phút, model 4B mất 64 phút, và thêm khoảng 6 phút cho mỗi dung lượng khác. Không có GPU thì nén model 2B mất 35 phút và chấm nhanh mất 2 giờ 25 phút, đo trên CPU máy chủ 4 nhân có 31 GB RAM. Máy có RAM trống nhỏ hơn bản gốc sẽ lâu hơn nhiều.
 
 Bạn được dùng, chia sẻ và bán file tạo ra trong phạm vi giấy phép của model gốc. File mang tên bạn nếu bạn thêm `--by`.
 

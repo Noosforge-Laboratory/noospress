@@ -13,4 +13,7 @@ Qwen3.5-2B pressed to 1024 MB with `--for cpu`, by the installed command, then m
   the uncertainty is about 2 points, so a small loss could be hidden.
 - **40 blocks of text were as good as all 488** for the estimated mode. Without a GPU this is the default.
 
+- **Without a GPU** (4 cores of a server CPU, 31 GB of memory) the estimated mode took 35 minutes and the quick check 145 minutes. The quick check said
+  careful. The weights are not the same bytes as from a GPU (`3183f6d7…` and `1ceaa86b…`).
+
 Cards, checks and raw answers are in this folder.

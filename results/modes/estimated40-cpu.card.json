@@ -1,0 +1,79 @@
+{
+ "noospress": "0.3.0.dev0",
+ "file": "cpu.gguf",
+ "bytes": 1023934656,
+ "sha256": "6626d8169135bd0d22f28eb846ed362a9f9e7baa4d75024daa9a3c9b56bd918a",
+ "weights_sha256": "3183f6d73f3ded0cae132ea1b3cd7a63af8153df01dcf036427581fe4bb32a3c",
+ "source": {
+  "name": "Qwen3.5-2B",
+  "size": 3775709216,
+  "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-BF16.gguf",
+  "sha256": "dc11be2ca4519954a3e4b013ef59497b5522209987d67891851113eda89619f1",
+  "repo": "unsloth/Qwen3.5-2B-GGUF",
+  "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+  "license": "apache-2.0",
+  "file": "Qwen3.5-2B-BF16.gguf"
+ },
+ "goal": "cpu",
+ "mode": "estimated",
+ "bits_per_weight": 4.34,
+ "type": "IQ4_XS",
+ "types": {
+  "F32": {
+   "count": 133,
+   "mb": 2.195
+  },
+  "IQ4_XS": {
+   "count": 116,
+   "mb": 541.145
+  },
+  "Q3_K": {
+   "count": 22,
+   "mb": 82.903
+  },
+  "Q4_K": {
+   "count": 30,
+   "mb": 331.665
+  },
+  "Q5_K": {
+   "count": 19,
+   "mb": 55.058
+  }
+ },
+ "llama_cpp": "b13846",
+ "left_out": [
+  "IQ1_S",
+  "IQ1_M",
+  "IQ2_XXS",
+  "IQ2_XS",
+  "IQ2_S",
+  "IQ3_XXS",
+  "IQ3_S",
+  "Q4_1",
+  "Q5_0",
+  "Q5_1"
+ ],
+ "matrix": {
+  "text": "mix.txt",
+  "text_sha256": "a520c8d21a22b32c9de2d65fe04a1827d269cfde6f150bf830bb20f0ea5a1479",
+  "chunks": 40,
+  "collect": {
+   "code": 0,
+   "seconds": 1567.8,
+   "cpu_seconds": 3138.1,
+   "peak_rss_mb": 6572.9,
+   "peak_anon_mb": 2792.7
+  },
+  "sha256": "dbfc1ea3a66a6549f7755d4b1dea8d86478221728dbff88254c86c7c3717d9d2"
+ },
+ "quantize": {
+  "code": 0,
+  "seconds": 282.3,
+  "cpu_seconds": 1091.3,
+  "peak_rss_mb": 6260.5,
+  "peak_anon_mb": 2483.3,
+  "target_bytes": 1024000000,
+  "limit_bytes": 1023934464,
+  "bytes": 1023934592
+ }
+}

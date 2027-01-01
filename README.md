@@ -58,7 +58,9 @@ noospress speed first.gguf second.gguf                                      # wh
 - For a language other than English and Vietnamese it can only measure the distance, with `--lang none --text my.txt`. That alone was too mild in 20 of 48 cases, so take it as a hint.
 - Besides the original, a full check needs about 20 GB of free disk space, and a GPU unless you have many hours. `--quick` needs about 3 GB and can find a broken file, but cannot prove a good one.
 
-**How long it takes:** pressing took 33 minutes for a 2B model and 64 minutes for a 4B model on a free Kaggle GPU session (two T4), and another 6 minutes for each further size. Without a GPU, a 2B model took 35 minutes on 4 cores of a server CPU with 31 GB of memory. A computer whose free memory is smaller than the original needs much longer.
+**No GPU of your own?** [Open the sample notebook in Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/Noosforge-Laboratory/noospress/blob/main/examples/kaggle.ipynb) with your own free account, or look at [the file](examples/kaggle.ipynb) first. It presses and checks a model in the browser; Kaggle wants a verified phone number for that.
+
+**How long it takes:** pressing took 33 minutes for a 2B model and 64 minutes for a 4B model on a free Kaggle GPU session (two T4), and another 6 minutes for each further size. Without a GPU, a 2B model took 35 minutes on 4 cores of a server CPU with 31 GB of memory, and the quick check 2 hours and 25 minutes. A computer whose free memory is smaller than the original needs much longer.
 
 The result can be used, shared and sold as far as the license of the original allows. It carries your name if you give one with `--by`.
 

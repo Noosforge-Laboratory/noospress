@@ -1,0 +1,147 @@
+{
+ "langs": {
+  "en": {
+   "signals": {
+    "broken": {
+     "value": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "items": 435,
+     "level": "good"
+    },
+    "kld": {
+     "value": 0.08675,
+     "ci": [
+      0.0828706625,
+      0.09121156562499999
+     ],
+     "items": 80,
+     "level": "careful"
+    },
+    "lost": {
+     "value": 2.0277116518622806,
+     "ci": [
+      0.6159715214546269,
+      3.9859411054972482
+     ],
+     "items": 1036,
+     "level": "good"
+    }
+   },
+   "flaws": {},
+   "tasks": {
+    "reading": {
+     "original": 94.67554076539102,
+     "small": 92.34608985024958,
+     "items": 601
+    },
+    "translation": {
+     "original": 62.89789692307693,
+     "small": 62.11650123076923,
+     "items": 325
+    },
+    "tools": {
+     "original": 100.0,
+     "small": 100.0,
+     "items": 70
+    },
+    "longdoc": {
+     "original": 97.5,
+     "small": 92.5,
+     "items": 40
+    }
+   }
+  },
+  "vi": {
+   "signals": {
+    "broken": {
+     "value": 1.1494252873563218,
+     "ci": [
+      0.22988505747126436,
+      2.2988505747126435
+     ],
+     "items": 435,
+     "level": "careful"
+    },
+    "kld": {
+     "value": 0.10428000000000001,
+     "ci": [
+      0.10056656562499999,
+      0.108275103125
+     ],
+     "items": 80,
+     "level": "careful"
+    },
+    "lost": {
+     "value": 2.542055596917226,
+     "ci": [
+      0.7795447276951419,
+      4.680813673955494
+     ],
+     "items": 1036,
+     "level": "good"
+    }
+   },
+   "flaws": {
+    "language": {
+     "original": 6,
+     "small": 11
+    }
+   },
+   "tasks": {
+    "reading": {
+     "original": 90.01663893510815,
+     "small": 87.68718801996673,
+     "items": 601
+    },
+    "translation": {
+     "original": 59.92189569230769,
+     "small": 59.94026707692307,
+     "items": 325
+    },
+    "tools": {
+     "original": 100.0,
+     "small": 97.14285714285714,
+     "items": 70
+    },
+    "longdoc": {
+     "original": 100.0,
+     "small": 95.0,
+     "items": 40
+    }
+   }
+  }
+ },
+ "notes": [],
+ "answers": 870,
+ "verdict": "careful",
+ "because": [
+  "distance (en)",
+  "broken answers (vi)",
+  "distance (vi)"
+ ],
+ "quick": false,
+ "original": {
+  "name": "Qwen3.5-9B",
+  "size": 17920697312,
+  "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-BF16.gguf",
+  "sha256": "daebe40eeea7057c1cdf35ac56d13f507d8bf12171bbb7a6b6b0d3f05439159a",
+  "repo": "unsloth/Qwen3.5-9B-GGUF",
+  "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+  "license": "apache-2.0",
+  "file": "Qwen3.5-9B-BF16.gguf"
+ },
+ "small": {
+  "name": "Qwen3.5-9B-Q3_K_S",
+  "size": 4316865760,
+  "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q3_K_S.gguf",
+  "sha256": "162050d39ebae6b8a87435f282bcb7a0e3fab7b2444db730966b3fef1ed0179e",
+  "repo": "unsloth/Qwen3.5-9B-GGUF",
+  "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+  "license": "apache-2.0",
+  "file": "Qwen3.5-9B-Q3_K_S.gguf"
+ },
+ "smaller_by": 0.7591128467356372
+}

@@ -3,6 +3,10 @@
  "contract": "CONTRACT-5-qwen9b.md",
  "results": "results/qwen9b",
  "usual": "unsloth-Q4_K_M",
+ "notes": [
+  "The 4316 MB file scores as high as the 4540 MB one, but is further from the original.",
+  "On a CPU, our files read a long prompt 25 to 28% slower than the usual 4-bit; they write at 95 to 104% of its speed."
+ ],
  "files": {
   "A": {
    "file": "Qwen3.5-9B-Noospress-4540MB-Fast.gguf",

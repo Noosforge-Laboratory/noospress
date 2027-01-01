@@ -17,7 +17,7 @@
 </p>
 
 <p>
-<a href="https://huggingface.co/noosforge/Qwen3.5-4B-Noospress-GGUF"><b>Download 4B</b></a> · <a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Download 2B</b></a> · <a href="#press-your-own-model"><b>Press your own model</b></a> · <a href="#results"><b>Results</b></a> · <a href="#usage"><b>Usage</b></a> · <a href="#limits"><b>Limits</b></a> · <a href="README.vi.md"><b>Tiếng Việt</b></a>
+<a href="https://huggingface.co/noosforge/Qwen3.5-9B-Noospress-GGUF"><b>Download 9B</b></a> · <a href="https://huggingface.co/noosforge/Qwen3.5-4B-Noospress-GGUF"><b>4B</b></a> · <a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>2B</b></a> · <a href="#press-your-own-model"><b>Press your own model</b></a> · <a href="#results"><b>Results</b></a> · <a href="#usage"><b>Usage</b></a> · <a href="#limits"><b>Limits</b></a> · <a href="README.vi.md"><b>Tiếng Việt</b></a>
 </p>
 
 </div>
@@ -60,7 +60,7 @@ noospress speed first.gguf second.gguf                                      # wh
 
 **No GPU of your own?** [Open the sample notebook in Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/Noosforge-Laboratory/noospress/blob/main/examples/kaggle.ipynb) with your own free account, or look at [the file](examples/kaggle.ipynb) first. It presses and checks a model in the browser; Kaggle wants a verified phone number for that.
 
-**How long it takes:** pressing took 33 minutes for a 2B model and 64 minutes for a 4B model on a free Kaggle GPU session (two T4), and another 6 minutes for each further size. Without a GPU, a 2B model took 35 minutes on 4 cores of a server CPU with 31 GB of memory, and the quick check 2 hours and 25 minutes. A computer whose free memory is smaller than the original needs much longer.
+**How long it takes:** pressing took 33 minutes for a 2B model 64 minutes for a 4B model and 120 minutes for a 9B model on a free Kaggle GPU session (two T4). Each further size of the same model took 6 to 12 minutes more. Without a GPU, a 2B model took 35 minutes on 4 cores of a server CPU with 31 GB of memory, and the quick check 2 hours and 25 minutes. A computer whose free memory is smaller than the original needs much longer.
 
 The result can be used, shared and sold as far as the license of the original allows. It carries your name if you give one with `--by`.
 
@@ -68,7 +68,26 @@ The result can be used, shared and sold as far as the license of the original al
 
 Scores on the test half of the data. *Four tasks* is the plain mean of reading, translation, function calling and finding a fact in a long document, from 0 to 100. *Distance* is the KL divergence to the original model: lower is closer.
 
-### Qwen3.5-4B, made with the command
+### Qwen3.5-9B
+
+| File | Size | Peak memory on a CPU | Writing, tokens per second | Four tasks, Vietnamese | Four tasks, English | Distance, Vietnamese | Distance, English | Check |
+|---|---|---|---|---|---|---|---|---|
+| Original (BF16) | 17921 MB | | | 87.5 | 88.8 | 0 | 0 | |
+| Usual 4-bit (Unsloth Q4_K_M) | 5681 MB | 8605 MB | 3.5 | 86.4 | 88.8 | 0.013 | 0.011 | good |
+| **Noospress 4540 MB Fast** | 4540 MB | 5061 MB | 3.3 | **86.0** | **88.1** | **0.038** | **0.034** | good |
+| **Noospress 4316 MB Fast** | 4316 MB | 5028 MB | 3.4 | **86.3** | **88.1** | **0.063** | **0.055** | careful |
+| Unsloth Q3_K_S | 4317 MB | 4733 MB | 3.4 | 84.9 | 86.7 | 0.104 | 0.087 | careful |
+| **Noospress 3649 MB Fast** | 3649 MB | 4388 MB | 3.6 | **85.5** | **86.8** | **0.127** | **0.115** | careful |
+| Unsloth UD-IQ2_M | 3649 MB | 3844 MB | 1.9 | 82.3 | 87.7 | 0.178 | 0.140 | careful |
+
+- **All three files met [the rule](CONTRACT-5-qwen9b.md), which was fixed before the first result.** No task is significantly worse than in Unsloth's file of the same size.
+- **20% smaller than the usual 4-bit, with 41% less memory.** The 4540 MB file changed by −0.39 points in Vietnamese (95% interval −2.16 to +1.10) and −0.69 in English (−2.11 to +0.16). That keeps our promise of at most 1 point on average, but a loss of 2 points is not ruled out. It writes at 95% of the speed and reads the prompt 26% slower.
+- **At 4316 MB we beat Unsloth's Q3_K_S in reading in both languages,** by 2.3 and 2.5 points. On the 4B model it was the other way round in English.
+- **At 3649 MB Vietnamese reading is 10 points better than in Unsloth's file,** and it writes almost twice as fast. In English the two do not differ clearly in any task but the mean of ours is 0.9 lower, and ours needs 14% more memory.
+
+All tasks and intervals: [the report](results/qwen9b/REPORT.md).
+
+### Qwen3.5-4B, the first model made with the command
 
 | File | Size | Peak memory on a CPU | Writing, tokens per second | Four tasks, Vietnamese | Four tasks, English | Distance, Vietnamese | Distance, English | Check |
 |---|---|---|---|---|---|---|---|---|
@@ -137,7 +156,9 @@ The files are normal GGUF, nothing else has to be installed. Take the largest on
 
 | Free memory | File |
 |---|---|
-| 3.5 GB or more | Qwen3.5-4B, 2190 MB Fast |
+| 6 GB or more | Qwen3.5-9B, 4540 MB Fast |
+| about 5 GB | Qwen3.5-9B, 3649 MB Fast |
+| about 3.5 GB | Qwen3.5-4B, 2190 MB Fast |
 | about 3 GB | Qwen3.5-4B, 1760 MB Fast |
 | about 2 GB | Qwen3.5-2B, 1024 MB, or 1024 MB Fast if the first one writes too slowly |
 | about 1.5 GB | Qwen3.5-2B, 860 MB Fast |
@@ -178,7 +199,7 @@ uv sync
 uv run pytest                                                          # about 2 minutes
 uv run python -m noospress.report --results results --data data       # the report from the raw answers
 uv run python -m noospress.report_fast --results results --data data  # the same for the fast files
-uv run python -m noospress.report_model qwen4b                         # the same for the 4B files
+uv run python -m noospress.report_model qwen4b                         # the same for the 4B files, or qwen9b
 uv run python kaggle/launch.py push                                    # all of it, on your own Kaggle account
 ```
 
@@ -186,7 +207,7 @@ That command makes the first files; add `--recipe step2 --builds s1024-fast,s932
 
 ## Limits
 
-- Two models of one family, with 2 and 4 billion parameters. Nothing here says how larger models or other families behave.
+- Three models of one family, with 2, 4 and 9 billion parameters. Nothing here says how larger models or other families behave.
 - Compared with Unsloth's files of 2 March 2026 for these models, the newest there on 31 December 2026. Their newer methods for other models were not tested.
 - The Vietnamese text for the distance is translated from English. Text first written in Vietnamese was not measured.
 - The test sets for function calling (70 questions in each language) and long documents (40) are small, so their scores are uncertain.
@@ -204,6 +225,8 @@ That command makes the first files; add `--recipe step2 --builds s1024-fast,s932
 | [results/modes/README.md](results/modes/README.md) | The measured and the estimated mode compared |
 | [CONTRACT-4-qwen4b.md](CONTRACT-4-qwen4b.md) | The rule for the 4B files |
 | [results/qwen4b/REPORT.md](results/qwen4b/REPORT.md) | All results of the 4B files, with intervals |
+| [CONTRACT-5-qwen9b.md](CONTRACT-5-qwen9b.md) | The rule for the 9B files |
+| [results/qwen9b/REPORT.md](results/qwen9b/REPORT.md) | All results of the 9B files, with intervals |
 | [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | The rule for the fast files, and the speed of each type |
 | [results/REPORT.md](results/REPORT.md) | All results of the first files, with intervals |
 | [results/fast/REPORT.md](results/fast/REPORT.md) | All results of the fast files |
@@ -219,4 +242,4 @@ Please do not open a public issue for a security problem. Read the [security pol
 
 ## License
 
-Code: [Apache-2.0](LICENSE). The texts keep the licenses of their sources, see [data/LICENSE.md](data/LICENSE.md). The models come from [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) and [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), Apache-2.0.
+Code: [Apache-2.0](LICENSE). The texts keep the licenses of their sources, see [data/LICENSE.md](data/LICENSE.md). The models come from [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) and [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B), Apache-2.0.

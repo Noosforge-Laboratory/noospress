@@ -1,0 +1,95 @@
+{
+ "noospress": "0.3.0",
+ "file": "Qwen3.5-9B-Noospress-4316MB-Fast.gguf",
+ "bytes": 4315930720,
+ "sha256": "c5fbcf81d88ee7164612f74d7695fa2259239996d2d61bc511052933681e4fd5",
+ "weights_sha256": "a37f7e3aea075e7019e53896aee41863cc823a5c8c618e9e44a8eccb9e2019ff",
+ "source": {
+  "name": "Qwen3.5-9B",
+  "size": 17920697312,
+  "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-BF16.gguf",
+  "sha256": "daebe40eeea7057c1cdf35ac56d13f507d8bf12171bbb7a6b6b0d3f05439159a",
+  "repo": "unsloth/Qwen3.5-9B-GGUF",
+  "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+  "license": "apache-2.0",
+  "file": "Qwen3.5-9B-BF16.gguf"
+ },
+ "goal": "cpu",
+ "mode": "measured",
+ "bits_per_weight": 3.85,
+ "type": "IQ4_XS",
+ "types": {
+  "F32": {
+   "count": 177,
+   "mb": 4.246
+  },
+  "IQ4_XS": {
+   "count": 130,
+   "mb": 1617.83
+  },
+  "Q2_K": {
+   "count": 2,
+   "mb": 16.515
+  },
+  "Q3_K": {
+   "count": 98,
+   "mb": 2051.907
+  },
+  "Q4_K": {
+   "count": 2,
+   "mb": 581.566
+  },
+  "Q5_K": {
+   "count": 18,
+   "mb": 32.891
+  }
+ },
+ "llama_cpp": "b13846",
+ "left_out": [
+  "IQ1_S",
+  "IQ1_M",
+  "IQ2_XXS",
+  "IQ2_XS",
+  "IQ2_S",
+  "IQ3_XXS",
+  "IQ3_S",
+  "Q4_1",
+  "Q5_0",
+  "Q5_1"
+ ],
+ "matrix": {
+  "text": "mix.txt",
+  "text_sha256": "a520c8d21a22b32c9de2d65fe04a1827d269cfde6f150bf830bb20f0ea5a1479",
+  "chunks": null,
+  "collect": {
+   "code": 0,
+   "seconds": 1664.3,
+   "cpu_seconds": 1824.4,
+   "peak_rss_mb": 18405.8,
+   "peak_anon_mb": 753.0
+  },
+  "normalize": {
+   "source_chunks": 488,
+   "tensors": 248
+  },
+  "probe": {
+   "code": 0,
+   "seconds": 4766.6,
+   "cpu_seconds": 8176.8,
+   "peak_rss_mb": 7000.0,
+   "peak_anon_mb": 3596.4
+  },
+  "probe_rows": 250,
+  "sha256": "1d2e7389407e5691b4ded90c9128aeb147d6674f94b43c86557589def45c77d4"
+ },
+ "quantize": {
+  "code": 0,
+  "seconds": 361.2,
+  "cpu_seconds": 1337.1,
+  "peak_rss_mb": 22825.3,
+  "peak_anon_mb": 4864.7,
+  "target_bytes": 4316000000,
+  "limit_bytes": 4315934464,
+  "bytes": 4315930688
+ }
+}

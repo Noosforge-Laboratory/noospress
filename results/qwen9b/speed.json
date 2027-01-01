@@ -1,0 +1,231 @@
+{
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "threads": 4,
+ "rounds": 4,
+ "prompt_tokens": 128,
+ "written_tokens": 32,
+ "files": [
+  {
+   "file": "Qwen3.5-9B-Q4_K_M.gguf",
+   "bytes": 5680522464,
+   "gen_tps": 3.48,
+   "prompt_tps": 12.54,
+   "peak_rss_mb": 8605.2,
+   "rounds": [
+    {
+     "prompt_tps": 12.89,
+     "prompt_tps_sd": 0.07,
+     "gen_tps": 3.47,
+     "gen_tps_sd": 0.02,
+     "peak_rss_mb": 8562.6
+    },
+    {
+     "prompt_tps": 12.33,
+     "prompt_tps_sd": 0.05,
+     "gen_tps": 3.48,
+     "gen_tps_sd": 0.01,
+     "peak_rss_mb": 8619.5
+    },
+    {
+     "prompt_tps": 12.39,
+     "prompt_tps_sd": 0.11,
+     "gen_tps": 3.46,
+     "gen_tps_sd": 0.04,
+     "peak_rss_mb": 8619.2
+    },
+    {
+     "prompt_tps": 12.56,
+     "prompt_tps_sd": 0.06,
+     "gen_tps": 3.5,
+     "gen_tps_sd": 0.03,
+     "peak_rss_mb": 8619.5
+    }
+   ]
+  },
+  {
+   "file": "Qwen3.5-9B-Noospress-4540MB-Fast.gguf",
+   "bytes": 4539932768,
+   "gen_tps": 3.29,
+   "prompt_tps": 9.16,
+   "peak_rss_mb": 5060.73,
+   "rounds": [
+    {
+     "prompt_tps": 9.34,
+     "prompt_tps_sd": 0.08,
+     "gen_tps": 3.33,
+     "gen_tps_sd": 0.03,
+     "peak_rss_mb": 4480.3
+    },
+    {
+     "prompt_tps": 9.12,
+     "prompt_tps_sd": 0.03,
+     "gen_tps": 3.27,
+     "gen_tps_sd": 0.04,
+     "peak_rss_mb": 5254.3
+    },
+    {
+     "prompt_tps": 9.05,
+     "prompt_tps_sd": 0.03,
+     "gen_tps": 3.28,
+     "gen_tps_sd": 0.01,
+     "peak_rss_mb": 5254.2
+    },
+    {
+     "prompt_tps": 9.14,
+     "prompt_tps_sd": 0.02,
+     "gen_tps": 3.29,
+     "gen_tps_sd": 0.04,
+     "peak_rss_mb": 5254.1
+    }
+   ]
+  },
+  {
+   "file": "Qwen3.5-9B-Noospress-4316MB-Fast.gguf",
+   "bytes": 4315930720,
+   "gen_tps": 3.38,
+   "prompt_tps": 9.0,
+   "peak_rss_mb": 5027.77,
+   "rounds": [
+    {
+     "prompt_tps": 9.11,
+     "prompt_tps_sd": 0.1,
+     "gen_tps": 3.41,
+     "gen_tps_sd": 0.01,
+     "peak_rss_mb": 5027.9
+    },
+    {
+     "prompt_tps": 8.97,
+     "prompt_tps_sd": 0.05,
+     "gen_tps": 3.37,
+     "gen_tps_sd": 0.03,
+     "peak_rss_mb": 5027.7
+    },
+    {
+     "prompt_tps": 8.92,
+     "prompt_tps_sd": 0.05,
+     "gen_tps": 3.36,
+     "gen_tps_sd": 0.03,
+     "peak_rss_mb": 5027.6
+    },
+    {
+     "prompt_tps": 9.02,
+     "prompt_tps_sd": 0.07,
+     "gen_tps": 3.4,
+     "gen_tps_sd": 0.03,
+     "peak_rss_mb": 5027.9
+    }
+   ]
+  },
+  {
+   "file": "Qwen3.5-9B-Noospress-3649MB-Fast.gguf",
+   "bytes": 3648931936,
+   "gen_tps": 3.62,
+   "prompt_tps": 9.37,
+   "peak_rss_mb": 4388.45,
+   "rounds": [
+    {
+     "prompt_tps": 9.58,
+     "prompt_tps_sd": 0.05,
+     "gen_tps": 3.66,
+     "gen_tps_sd": 0.04,
+     "peak_rss_mb": 4386.8
+    },
+    {
+     "prompt_tps": 9.65,
+     "prompt_tps_sd": 0.1,
+     "gen_tps": 3.72,
+     "gen_tps_sd": 0.04,
+     "peak_rss_mb": 4388.9
+    },
+    {
+     "prompt_tps": 9.12,
+     "prompt_tps_sd": 0.02,
+     "gen_tps": 3.55,
+     "gen_tps_sd": 0.01,
+     "peak_rss_mb": 4388.9
+    },
+    {
+     "prompt_tps": 9.11,
+     "prompt_tps_sd": 0.19,
+     "gen_tps": 3.54,
+     "gen_tps_sd": 0.02,
+     "peak_rss_mb": 4389.2
+    }
+   ]
+  },
+  {
+   "file": "Qwen3.5-9B-Q3_K_S.gguf",
+   "bytes": 4316865760,
+   "gen_tps": 3.42,
+   "prompt_tps": 8.94,
+   "peak_rss_mb": 4733.12,
+   "rounds": [
+    {
+     "prompt_tps": 9.12,
+     "prompt_tps_sd": 0.1,
+     "gen_tps": 3.45,
+     "gen_tps_sd": 0.03,
+     "peak_rss_mb": 4717.4
+    },
+    {
+     "prompt_tps": 9.18,
+     "prompt_tps_sd": 0.11,
+     "gen_tps": 3.45,
+     "gen_tps_sd": 0.09,
+     "peak_rss_mb": 4738.4
+    },
+    {
+     "prompt_tps": 8.79,
+     "prompt_tps_sd": 0.02,
+     "gen_tps": 3.37,
+     "gen_tps_sd": 0.01,
+     "peak_rss_mb": 4738.3
+    },
+    {
+     "prompt_tps": 8.66,
+     "prompt_tps_sd": 0.09,
+     "gen_tps": 3.4,
+     "gen_tps_sd": 0.0,
+     "peak_rss_mb": 4738.4
+    }
+   ]
+  },
+  {
+   "file": "Qwen3.5-9B-UD-IQ2_M.gguf",
+   "bytes": 3649365216,
+   "gen_tps": 1.85,
+   "prompt_tps": 10.2,
+   "peak_rss_mb": 3844.35,
+   "rounds": [
+    {
+     "prompt_tps": 10.41,
+     "prompt_tps_sd": 0.04,
+     "gen_tps": 1.88,
+     "gen_tps_sd": 0.02,
+     "peak_rss_mb": 3844.3
+    },
+    {
+     "prompt_tps": 10.37,
+     "prompt_tps_sd": 0.06,
+     "gen_tps": 1.87,
+     "gen_tps_sd": 0.01,
+     "peak_rss_mb": 3844.4
+    },
+    {
+     "prompt_tps": 9.97,
+     "prompt_tps_sd": 0.07,
+     "gen_tps": 1.83,
+     "gen_tps_sd": 0.0,
+     "peak_rss_mb": 3844.5
+    },
+    {
+     "prompt_tps": 10.03,
+     "prompt_tps_sd": 0.05,
+     "gen_tps": 1.82,
+     "gen_tps_sd": 0.01,
+     "peak_rss_mb": 3844.2
+    }
+   ]
+  }
+ ]
+}

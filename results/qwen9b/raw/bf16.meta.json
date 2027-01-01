@@ -1,0 +1,28 @@
+{
+ "build": "bf16",
+ "status": "complete",
+ "settings": {
+  "protocol": 1,
+  "model_sha256": "daebe40eeea7057c1cdf35ac56d13f507d8bf12171bbb7a6b6b0d3f05439159a",
+  "slot_ctx": 8192,
+  "parallel": 4,
+  "kld_blocks": {
+   "dev": 40,
+   "test": 80
+  },
+  "data": {
+   "reading.jsonl": "4cc63bd706bfae8d5cf04435bf6eb808a02eeed3661dc0bebe1c328b202399b6",
+   "translation.jsonl": "64edcdd891bc6d4ae0aae593143bae8a2bd5e7ac07b8fd7bb2c3c5ce6d50748d",
+   "tools.jsonl": "7889d63a663f5ca1b735c255d5eefb504b8c6db6dcf2954baa2c583235f4b571",
+   "longdoc.jsonl": "63fa79e6e0598d6285554470c74c048d10b8dcdf1cc7058368efe2cb5ae1bb46"
+  }
+ },
+ "model_bytes": 17920697312,
+ "failed": [],
+ "seconds": {
+  "reading": 1309.6,
+  "translation": 2850.5,
+  "tools": 534.6,
+  "longdoc": 1278.2
+ }
+}

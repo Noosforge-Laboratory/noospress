@@ -1,0 +1,91 @@
+{
+ "noospress": "0.3.0",
+ "file": "Qwen3.5-9B-Noospress-3649MB-Fast.gguf",
+ "bytes": 3648931936,
+ "sha256": "cce5ec676052bc151c50074cfa41b3dd359d18830e36ea262334aa78c1cd0384",
+ "weights_sha256": "688d9e8342ce2036836266212d0339df889a0270b5ed32cce96ac20667926477",
+ "source": {
+  "name": "Qwen3.5-9B",
+  "size": 17920697312,
+  "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-BF16.gguf",
+  "sha256": "daebe40eeea7057c1cdf35ac56d13f507d8bf12171bbb7a6b6b0d3f05439159a",
+  "repo": "unsloth/Qwen3.5-9B-GGUF",
+  "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+  "license": "apache-2.0",
+  "file": "Qwen3.5-9B-BF16.gguf"
+ },
+ "goal": "cpu",
+ "mode": "measured",
+ "bits_per_weight": 3.26,
+ "type": "Q3_K_S",
+ "types": {
+  "F32": {
+   "count": 177,
+   "mb": 4.246
+  },
+  "IQ4_XS": {
+   "count": 69,
+   "mb": 307.634
+  },
+  "Q2_K": {
+   "count": 46,
+   "mb": 878.825
+  },
+  "Q3_K": {
+   "count": 134,
+   "mb": 2447.16
+  },
+  "Q5_K": {
+   "count": 1,
+   "mb": 0.09
+  }
+ },
+ "llama_cpp": "b13846",
+ "left_out": [
+  "IQ1_S",
+  "IQ1_M",
+  "IQ2_XXS",
+  "IQ2_XS",
+  "IQ2_S",
+  "IQ3_XXS",
+  "IQ3_S",
+  "Q4_1",
+  "Q5_0",
+  "Q5_1"
+ ],
+ "matrix": {
+  "text": "mix.txt",
+  "text_sha256": "a520c8d21a22b32c9de2d65fe04a1827d269cfde6f150bf830bb20f0ea5a1479",
+  "chunks": null,
+  "collect": {
+   "code": 0,
+   "seconds": 1664.3,
+   "cpu_seconds": 1824.4,
+   "peak_rss_mb": 18405.8,
+   "peak_anon_mb": 753.0
+  },
+  "normalize": {
+   "source_chunks": 488,
+   "tensors": 248
+  },
+  "probe": {
+   "code": 0,
+   "seconds": 4766.6,
+   "cpu_seconds": 8176.8,
+   "peak_rss_mb": 7000.0,
+   "peak_anon_mb": 3596.4
+  },
+  "probe_rows": 250,
+  "sha256": "1d2e7389407e5691b4ded90c9128aeb147d6674f94b43c86557589def45c77d4"
+ },
+ "quantize": {
+  "code": 0,
+  "seconds": 483.0,
+  "cpu_seconds": 1739.7,
+  "peak_rss_mb": 21232.6,
+  "peak_anon_mb": 4729.6,
+  "target_bytes": 3649000000,
+  "limit_bytes": 3648934464,
+  "bytes": 3648931904
+ }
+}

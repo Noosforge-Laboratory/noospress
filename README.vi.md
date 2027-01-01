@@ -11,7 +11,7 @@
 <p>Công cụ mã nguồn mở, nén model xuống dung lượng bạn chọn để dùng với Ollama, LM Studio và llama.cpp,<br>rồi đo xem nó còn ổn định không. Có cả file nén sẵn cho máy ít RAM.</p>
 
 <p>
-<a href="https://huggingface.co/noosforge/Qwen3.5-4B-Noospress-GGUF"><b>Tải bản 4B</b></a> · <a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Tải model</b></a> · <a href="#tu-nen"><b>Tự nén model</b></a> · <a href="#ket-qua"><b>Kết quả</b></a> · <a href="#cach-dung"><b>Cách dùng</b></a> · <a href="#gioi-han"><b>Giới hạn</b></a> · <a href="README.md"><b>English</b></a>
+<a href="https://huggingface.co/noosforge/Qwen3.5-9B-Noospress-GGUF"><b>Tải bản 9B</b></a> · <a href="https://huggingface.co/noosforge/Qwen3.5-4B-Noospress-GGUF"><b>4B</b></a> · <a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Tải model</b></a> · <a href="#tu-nen"><b>Tự nén model</b></a> · <a href="#ket-qua"><b>Kết quả</b></a> · <a href="#cach-dung"><b>Cách dùng</b></a> · <a href="#gioi-han"><b>Giới hạn</b></a> · <a href="README.md"><b>English</b></a>
 </p>
 
 </div>
@@ -56,7 +56,7 @@ noospress speed first.gguf second.gguf                                      # fi
 
 **Không có GPU?** [Mở notebook mẫu trong Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/Noosforge-Laboratory/noospress/blob/main/examples/kaggle.ipynb) bằng tài khoản miễn phí của bạn, hoặc xem [file](examples/kaggle.ipynb) trước. Notebook nén và chấm model ngay trên trình duyệt; Kaggle yêu cầu tài khoản đã xác minh số điện thoại.
 
-**Mất bao lâu:** với GPU miễn phí của Kaggle (hai T4), nén model 2B mất 33 phút, model 4B mất 64 phút, và thêm khoảng 6 phút cho mỗi dung lượng khác. Không có GPU thì nén model 2B mất 35 phút và chấm nhanh mất 2 giờ 25 phút, đo trên CPU máy chủ 4 nhân có 31 GB RAM. Máy có RAM trống nhỏ hơn bản gốc sẽ lâu hơn nhiều.
+**Mất bao lâu:** với GPU miễn phí của Kaggle (hai T4), nén model 2B mất 33 phút, 4B mất 64 phút, 9B mất 120 phút. Thêm một dung lượng khác của cùng model mất 6 đến 12 phút. Không có GPU thì nén model 2B mất 35 phút và chấm nhanh mất 2 giờ 25 phút, đo trên CPU máy chủ 4 nhân có 31 GB RAM. Máy có RAM trống nhỏ hơn bản gốc sẽ lâu hơn nhiều.
 
 Bạn được dùng, chia sẻ và bán file tạo ra trong phạm vi giấy phép của model gốc. File mang tên bạn nếu bạn thêm `--by`.
 
@@ -66,7 +66,26 @@ Bạn được dùng, chia sẻ và bán file tạo ra trong phạm vi giấy ph
 
 Điểm trên phần dữ liệu kiểm tra. *Bốn bài* là trung bình của đọc hiểu, dịch, gọi công cụ và tìm thông tin trong tài liệu dài, thang 0 đến 100. *Độ lệch* là phân kỳ KL so với model gốc, càng thấp càng giống bản gốc.
 
-### Qwen3.5-4B, nén bằng chính lệnh này
+### Qwen3.5-9B
+
+| File | Dung lượng | RAM tối đa trên CPU | Tốc độ viết, token mỗi giây | Bốn bài, tiếng Việt | Bốn bài, tiếng Anh | Độ lệch, tiếng Việt | Độ lệch, tiếng Anh | Kiểm tra |
+|---|---|---|---|---|---|---|---|---|
+| Bản gốc (BF16) | 17921 MB | | | 87,5 | 88,8 | 0 | 0 | |
+| 4-bit thông dụng (Unsloth Q4_K_M) | 5681 MB | 8605 MB | 3,5 | 86,4 | 88,8 | 0,013 | 0,011 | dùng tốt |
+| **Noospress 4540 MB Fast** | 4540 MB | 5061 MB | 3,3 | **86,0** | **88,1** | **0,038** | **0,034** | dùng tốt |
+| **Noospress 4316 MB Fast** | 4316 MB | 5028 MB | 3,4 | **86,3** | **88,1** | **0,063** | **0,055** | cẩn thận |
+| Unsloth Q3_K_S | 4317 MB | 4733 MB | 3,4 | 84,9 | 86,7 | 0,104 | 0,087 | cẩn thận |
+| **Noospress 3649 MB Fast** | 3649 MB | 4388 MB | 3,6 | **85,5** | **86,8** | **0,127** | **0,115** | cẩn thận |
+| Unsloth UD-IQ2_M | 3649 MB | 3844 MB | 1,9 | 82,3 | 87,7 | 0,178 | 0,140 | cẩn thận |
+
+- **Cả ba file đều đạt [luật đã đặt](CONTRACT-5-qwen9b.md) trước khi có kết quả.** Không bài nào kém rõ rệt so với file Unsloth cùng cỡ.
+- **Nhẹ hơn bản 4-bit thông dụng 20% và cần ít RAM hơn 41%.** Điểm của file 4540 MB thay đổi −0,39 ở tiếng Việt (khoảng tin cậy 95% từ −2,16 đến +1,10) và −0,69 ở tiếng Anh (−2,11 đến +0,16). Tính trung bình thì giữ được lời hứa mất không quá 1 điểm, nhưng chưa loại trừ khả năng mất 2 điểm. File này viết bằng 95% tốc độ và đọc câu hỏi chậm hơn 26%.
+- **Ở 4316 MB, file của chúng tôi hơn Q3_K_S của Unsloth về đọc hiểu ở cả hai ngôn ngữ,** lần lượt 2,3 và 2,5 điểm. Với model 4B, kết quả tiếng Anh lại ngược lại.
+- **Ở 3649 MB, đọc hiểu tiếng Việt hơn file Unsloth 10 điểm,** và viết nhanh gần gấp đôi. Ở tiếng Anh, không bài nào khác nhau rõ rệt nhưng trung bình của chúng tôi thấp hơn 0,9 điểm, và file cần nhiều RAM hơn 14%.
+
+Từng bài và khoảng tin cậy: [báo cáo](results/qwen9b/REPORT.md).
+
+### Qwen3.5-4B, model đầu tiên nén bằng lệnh này
 
 | File | Dung lượng | RAM tối đa trên CPU | Tốc độ viết, token mỗi giây | Bốn bài, tiếng Việt | Bốn bài, tiếng Anh | Độ lệch, tiếng Việt | Độ lệch, tiếng Anh | Kiểm tra |
 |---|---|---|---|---|---|---|---|---|
@@ -137,7 +156,9 @@ Từng bài và mọi khoảng tin cậy: [22 file đầu](results/REPORT.md) v�
 
 | RAM trống | File |
 |---|---|
-| từ 3,5 GB | Qwen3.5-4B, 2190 MB Fast |
+| từ 6 GB | Qwen3.5-9B, 4540 MB Fast |
+| khoảng 5 GB | Qwen3.5-9B, 3649 MB Fast |
+| khoảng 3,5 GB | Qwen3.5-4B, 2190 MB Fast |
 | khoảng 3 GB | Qwen3.5-4B, 1760 MB Fast |
 | khoảng 2 GB | Qwen3.5-2B, 1024 MB, hoặc 1024 MB Fast nếu bản đầu viết quá chậm |
 | khoảng 1,5 GB | Qwen3.5-2B, 860 MB Fast |
@@ -178,7 +199,7 @@ uv sync
 uv run pytest                                                          # khoảng 2 phút
 uv run python -m noospress.report --results results --data data       # lập lại báo cáo từ các câu trả lời
 uv run python -m noospress.report_fast --results results --data data  # tương tự, cho các file nhanh
-uv run python -m noospress.report_model qwen4b                         # tương tự, cho các file 4B
+uv run python -m noospress.report_model qwen4b                         # tương tự, cho các file 4B, hoặc qwen9b
 uv run python kaggle/launch.py push                                    # chạy lại tất cả, bằng tài khoản Kaggle của bạn
 ```
 
@@ -188,8 +209,8 @@ Lệnh trên tạo các file đầu; thêm `--recipe step2 --builds s1024-fast,s
 
 ## Giới hạn
 
-- Mới thử hai model cùng họ, 2 và 4 tỷ tham số. Kết quả này không nói gì về model lớn hơn hay họ khác.
-- So với file Unsloth ngày 2/3/2026 của hai model này, là bản mới nhất ở đó tính đến 31/12/2026. Chưa thử các cách mới hơn mà họ dùng cho model khác.
+- Mới thử ba model cùng họ: 2, 4 và 9 tỷ tham số. Kết quả này không nói gì về model lớn hơn hay họ khác.
+- So với file Unsloth ngày 2/3/2026 của các model này, là bản mới nhất ở đó tính đến 31/12/2026. Chưa thử các cách mới hơn mà họ dùng cho model khác.
 - Văn bản tiếng Việt dùng để đo độ lệch là bản dịch từ tiếng Anh. Chưa đo trên văn bản viết gốc bằng tiếng Việt.
 - Bộ kiểm tra gọi công cụ (70 câu mỗi ngôn ngữ) và tài liệu dài (40 câu) còn nhỏ, nên điểm chưa chắc chắn.
 - Tài liệu dài lấy từ Wikipedia, cùng nguồn với dữ liệu hiệu chỉnh, dù không trùng bài.
@@ -206,6 +227,8 @@ Lệnh trên tạo các file đầu; thêm `--recipe step2 --builds s1024-fast,s
 | [results/modes/README.md](results/modes/README.md) | So sánh hai chế độ measured và estimated |
 | [CONTRACT-4-qwen4b.md](CONTRACT-4-qwen4b.md) | Luật chấm các file 4B |
 | [results/qwen4b/REPORT.md](results/qwen4b/REPORT.md) | Toàn bộ kết quả của các file 4B, có khoảng tin cậy |
+| [CONTRACT-5-qwen9b.md](CONTRACT-5-qwen9b.md) | Luật chấm các file 9B |
+| [results/qwen9b/REPORT.md](results/qwen9b/REPORT.md) | Toàn bộ kết quả của các file 9B, có khoảng tin cậy |
 | [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | Luật chấm các file nhanh và tốc độ của từng kiểu nén |
 | [results/REPORT.md](results/REPORT.md) | Toàn bộ kết quả của các file đầu, có khoảng tin cậy |
 | [results/fast/REPORT.md](results/fast/REPORT.md) | Toàn bộ kết quả của các file nhanh |
@@ -221,4 +244,4 @@ Xin đừng mở issue công khai cho lỗi bảo mật. Đọc [chính sách b�
 
 ## Giấy phép
 
-Mã nguồn: [Apache-2.0](LICENSE). Các văn bản giữ giấy phép của nguồn, xem [data/LICENSE.md](data/LICENSE.md). Model gốc là [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) và [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), Apache-2.0.
+Mã nguồn: [Apache-2.0](LICENSE). Các văn bản giữ giấy phép của nguồn, xem [data/LICENSE.md](data/LICENSE.md). Model gốc là [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) và [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B), Apache-2.0.

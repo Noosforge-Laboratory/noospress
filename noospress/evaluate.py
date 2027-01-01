@@ -372,8 +372,10 @@ class Server:
         ask = {**self.GREEDY, "prompt": prompt, "n_predict": 1}
         for n in (100, 5000, 10_000_000):
             r = self.post("/completion", {**ask, "n_probs": n})
-            if not r.get("completion_probabilities") and "ignore_eos" not in ask:
-                ask["ignore_eos"] = True    # the model wants to say nothing at all; the order of the four letters stays the same
+            if not r.get("completion_probabilities") and "logit_bias" not in ask:
+                # The server gives none when the first token is an end token or a part of a letter, like half of a Vietnamese "Đ".
+                # Forcing an answer letter brings them back. They come from the raw logits, so the force does not change them.
+                ask["logit_bias"] = [[ids[0], 1000.0]]
                 r = self.post("/completion", {**ask, "n_probs": n})
             try:
                 top = {t["id"]: t["logprob"] for t in r["completion_probabilities"][0]["top_logprobs"]}

@@ -1,0 +1,14 @@
+{
+ "model": "Qwen3.5-4B",
+ "contract": "CONTRACT-4-qwen4b.md",
+ "results": "results/qwen4b",
+ "usual": "unsloth-Q4_K_M",
+ "files": {
+  "A": {"file": "Qwen3.5-4B-Noospress-2190MB-Fast.gguf", "target_mb": 2190, "against": "unsloth-Q3_K_S", "rule": "not worse", "promise": true},
+  "B": {"file": "Qwen3.5-4B-Noospress-2106MB-Fast.gguf", "target_mb": 2106, "against": "unsloth-Q3_K_S", "rule": "better"},
+  "C": {"file": "Qwen3.5-4B-Noospress-1760MB-Fast.gguf", "target_mb": 1760, "against": "unsloth-UD-IQ2_M", "rule": "better"},
+  "unsloth-Q4_K_M": {"file": "Qwen3.5-4B-Q4_K_M.gguf"},
+  "unsloth-Q3_K_S": {"file": "Qwen3.5-4B-Q3_K_S.gguf"},
+  "unsloth-UD-IQ2_M": {"file": "Qwen3.5-4B-UD-IQ2_M.gguf"}
+ }
+}

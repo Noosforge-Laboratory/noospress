@@ -41,7 +41,7 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
     out = Path(out or f"{Path(b.record()['file']).stem}-check")
     out.mkdir(parents=True, exist_ok=True)
     blocks = QUICK_BLOCKS if quick else V.KLD_BLOCKS
-    need = max(V.base_size(250_000, n) for n in blocks.values()) * (1 if quick else 2)
+    need = max(V.base_size(250_000, n) for n in blocks.values()) * (len(langs) + bool(text))
     if need > here["disk_free"]:
         raise P.PressError(f"about {need / P.GB:.0f} GB of free disk space is needed in {work}, there is {here['disk_free'] / P.GB:.0f} GB")
     if not gpu:

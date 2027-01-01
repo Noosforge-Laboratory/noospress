@@ -6,25 +6,55 @@
 
 <h1>Noospress</h1>
 
-<p><b>Model chạy trên máy cá nhân, nhẹ hơn, đo bằng chính ngôn ngữ của bạn</b></p>
+<p><b>Nén model AI cho máy cá nhân, và biết rõ đã mất gì</b></p>
 
-<p>File GGUF nhỏ cho Ollama, LM Studio và llama.cpp, dành cho máy ít RAM.<br>File nào cũng kèm điểm tiếng Anh và tiếng Việt, kể cả chỗ bị kém đi.</p>
+<p>Công cụ mã nguồn mở, nén model xuống dung lượng bạn chọn để dùng với Ollama, LM Studio và llama.cpp,<br>rồi đo xem nó còn ổn định không. Có cả file nén sẵn cho máy ít RAM.</p>
 
 <p>
-<a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Tải model</b></a> · <a href="#ket-qua"><b>Kết quả</b></a> · <a href="#cach-dung"><b>Cách dùng</b></a> · <a href="#gioi-han"><b>Giới hạn</b></a> · <a href="README.md"><b>English</b></a>
+<a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Tải model</b></a> · <a href="#tu-nen"><b>Tự nén model</b></a> · <a href="#ket-qua"><b>Kết quả</b></a> · <a href="#cach-dung"><b>Cách dùng</b></a> · <a href="#gioi-han"><b>Giới hạn</b></a> · <a href="README.md"><b>English</b></a>
 </p>
 
 </div>
 
 ---
 
-> **Tình trạng:** v0.2.0, thử nghiệm ban đầu với một model là Qwen3.5-2B và hai ngôn ngữ. Chưa có công cụ một lệnh để nén model của riêng bạn.
+> **Tình trạng:** giai đoạn đầu. Lệnh chạy trên Linux, với file GGUF loại BF16 hoặc F16. Bài kiểm tra có đáp án mới chỉ có tiếng Anh và tiếng Việt.
 
 > **Tác giả:** Nguyễn Huỳnh Đăng Nhựt ([@nhdnhut](https://github.com/nhdnhut)). Phần lớn dự án do các agent AI viết.
 
 > **Vì sao có dự án này**
 >
 > Model vừa với RAM của một chiếc laptop cũ thường bị nén tới mức không còn hữu ích, mà trang tải về hiếm khi nói đã mất bao nhiêu, nhất là với ngôn ngữ khác tiếng Anh. Chúng tôi muốn làm ra những file nhỏ mà phần mất đi được đo và ghi ngay bên cạnh.
+
+<a id="tu-nen"></a>
+
+## Tự nén model của bạn
+
+```bash
+uv tool install git+https://github.com/Noosforge-Laboratory/noospress      # hoặc: pip install git+https://...
+
+noospress press unsloth/Qwen3.5-4B-GGUF --size 2.1GB                        # tạo file nhỏ hơn, kèm phiếu ghi cách làm
+noospress check unsloth/Qwen3.5-4B-GGUF Qwen3.5-4B-2100MB-Fast.gguf --quick # file đó còn ổn định không?
+noospress speed first.gguf second.gguf                                      # file nào viết nhanh hơn trên CPU này?
+```
+
+`press` nhận tên một kho trên Hugging Face hoặc một file trên máy bạn. llama.cpp được tải tự động. Thêm `--dry-run` để xem trước máy có đủ RAM và ổ đĩa không.
+
+| Tùy chọn | Tác dụng |
+|---|---|
+| `--for cpu` (mặc định) | chỉ dùng những kiểu nén mà CPU tính nhanh |
+| `--for quality` | dùng mọi kiểu nén: giống bản gốc hơn, nhưng thường chậm hơn nhiều trên CPU |
+| `--mode measured` | thử từng phần của model; tự bật khi GPU chứa vừa bản gốc |
+| `--mode estimated` | nhanh hơn nhiều, cho máy không có GPU như vậy; file [lệch khỏi bản gốc nhiều hơn 18 đến 26%](results/modes/README.md) |
+| `--text my.txt` | dùng văn bản của bạn, bằng ngôn ngữ bạn cần |
+
+**`check` chấm được mọi bản nén, kể cả bản của người khác.** Lệnh này đếm câu trả lời hỏng (lặp vô tận, rỗng, sai ngôn ngữ, gọi công cụ không đọc được), đo độ lệch so với bản gốc và số điểm mất ở bốn bài, rồi kết luận **good** (dùng tốt), **careful** (cẩn thận) hoặc **do not use** (không nên dùng). [Ngưỡng được chốt](CONTRACT-3-check.md) trước khi đếm lỗi.
+
+- Với [24 file của Qwen3.5-2B](results/check/REPORT.md), kết quả là 2 file dùng tốt, 8 file cần cẩn thận và 14 file không nên dùng, trong đó có ba file do chính chúng tôi đăng.
+- Với ngôn ngữ khác tiếng Anh và tiếng Việt, lệnh chỉ đo được độ lệch, bằng `--lang none --text my.txt`. Riêng cách đo này đã quá dễ dãi ở 20 trong 48 trường hợp, nên chỉ xem là gợi ý.
+- Ngoài bản gốc, chấm đầy đủ cần khoảng 20 GB ổ đĩa trống, và nên có GPU vì nếu không sẽ mất nhiều giờ. `--quick` cần khoảng 3 GB, tìm được file hỏng nhưng không chứng minh được file tốt.
+
+Bạn được dùng, chia sẻ và bán file tạo ra trong phạm vi giấy phép của model gốc. File mang tên bạn nếu bạn thêm `--by`.
 
 <a id="ket-qua"></a>
 
@@ -77,7 +107,7 @@ Từng bài và mọi khoảng tin cậy: [22 file đầu](results/REPORT.md) v�
 
 ## Cách dùng
 
-Đây là file GGUF bình thường, không phải cài thêm gì. Lấy file 1024 MB nếu muốn câu trả lời tốt nhất, hoặc 1024 MB Fast nếu bản đầu viết quá chậm trên máy bạn. Máy ít RAM hơn thì lấy 860 MB Fast.
+Các file nén sẵn của Qwen3.5-2B. Đây là file GGUF bình thường, không phải cài thêm gì. Lấy file 1024 MB nếu muốn câu trả lời tốt nhất, hoặc 1024 MB Fast nếu bản đầu viết quá chậm trên máy bạn. Máy ít RAM hơn thì lấy 860 MB Fast.
 
 ```bash
 ollama run hf.co/noosforge/Qwen3.5-2B-Noospress-GGUF:Qwen3.5-2B-Noospress-1024MB.gguf
@@ -133,6 +163,9 @@ Lệnh trên tạo các file đầu; thêm `--recipe step2 --builds s1024-fast,s
 | Tài liệu | Nội dung |
 |---|---|
 | [CONTRACT.md](CONTRACT.md) | Câu hỏi, luật chấm và các thay đổi, tất cả viết trước kết quả đầu tiên |
+| [CONTRACT-3-check.md](CONTRACT-3-check.md) | Khi nào một bản nén là dùng tốt, cẩn thận hay không nên dùng |
+| [results/check/REPORT.md](results/check/REPORT.md) | Áp luật đó lên 24 file |
+| [results/modes/README.md](results/modes/README.md) | So sánh hai chế độ measured và estimated |
 | [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | Luật chấm các file nhanh và tốc độ của từng kiểu nén |
 | [results/REPORT.md](results/REPORT.md) | Toàn bộ kết quả của các file đầu, có khoảng tin cậy |
 | [results/fast/REPORT.md](results/fast/REPORT.md) | Toàn bộ kết quả của các file nhanh |
@@ -140,7 +173,7 @@ Lệnh trên tạo các file đầu; thêm `--recipe step2 --builds s1024-fast,s
 
 ## Đóng góp
 
-Đọc [hướng dẫn đóng góp](https://github.com/Noosforge-Laboratory/.github/blob/main/CONTRIBUTING.vi.md). Cần nhất là văn bản kiểm tra và văn bản hiệu chỉnh cho các ngôn ngữ khác.
+Đọc [hướng dẫn đóng góp](https://github.com/Noosforge-Laboratory/.github/blob/main/CONTRIBUTING.vi.md). Cần nhất là văn bản kiểm tra và văn bản hiệu chỉnh cho các ngôn ngữ khác: khoảng 250.000 token do người viết, có giấy phép tự do, và câu hỏi có đáp án. [data/SOURCES.md](data/SOURCES.md) ghi cách chúng tôi làm.
 
 ## Bảo mật
 

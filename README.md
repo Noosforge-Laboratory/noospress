@@ -6,9 +6,9 @@
 
 <h1>Noospress</h1>
 
-<p><b>Lighter local models, measured in your language</b></p>
+<p><b>Make a local AI model smaller, and know what it lost</b></p>
 
-<p>Small GGUF files for Ollama, LM Studio and llama.cpp, for computers with little memory.<br>Every file comes with its scores in English and Vietnamese, also where it loses.</p>
+<p>An open tool that presses a model to the size you choose, for Ollama, LM Studio and llama.cpp,<br>then measures whether it is still stable. Ready files for computers with little memory, too.</p>
 
 <p>
 <img src="https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12 or newer">
@@ -17,20 +17,48 @@
 </p>
 
 <p>
-<a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Download the models</b></a> · <a href="#results"><b>Results</b></a> · <a href="#usage"><b>Usage</b></a> · <a href="#limits"><b>Limits</b></a> · <a href="README.vi.md"><b>Tiếng Việt</b></a>
+<a href="https://huggingface.co/noosforge/Qwen3.5-2B-Noospress-GGUF"><b>Download the models</b></a> · <a href="#press-your-own-model"><b>Press your own model</b></a> · <a href="#results"><b>Results</b></a> · <a href="#usage"><b>Usage</b></a> · <a href="#limits"><b>Limits</b></a> · <a href="README.vi.md"><b>Tiếng Việt</b></a>
 </p>
 
 </div>
 
 ---
 
-> **Status:** v0.2.0, an early experiment with one model, Qwen3.5-2B, in two languages. There is no one-command tool for your own model yet.
+> **Status:** early. The command works on Linux with GGUF files that are BF16 or F16. Questions with an answer key exist only in English and Vietnamese.
 
 > **Author:** Nguyễn Huỳnh Đăng Nhựt ([@nhdnhut](https://github.com/nhdnhut)). AI agents write most of this project.
 
 > **Why we built it**
 >
 > A model that fits in the memory of an old laptop is often made so small that it stops being useful, and the page you download it from rarely says how much was lost, least of all in a language other than English. We want small files whose loss is measured and written next to them.
+
+## Press your own model
+
+```bash
+uv tool install git+https://github.com/Noosforge-Laboratory/noospress      # or: pip install git+https://...
+
+noospress press unsloth/Qwen3.5-4B-GGUF --size 2.1GB                        # a smaller file, and a card that says how it was made
+noospress check unsloth/Qwen3.5-4B-GGUF Qwen3.5-4B-2100MB-Fast.gguf --quick # is it still stable?
+noospress speed first.gguf second.gguf                                      # which one writes faster on this CPU?
+```
+
+`press` takes a repository on Hugging Face or a file on your computer. llama.cpp is downloaded by itself. Add `--dry-run` to see first whether your memory and disk are enough.
+
+| Option | What it does |
+|---|---|
+| `--for cpu` (default) | uses only types that a CPU computes fast |
+| `--for quality` | uses all types: closer to the original, often much slower on a CPU |
+| `--mode measured` | tries every part of the model; chosen by itself when a GPU can hold the original |
+| `--mode estimated` | much faster, for a computer without such a GPU; the file [moves 18 to 26% further](results/modes/README.md) from the original |
+| `--text my.txt` | uses your own text, in the languages you need |
+
+**`check` measures any smaller file, also one made by somebody else.** It counts broken answers (loops, empty answers, the wrong language, unreadable tool calls), measures the distance to the original and the points lost in four tasks, and says **good**, **careful** or **do not use**. [The limits were fixed](CONTRACT-3-check.md) before the flaws were counted.
+
+- On [24 files of Qwen3.5-2B](results/check/REPORT.md) it says good for 2, careful for 8 and do not use for 14, among them three files that we published ourselves.
+- For a language other than English and Vietnamese it can only measure the distance, with `--lang none --text my.txt`. That alone was too mild in 20 of 48 cases, so take it as a hint.
+- Besides the original, a full check needs about 20 GB of free disk space, and a GPU unless you have many hours. `--quick` needs about 3 GB and can find a broken file, but cannot prove a good one.
+
+The result can be used, shared and sold as far as the license of the original allows. It carries your name if you give one with `--by`.
 
 ## Results
 
@@ -79,7 +107,7 @@ Each task and all intervals: [the first 22 files](results/REPORT.md) and [the fa
 
 ## Usage
 
-The files are normal GGUF, nothing else has to be installed. Take the 1024 MB file for the best answers, or 1024 MB Fast if the first one writes too slowly for you. With less memory, take 860 MB Fast.
+Ready files of Qwen3.5-2B. They are normal GGUF, nothing else has to be installed. Take the 1024 MB file for the best answers, or 1024 MB Fast if the first one writes too slowly for you. With less memory, take 860 MB Fast.
 
 ```bash
 ollama run hf.co/noosforge/Qwen3.5-2B-Noospress-GGUF:Qwen3.5-2B-Noospress-1024MB.gguf
@@ -133,6 +161,9 @@ That command makes the first files; add `--recipe step2 --builds s1024-fast,s932
 | Document | Content |
 |---|---|
 | [CONTRACT.md](CONTRACT.md) | The question, the rule and the changes to it, all from before the first result |
+| [CONTRACT-3-check.md](CONTRACT-3-check.md) | When a smaller file is good, careful or do not use |
+| [results/check/REPORT.md](results/check/REPORT.md) | That rule on 24 files |
+| [results/modes/README.md](results/modes/README.md) | The measured and the estimated mode compared |
 | [CONTRACT-2-fast.md](CONTRACT-2-fast.md) | The rule for the fast files, and the speed of each type |
 | [results/REPORT.md](results/REPORT.md) | All results of the first files, with intervals |
 | [results/fast/REPORT.md](results/fast/REPORT.md) | All results of the fast files |
@@ -140,7 +171,7 @@ That command makes the first files; add `--recipe step2 --builds s1024-fast,s932
 
 ## Contributing
 
-Read the [contributing guide](https://github.com/Noosforge-Laboratory/.github/blob/main/CONTRIBUTING.md). Test texts and calibration texts in other languages help the most.
+Read the [contributing guide](https://github.com/Noosforge-Laboratory/.github/blob/main/CONTRIBUTING.md). Test texts and calibration texts in other languages help the most: about 250,000 tokens of text that people wrote, with a free license, and questions with an answer key. [data/SOURCES.md](data/SOURCES.md) shows how ours were made.
 
 ## Security
 

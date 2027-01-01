@@ -153,7 +153,7 @@ def push_tool(a) -> None:
     """Runs the noospress command itself, as a user would: the built package is installed from scratch.
     The job file: {"phases": [...], "keep": [files to bring home]}. A phase is a list of lanes that run at the same time, a lane is
     {"gpu": "0", "run": [[args], ...]}."""
-    slug = "noospress-tool"
+    slug = "noospress-cpu" if a.cpu else "noospress-tool"
     folder = WORK / slug / "dataset"
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
@@ -166,14 +166,14 @@ def push_tool(a) -> None:
     check_private(folder)
     (folder / "dataset-metadata.json").write_text(json.dumps(
         {"title": slug, "id": f"{username()}/{slug}", "licenses": [{"name": "other"}]}))
-    send(slug, folder, "tool_job.py", json.loads(Path(a.tool).read_text()), gpu=True)
+    send(slug, folder, "tool_job.py", json.loads(Path(a.tool).read_text()), gpu=not a.cpu)
 
 
 def pull(slug: str, smoke: bool, models=False) -> None:
     out = WORK / slug / "output"
     out.mkdir(parents=True, exist_ok=True)
     print(kaggle("kernels", "output", f"{username()}/{slug}-run", "-p", str(out), "-o",
-                 *([] if models or slug != "noospress-tool" else ["--file-pattern", r"^(?!.*\.gguf$).*"])).splitlines()[-1])
+                 *([] if models or slug not in ("noospress-tool", "noospress-cpu") else ["--file-pattern", r"^(?!.*\.gguf$).*"])).splitlines()[-1])
     if not smoke and (out / "out" / "results").exists():
         shutil.copytree(out / "out" / "results", ROOT / "results", dirs_exist_ok=True)
     summary = out / "out" / "summary.json"
@@ -191,10 +191,11 @@ def main() -> None:
     ap.add_argument("--rounds", type=int, default=2, help="for --types: how often each file is timed")
     ap.add_argument("--types", action="store_true", help="the CPU speed job: each type, or the items of --builds")
     ap.add_argument("--tool", help="job file with noospress commands, see push_tool; for status and pull any value")
+    ap.add_argument("--cpu", action="store_true", help="for --tool: a session without a GPU, which costs no GPU quota")
     ap.add_argument("--models", action="store_true", help="for pull --tool: also bring the model files")
     ap.add_argument("--go-on", action="store_true", help="for --tool: take along what the last session measured")
     a = ap.parse_args()
-    slug = "noospress-tool" if a.tool else "noospress-types" if a.types else "noospress-smoke" if a.smoke else "noospress-step1"
+    slug = ("noospress-cpu" if a.cpu else "noospress-tool") if a.tool else "noospress-types" if a.types else "noospress-smoke" if a.smoke else "noospress-step1"
     if a.do == "push" and a.tool:
         push_tool(a)
     elif a.do == "push" and a.types:

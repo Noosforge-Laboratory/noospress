@@ -309,6 +309,7 @@ def test_block_means_real_output():
 def test_the_original_may_go_once_its_base_file_is_there(setup):
     new = lambda: E.Kld(setup.dir / "bin", setup.dir / "a.gguf", setup.dir / "data", setup.dir / "work", blocks={"dev": 2, "test": 3})
     (setup.dir / "work").mkdir()
+    (setup.dir / "a.gguf").write_text("{\"kld\": 0.01}")
     assert not new().ready("vi", "test")
     path, key = new().base("vi", "test")
     (setup.dir / "a.gguf").unlink()

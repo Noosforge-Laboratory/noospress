@@ -31,5 +31,10 @@ There is no third size this time, to stay within the free hours of one week.
 What fails is not uploaded, and its numbers are published all the same. The promise is reported for A: at most 1 point lost against
 `Q4_K_M` in each language.
 
-The work is split over two sessions. The second one makes the files again; they are used only when their weights are the same bytes
-(`weights_sha256`).
+The work is split over several sessions. Each file is made once. Should one be made again, it is used only when its weights are the same
+bytes (`weights_sha256`).
+
+*Changed on 2027-01-02 at 08:15, before any result:* only how the work is split. The first session stopped before anything was pressed,
+because a Kaggle session can write about 100 GB and the plan needed 122. Now one session makes and measures A and measures `Q4_K_M`,
+another makes B and measures `Q3_K_S`, each with its own run of the original, and the speed is measured in a session without a GPU.
+Files, sizes, comparisons and limits are the same as before.

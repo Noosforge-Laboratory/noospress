@@ -45,10 +45,15 @@ class Source:
     def _here(self, folder: Path, part: dict) -> Path:
         return folder / Path(urllib.parse.unquote(part["url"])).name
 
+    def places(self, folder) -> list[Path]:
+        """Where its files are or will be. llama.cpp gets the first one."""
+        if self.path:
+            return [Path(self.path)]
+        return [self._here(Path(folder), p) for p in self.parts] if self.parts else [Path(folder) / self.record()["file"]]
+
     def have(self, folder) -> bool:
         """Is it on this computer already?"""
-        folder = Path(folder)
-        return bool(self.path) or all(f.exists() for f in ([self._here(folder, p) for p in self.parts] if self.parts else [folder / self.record()["file"]]))
+        return all(f.exists() for f in self.places(folder))
 
     def record(self) -> dict:
         d = {k: v for k, v in asdict(self).items() if v is not None and k != "path"}

@@ -32,10 +32,13 @@ def _own_text(cpu, bins, a, b, text: Path, work: Path, quick: bool, ngl: int, re
 
 
 def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=None, out=None, work=None, say=print,
-          small_only=False, answers=None) -> dict | None:
+          small_only=False, answers=None, save_disk=False) -> dict | None:
     """Results stay in `out`, so a check that was stopped goes on where it was. `answers`: a nearly lossless file that answers the
-    questions in place of an original that is too large for this computer. The distance is always measured to the original."""
+    questions in place of an original that is too large for this computer. The distance is always measured to the original.
+    `save_disk`: a downloaded original is deleted as soon as its predictions are written down."""
     work = Path(work or "~/.cache/noospress").expanduser()
+    if save_disk and (text or not answers):
+        raise P.PressError("--save-disk needs --answers and cannot be used with --text: both need the original until the end")
     a, b, c = S.find(original), S.find(small), S.find(answers) if answers else None
     here = P.machine(work)
     vram = sum(here["gpus"])
@@ -53,11 +56,27 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
         say(f"warning: the original ({a.size / P.GB:.1f} GB) does not fit in the free memory ({here['ram_free'] / P.GB:.1f} GB)")
     cpu = E.fetch_bins(work / "bin", False)
     bins = {who: E.fetch_bins(work / "bin", True) if n else cpu for who, n in ngl.items()}
-    files = {"original": a.get(work / "models"), "small": b.get(work / "models"), **({"answers": c.get(work / "models")} if c else {})}
     # the scratch files hold the distances to one original, so each original has its own folder
     scratch = work / f"{a.name}-{a.size}" / ("check-quick" if quick else "check")
     scratch.mkdir(parents=True, exist_ok=True)
     data, got, too_long = R.ROOT / "data", {}, set()
+    models = work / "models"
+    files = {"original": a.places(models)[0]}
+    if save_disk:
+        k = V.Kld(bins["original"], files["original"], data, scratch, ngl=ngl["original"], blocks=blocks)
+        if not all(k.ready(x, "test") for x in langs):
+            a.get(models)
+            say("writing down the predictions of the original")
+            for x in langs:
+                k.base(x, "test")
+        if not a.path:
+            for f in a.places(models):
+                f.unlink(missing_ok=True)
+    else:
+        a.get(models)
+    files["small"] = b.get(models)
+    if c and not small_only:
+        files["answers"] = c.get(models)
     say("measuring", "a small part of the questions" if quick else "all questions")
     for who in ("small", "answers" if c else "original"):
         if who != "small" and small_only:

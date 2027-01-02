@@ -490,6 +490,22 @@ class Kld:
             tokens = f.read(4 * ctx * blocks)
         return ctx, vocab, blocks, hashlib.sha256(tokens).hexdigest()[:16]
 
+    def _reference(self) -> str:
+        """The hash of the original. It is written down, because the original may be deleted once its base files are there."""
+        memo = self.work / "reference.json"
+        if self.ref.exists():
+            write_json(memo, {"file": self.ref.name, "sha256": (sha := sha256_file(self.ref))})
+            return sha
+        d = json.loads(memo.read_text()) if memo.exists() else {}
+        if d.get("file") != self.ref.name:
+            raise EvalError(f"the original {self.ref} is not there")
+        return d["sha256"]
+
+    def ready(self, lang: str, split: str) -> bool:
+        """Is the base file there, so that the original is not needed?"""
+        path, side = self.work / f"kld-{lang}.{split}.base", self.work / f"kld-{lang}.{split}.base.json"
+        return path.exists() and side.exists() and json.loads(side.read_text())["bytes"] == path.stat().st_size
+
     def base(self, lang: str, split: str) -> tuple[Path, str]:
         with locked(self.work / "kld.lock"):
             return self._base(lang, split)
@@ -499,7 +515,7 @@ class Kld:
         name, blocks = f"{lang}.{split}", self.blocks[split]
         text = self.data / "eval" / "kld" / f"{name}.txt"
         path, side = self.work / f"kld-{name}.base", self.work / f"kld-{name}.base.json"
-        self._ref_sha = self._ref_sha or sha256_file(self.ref)
+        self._ref_sha = self._ref_sha or self._reference()
         want = {"reference": self._ref_sha, "text": sha256_file(text), "blocks": blocks}
         if path.exists() and side.exists():
             info = json.loads(side.read_text())

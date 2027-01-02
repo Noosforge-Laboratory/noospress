@@ -306,6 +306,18 @@ def test_block_means_real_output():
         E.block_means(text.split("Mean")[0], 8)
 
 
+def test_the_original_may_go_once_its_base_file_is_there(setup):
+    new = lambda: E.Kld(setup.dir / "bin", setup.dir / "a.gguf", setup.dir / "data", setup.dir / "work", blocks={"dev": 2, "test": 3})
+    (setup.dir / "work").mkdir()
+    assert not new().ready("vi", "test")
+    path, key = new().base("vi", "test")
+    (setup.dir / "a.gguf").unlink()
+    assert new().ready("vi", "test") and new().base("vi", "test") == (path, key)
+    (setup.dir / "work" / "reference.json").unlink()
+    with pytest.raises(E.EvalError, match="is not there"):
+        new().base("vi", "test")
+
+
 def test_base_size_matches_the_real_file():
     assert E.base_size(49152, 30) == 752148260
     assert E.base_size(248320, 80) == 10131783060

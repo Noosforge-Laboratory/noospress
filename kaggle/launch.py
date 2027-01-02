@@ -153,7 +153,7 @@ def push_tool(a) -> None:
     """Runs the noospress command itself, as a user would: the built package is installed from scratch.
     The job file: {"phases": [...], "keep": [files to bring home]}. A phase is a list of lanes that run at the same time, a lane is
     {"gpu": "0", "run": [[args], ...]}."""
-    slug = "noospress-cpu" if a.cpu else "noospress-tool"
+    slug = a.slug or ("noospress-cpu" if a.cpu else "noospress-tool")
     folder = WORK / slug / "dataset"
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
@@ -173,7 +173,7 @@ def pull(slug: str, smoke: bool, models=False) -> None:
     out = WORK / slug / "output"
     out.mkdir(parents=True, exist_ok=True)
     print(kaggle("kernels", "output", f"{username()}/{slug}-run", "-p", str(out), "-o",
-                 *([] if models or slug not in ("noospress-tool", "noospress-cpu") else ["--file-pattern", r"^(?!.*\.gguf$).*|.*imatrix-.*\.gguf$"])).splitlines()[-1])
+                 *([] if models or not slug.startswith(("noospress-tool", "noospress-cpu")) else ["--file-pattern", r"^(?!.*\.gguf$).*|.*imatrix-.*\.gguf$"])).splitlines()[-1])
     if not smoke and (out / "out" / "results").exists():
         shutil.copytree(out / "out" / "results", ROOT / "results", dirs_exist_ok=True)
     summary = out / "out" / "summary.json"
@@ -194,8 +194,9 @@ def main() -> None:
     ap.add_argument("--cpu", action="store_true", help="for --tool: a session without a GPU, which costs no GPU quota")
     ap.add_argument("--models", action="store_true", help="for pull --tool: also bring the model files")
     ap.add_argument("--go-on", action="store_true", help="for --tool: take along what the last session measured")
+    ap.add_argument("--slug", help="for --tool: another name, so that two sessions can run at the same time")
     a = ap.parse_args()
-    slug = ("noospress-cpu" if a.cpu else "noospress-tool") if a.tool else "noospress-types" if a.types else "noospress-smoke" if a.smoke else "noospress-step1"
+    slug = a.slug or ("noospress-cpu" if a.cpu else "noospress-tool") if a.tool else "noospress-types" if a.types else "noospress-smoke" if a.smoke else "noospress-step1"
     if a.do == "push" and a.tool:
         push_tool(a)
     elif a.do == "push" and a.types:

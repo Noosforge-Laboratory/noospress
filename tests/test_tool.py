@@ -196,6 +196,43 @@ def test_check(tmp_path, monkeypatch, capsys):
     assert cli.main(["check", a, b, "--work", "w", "--out", "r3"]) == 2 and "1 questions could not be measured, first tools" in capsys.readouterr().err
 
 
+def test_a_small_disk_loses_the_original_early(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(P, "machine", lambda f: here())
+    monkeypatch.setattr(E, "fetch_bins", lambda into, cuda: tmp_path)
+    monkeypatch.setattr(E, "download", lambda url, dest, size, digest: (dest.parent.mkdir(parents=True, exist_ok=True), dest.write_text("x"), log.append(dest.name), dest)[3])
+    b, c = (str(model(tmp_path / f"{n}.gguf", gguf.GGMLQuantizationType.Q8_0)) for n in "bc")
+    real, log, made = C.S.find, [], set()
+    names = [f"m-BF16-0000{i}-of-00002.gguf" for i in (1, 2)]
+    big = S.Source(name="m", size=5, url="https://x/m-BF16.gguf", repo="o/m", parts=[{"url": f"https://x/{n}", "size": 1, "sha256": n} for n in names])
+    monkeypatch.setattr(C.S, "find", lambda ref: big if ref == "o/m" else real(ref))
+
+    class Kld:
+        def __init__(self, bins, ref, *a, **k):
+            self.ref = ref
+
+        def ready(self, x, split):
+            return x in made
+
+        def base(self, x, split):
+            assert self.ref.exists()
+            made.add(x)
+            log.append(f"base {x}")
+
+    def evaluate(build, m, data, bins, out, work, ref, **_):
+        log.append(build)
+        assert not list((tmp_path / "w/models").glob("*"))
+        out.write_text("")
+        return {"failed": []}
+
+    monkeypatch.setattr(C.V, "Kld", Kld)
+    monkeypatch.setattr(C.V, "evaluate", evaluate)
+    args = ["check", "o/m", b, "--answers", c, "--small-only", "--save-disk", "--work", "w", "--out"]
+    assert cli.main([*args, "r"]) == 0 and log == [*names, "base en", "base vi", "small"]
+    assert cli.main([*args, "r2"]) == 0 and log[5:] == ["small"]                          # the original is not fetched again
+    assert cli.main(["check", "o/m", b, "--save-disk", "--work", "w"]) == 2 and "needs --answers" in capsys.readouterr().err
+
+
 def test_a_small_gpu_measures_the_smaller_file(tmp_path, monkeypatch):
     """Only a part of the original goes to a GPU that it does not fit."""
     monkeypatch.chdir(tmp_path)

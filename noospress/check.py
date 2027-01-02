@@ -104,17 +104,22 @@ def check(original: str, small: str, *, langs=("en", "vi"), quick=False, text=No
         langs = (*langs, "own")
         means = _own_text(cpu, bins["small"], files["original"], files["small"], Path(text), scratch, quick, ngl["small"], bins["original"], ngl["original"])
         got["small"][("kld", "own")] = {f"test-{i:03d}": {"score": v} for i, v in enumerate(means)}
-    full = got["answers" if c else "original"]
-    j = T.judge(full, got["small"], T.load_items(data), langs)
-    if c:
-        j["answers_from"] = {"file": c.record()["file"], "distance": {x: sum(d["score"] for d in full["kld", x].values()) / len(full["kld", x])
-                                                                       for x in langs if ("kld", x) in full}}
-        j["notes"].insert(0, f"`{c.record()['file']}` answered the questions in place of the original, which is too large for this computer. "
+    return conclude(got["answers" if c else "original"], got["small"], langs, out, original=a.record(), small_file=b.record(), sizes=(a.size, b.size),
+                    answers=c.record() if c else None, too_long=too_long, quick=quick, say=say)
+
+
+def conclude(full: dict, small: dict, langs, out: Path, *, original: dict, small_file: dict, sizes, answers=None, too_long=(), quick=False, say=print) -> dict:
+    """The verdict and its two files from answers that are already measured."""
+    j = T.judge(full, small, T.load_items(R.ROOT / "data"), langs)
+    if answers:
+        j["answers_from"] = {"file": answers["file"], "distance": {x: sum(d["score"] for d in full["kld", x].values()) / len(full["kld", x])
+                                                                   for x in langs if ("kld", x) in full}}
+        j["notes"].insert(0, f"`{answers['file']}` answered the questions in place of the original, which is too large for this computer. "
                           f"Its own distance to the original: {', '.join(f'{v:.4f} ({x})' for x, v in j['answers_from']['distance'].items())}")
     if too_long:
         j["notes"].insert(0, f"{len(too_long)} questions are too long for this model ({V.SLOT_CTX} tokens) and were left out: "
                           + ", ".join(sorted({f"{t} {x}" for t, x, _ in too_long})))
-    j |= {"quick": quick, "original": a.record(), "small": b.record(), "smaller_by": 1 - b.size / a.size}
+    j |= {"quick": quick, "original": original, "small": small_file, "smaller_by": 1 - sizes[1] / sizes[0]}
     name = "check-quick" if quick else "check"
     E.write_json(out / f"{name}.json", j)
     (out / f"{name}.md").write_text(report(j))

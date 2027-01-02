@@ -63,8 +63,11 @@ def main():
     wheel = Path(shutil.copy(packed, BIG / "wheel" / packed.name.removesuffix(".bin")))
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", str(wheel)], check=True)
     for c in Path("/kaggle/input").rglob("cache"):
-        if c.is_dir():
+        if c.is_dir() and c.parent.name != "out":      # not what the sessions of "models_of" measured
             shutil.copytree(c, WORK, dirs_exist_ok=True)
+    for f in Path("/kaggle/input").rglob("models/*.gguf"):  # copied, so that all files are read from the same disk
+        say("taking", f.name)
+        shutil.copy(f, HERE / f.name)
     say(subprocess.run("nvidia-smi -L; nproc; free -g | sed -n 2p; df -h /tmp | tail -1", shell=True, capture_output=True, text=True).stdout)
     for n, phase in enumerate(JOB["phases"]):
         lanes = [threading.Thread(target=lane, args=(f"{n}{'abcdef'[i]}", s)) for i, s in enumerate(phase)]

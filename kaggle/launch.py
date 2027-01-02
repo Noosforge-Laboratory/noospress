@@ -112,7 +112,7 @@ def push(a, slug: str) -> None:
     send(slug, stage(slug, a.smoke), "runner.py", job, gpu=True)
 
 
-def send(slug: str, folder: Path, script: str, job: dict, gpu: bool) -> None:
+def send(slug: str, folder: Path, script: str, job: dict, gpu: bool, kernels=()) -> None:
     ref = f"{username()}/{slug}"
     if slug in kaggle("datasets", "list", "--mine", "--csv"):
         print(kaggle("datasets", "version", "-p", str(folder), "-m", "update", "--dir-mode", "zip").splitlines()[-1])
@@ -136,8 +136,8 @@ def send(slug: str, folder: Path, script: str, job: dict, gpu: bool) -> None:
     (kernel / "kernel-metadata.json").write_text(json.dumps({
         "id": f"{ref}-run", "title": f"{slug}-run", "code_file": "runner.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": gpu, "enable_internet": True,
-        **({"machine_shape": "NvidiaTeslaT4"} if gpu else {}), "dataset_sources": [ref], "competition_sources": [], "kernel_sources": [],
-        "model_sources": []}))
+        **({"machine_shape": "NvidiaTeslaT4"} if gpu else {}), "dataset_sources": [ref], "competition_sources": [],
+        "kernel_sources": [f"{username()}/{k}" for k in kernels], "model_sources": []}))
     print(kaggle("kernels", "push", "-p", str(kernel)))
 
 
@@ -151,8 +151,8 @@ def push_types(a) -> None:
 
 def push_tool(a) -> None:
     """Runs the noospress command itself, as a user would: the built package is installed from scratch.
-    The job file: {"phases": [...], "keep": [files to bring home]}. A phase is a list of lanes that run at the same time, a lane is
-    {"gpu": "0", "run": [[args], ...]}."""
+    The job file: {"phases": [...], "keep": [files to bring home], "models_of": [finished sessions whose kept files are used]}.
+    A phase is a list of lanes that run at the same time, a lane is {"gpu": "0", "run": [[args], ...]}."""
     slug = a.slug or ("noospress-cpu" if a.cpu else "noospress-tool")
     folder = WORK / slug / "dataset"
     shutil.rmtree(folder, ignore_errors=True)
@@ -166,7 +166,8 @@ def push_tool(a) -> None:
     check_private(folder)
     (folder / "dataset-metadata.json").write_text(json.dumps(
         {"title": slug, "id": f"{username()}/{slug}", "licenses": [{"name": "other"}]}))
-    send(slug, folder, "tool_job.py", json.loads(Path(a.tool).read_text()), gpu=not a.cpu)
+    job = json.loads(Path(a.tool).read_text())
+    send(slug, folder, "tool_job.py", job, gpu=not a.cpu, kernels=job.get("models_of", []))
 
 
 def pull(slug: str, smoke: bool, models=False) -> None:

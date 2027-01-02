@@ -52,32 +52,20 @@ def test_the_right_file_of_a_repository():
             S.choose(left, None)
 
 
-def test_a_split_file_is_put_together(tmp_path, monkeypatch):
+def test_a_split_file_is_used_as_it_is(tmp_path, monkeypatch):
     names = [f"BF16/m-BF16-0000{i}-of-00002.gguf" for i in (2, 1)]
     for wanted in (None, names[0]):
         f = S.choose([*map(entry, names), entry("m-Q4_0.gguf")], wanted)
         assert f["rfilename"] == "BF16/m-BF16.gguf" and f["size"] == 2 and [p["rfilename"] for p in f["parts"]] == names[::-1]
 
-    def fetch(url, dest, size, digest):
-        dest.parent.mkdir(exist_ok=True)
-        dest.write_text(digest)
-        return dest
-
-    def run(cmd, log, env=None):
-        if joins:
-            open(cmd[3], "w").write("whole")
-
-    monkeypatch.setattr(E, "download", fetch)
-    monkeypatch.setattr(E, "fetch_bins", lambda into, cuda: tmp_path)
-    monkeypatch.setattr(E, "run", run)
+    monkeypatch.setattr(E, "download", lambda url, dest, size, digest: (dest.parent.mkdir(exist_ok=True), dest.write_text(digest), dest)[2])
     src = S.Source(name="m", size=5, url="https://x/BF16/m-BF16.gguf", parts=[{"url": f"https://x/{n}", "size": 1, "sha256": n} for n in names[::-1]])
-    joins = False
-    with pytest.raises(E.EngineError, match="could not be put together"):
-        src.get(tmp_path / "models")
-    joins = True
+    assert not src.have(tmp_path / "models")
     got = src.get(tmp_path / "models")
-    assert got.name == "m-BF16.gguf" and got.read_text() == "whole" and not list(tmp_path.glob("models/*-of-*"))
-    assert P.plan(50 * GB, 12 * GB, here(disk=500), split=True)["disk_gb"] == P.plan(50 * GB, 12 * GB, here(disk=500))["disk_gb"] + 50
+    assert got.name == "m-BF16-00001-of-00002.gguf" and got.read_text() == names[1] and src.have(tmp_path / "models")
+    assert sorted(p.name for p in got.parent.iterdir()) == [n[5:] for n in names[::-1]] and src.record()["file"] == "m-BF16.gguf"
+    got.unlink()
+    assert not src.have(tmp_path / "models")
 
 
 def here(gpus=(), ram=8, disk=100):

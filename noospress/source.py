@@ -38,25 +38,17 @@ class Source:
     def get(self, folder) -> Path:
         if self.path:
             return Path(self.path)
-        if self.parts:
-            return self._join(Path(folder))
+        if self.parts:      # llama.cpp finds the other parts next to the first one. Putting them together would take the space twice
+            return [E.download(p["url"], self._here(Path(folder), p), p["size"], p["sha256"]) for p in self.parts][0]
         return E.download(self.url, Path(folder) / Path(urllib.parse.unquote(self.url)).name, self.size, self.sha256)
 
-    def _join(self, folder: Path) -> Path:
-        """llama.cpp puts the parts together, and then they are deleted."""
-        whole = folder / self.record()["file"]
-        if whole.exists():
-            return whole
-        parts = [E.download(p["url"], folder / Path(urllib.parse.unquote(p["url"])).name, p["size"], p["sha256"]) for p in self.parts]
-        tool, tmp = E.fetch_bins(folder.parent / "bin", False), whole.with_name(whole.name + ".part")
-        tmp.unlink(missing_ok=True)
-        E.run([str(tool / "llama-gguf-split"), "--merge", str(parts[0]), str(tmp)], folder / "join.log", env=E.bin_env(tool))
-        if not tmp.exists() or tmp.stat().st_size < 0.99 * self.size:
-            raise E.EngineError(f"the parts of {whole.name} could not be put together, see {folder / 'join.log'}")
-        tmp.replace(whole)
-        for p in parts:
-            p.unlink()
-        return whole
+    def _here(self, folder: Path, part: dict) -> Path:
+        return folder / Path(urllib.parse.unquote(part["url"])).name
+
+    def have(self, folder) -> bool:
+        """Is it on this computer already?"""
+        folder = Path(folder)
+        return bool(self.path) or all(f.exists() for f in ([self._here(folder, p) for p in self.parts] if self.parts else [folder / self.record()["file"]]))
 
     def record(self) -> dict:
         d = {k: v for k, v in asdict(self).items() if v is not None and k != "path"}

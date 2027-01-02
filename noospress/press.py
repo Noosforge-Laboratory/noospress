@@ -43,14 +43,14 @@ def machine(folder) -> dict:
     return {"gpus": gpus, "ram": mem["MemTotal"], "ram_free": mem["MemAvailable"], "disk_free": shutil.disk_usage(folder).free}
 
 
-def plan(size: int, target: int, here: dict, mode: str = "auto", have_model=False, split=False) -> dict:
+def plan(size: int, target: int, here: dict, mode: str = "auto", have_model=False) -> dict:
     """Which mode, and what would stop it. `problems` end the run, `warnings` are only shown."""
     gpu = sum(here["gpus"])
     fits = gpu >= 1.1 * size + 1.5 * GB
     place = True if fits else "part" if gpu >= PART else False
     chosen = mode if mode != "auto" else "measured" if fits else "estimated"
     bpw = 16 * target / size
-    disk = (0 if have_model else size * (1 + split)) + 2 * target + 2 * GB      # the file is written twice, the second time with its label
+    disk = (0 if have_model else size) + 2 * target + 2 * GB      # the file is written twice, the second time with its label
     problems, warnings = [], []
     if target >= 0.95 * size:
         problems.append(f"{target / GB:.2f} GB is not smaller than the original ({size / GB:.2f} GB)")
@@ -113,8 +113,7 @@ def press(ref: str, size: str, goal: str = "cpu", mode: str = "auto", out=None, 
     work = Path(work or "~/.cache/noospress").expanduser()
     out = Path(out or f"{src.name}-{target / 10**6:.0f}MB{'-Fast' if goal == 'cpu' else ''}.gguf")
     here = machine(work)
-    have = bool(src.path) or (work / "models" / Path(src.record()["file"])).exists()
-    p = plan(src.size, target, here, mode, have, bool(src.parts))
+    p = plan(src.size, target, here, mode, src.have(work / "models"))
     say(f"{src.record()['file']}: {src.size / GB:.2f} GB -> {target / GB:.2f} GB, {p['bits_per_weight']} bits for each weight")
     say(f"mode: {p['mode']}, {PLACES[p['gpu']]}; needs about {p['disk_gb']} GB of disk space")
     for w in p["warnings"]:
